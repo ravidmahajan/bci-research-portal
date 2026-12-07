@@ -140,28 +140,29 @@ def build_brainwaves_hardware():
                                circular=False, contrast=1.12, brightness=1.05)
     axL.imshow(brain_img, extent=[0.11, 0.89, 0.34, 0.88], aspect="auto", zorder=2)
 
-    # Accurate callouts around the 3D lateral cortex (anterior on left, posterior on right)
+    # Anatomically verified callouts on the 3D lateral cortex (anterior left, posterior right)
+    # Each tuple: (title, sub, dot_xy, line_start_xy, text_xy, ha, color)
     callouts = [
-        ("Frontal Lobe (dlPFC/mPFC)", "Executive control & trust", (0.28, 0.65), (0.04, 0.855), "left", GOLD),
-        ("Motor Cortex (M1)", "Voluntary movement (Mu)", (0.45, 0.78), (0.44, 0.875), "center", CYAN),
-        ("Somatosensory (S1)", "Touch & proprioception", (0.55, 0.76), (0.96, 0.855), "right", TEAL),
-        ("Parietal Lobe", "Spatial integration", (0.68, 0.69), (0.96, 0.715), "right", INK_SUB),
-        ("Occipital Lobe", "Vision & SSVEP", (0.74, 0.56), (0.96, 0.545), "right", PURPLE),
-        ("Temporal Lobe", "Hearing, speech, memory", (0.46, 0.54), (0.04, 0.435), "left", ORANGE),
-        ("Cerebellum", "Balance & coordination", (0.64, 0.445), (0.96, 0.405), "right", GREEN),
-        ("Brainstem & Spine", "Breathing (pre-Bötzinger)", (0.575, 0.415), (0.52, 0.325), "center", RED),
+        ("Frontal Lobe (dlPFC/mPFC)", "Executive control & trust", (0.30, 0.66), (0.12, 0.818), (0.04, 0.855), "left", GOLD),
+        ("Motor Cortex (M1)", "Voluntary movement (Mu)", (0.47, 0.72), (0.44, 0.838), (0.44, 0.875), "center", CYAN),
+        ("Somatosensory (S1)", "Touch & proprioception", (0.55, 0.72), (0.82, 0.818), (0.96, 0.855), "right", TEAL),
+        ("Parietal Lobe", "Spatial integration", (0.67, 0.68), (0.80, 0.718), (0.96, 0.725), "right", INK_SUB),
+        ("Occipital Lobe", "Vision & SSVEP", (0.745, 0.59), (0.80, 0.59), (0.96, 0.59), "right", PURPLE),
+        ("Temporal Lobe", "Hearing, speech, memory", (0.47, 0.56), (0.24, 0.452), (0.04, 0.445), "left", ORANGE),
+        ("Cerebellum", "Balance & coordination", (0.64, 0.505), (0.77, 0.452), (0.96, 0.445), "right", GREEN),
+        ("Brainstem & Spine", "Breathing (pre-Bötzinger)", (0.585, 0.47), (0.535, 0.382), (0.52, 0.342), "center", RED),
     ]
-    for title, sub, xy, xytext, ha, col in callouts:
+    for title, sub, xy, lstart, txy, ha, col in callouts:
         axL.annotate(
-            "", xy=xy, xytext=xytext,
-            arrowprops=dict(arrowstyle="-|>", color=col, lw=1.2, alpha=0.85,
-                            connectionstyle="arc3,rad=0.08"),
+            "", xy=xy, xytext=lstart,
+            arrowprops=dict(arrowstyle="-|>", color=col, lw=1.3, alpha=0.9,
+                            connectionstyle="arc3,rad=0.06"),
             zorder=5
         )
-        axL.scatter([xy[0]], [xy[1]], s=34, color=col, edgecolor=BG, linewidth=1.2, zorder=6)
-        axL.text(xytext[0], xytext[1] + 0.016, title, fontsize=8.4, fontweight="bold",
+        axL.scatter([xy[0]], [xy[1]], s=40, color=col, edgecolor=BG, linewidth=1.3, zorder=6)
+        axL.text(txy[0], txy[1] + 0.015, title, fontsize=8.4, fontweight="bold",
                  color=col, ha=ha, va="bottom", zorder=7)
-        axL.text(xytext[0], xytext[1] + 0.002, sub, fontsize=7.3,
+        axL.text(txy[0], txy[1] + 0.002, sub, fontsize=7.3,
                  color=INK_SUB, ha=ha, va="top", zorder=7)
 
     # Bottom inset inside left panel: Intracellular Action Potential + Neuroplasticity
