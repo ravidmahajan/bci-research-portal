@@ -712,7 +712,7 @@ function openGalleryLightbox(idx) {
   if (citeBtn) {
     citeBtn.textContent = "⎘ Copy BibTeX";
     citeBtn.onclick = async () => {
-      const bib = `@misc{bci_exhibit_${item.slug.replace(/[^a-z0-9]/gi, "_")},\n  title = {${item.title}},\n  note = {Archival Plate ${code}, Scale ${scale.scale}, Closed-Loop BCI Research Suite Monograph},\n  year = {2026}\n}`;
+      const bib = `@misc{brain_bioscan_${item.slug.replace(/[^a-z0-9]/gi, "_")},\n  title = {${item.title}},\n  howpublished = {Brain / Bio-Scan Portal — Curatorial Neuroscience Monograph},\n  note = {Plate ${code}, Chapter ${scale.roman} (${scale.shortLabel})},\n  year = {2026}\n}`;
       try {
         await navigator.clipboard.writeText(bib);
         citeBtn.textContent = "✓ BibTeX Copied";
@@ -772,7 +772,7 @@ async function initGallery() {
     });
   });
 
-  // Reading list toggle
+  // Reading list toggle & exports (.bib / .md)
   document.getElementById("gal-saved-toggle")?.addEventListener("click", () => {
     GalleryState.savedOnly = !GalleryState.savedOnly;
     if (GalleryState.viewMode === "tours") {
@@ -781,6 +781,51 @@ async function initGallery() {
     }
     updateSavedCounter();
     renderGalleryBody();
+  });
+
+  function _downloadGalleryExport(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      URL.revokeObjectURL(a.href);
+      a.remove();
+    }, 300);
+  }
+
+  document.getElementById("gal-export-bib")?.addEventListener("click", () => {
+    if (!GalleryState.manifest) return;
+    const items = GalleryState.savedSlugs.size
+      ? GalleryState.manifest.items.filter((it) => GalleryState.savedSlugs.has(it.slug))
+      : GalleryState.filteredItems;
+    const bib = items
+      .map((item) => {
+        const code = getPlateCode(item);
+        const scale = getScaleMeta(item.category);
+        return `@misc{brain_bioscan_${item.slug.replace(/[^a-z0-9]/gi, "_")},\n  title = {${item.title}},\n  howpublished = {Brain / Bio-Scan Portal — Curatorial Neuroscience Monograph},\n  note = {Plate ${code}, Chapter ${scale.roman} (${scale.shortLabel})},\n  year = {2026}\n}`;
+      })
+      .join("\n\n");
+    _downloadGalleryExport("neuroscience_exhibits.bib", bib + "\n", "text/plain;charset=utf-8");
+  });
+
+  document.getElementById("gal-export-md")?.addEventListener("click", () => {
+    if (!GalleryState.manifest) return;
+    const items = GalleryState.savedSlugs.size
+      ? GalleryState.manifest.items.filter((it) => GalleryState.savedSlugs.has(it.slug))
+      : GalleryState.filteredItems;
+    const lines = [
+      "# Curatorial Neuroscience Reading List",
+      "",
+      ...items.map((item) => {
+        const code = getPlateCode(item);
+        const scale = getScaleMeta(item.category);
+        return `## ${code} — ${item.title} *(Chapter ${scale.roman}: ${scale.shortLabel})*\n${item.detailed_description}\n\n- **BCI Connection:** ${item.bci_link}\n`;
+      }),
+    ];
+    _downloadGalleryExport("neuroscience_reading_list.md", lines.join("\n"), "text/markdown;charset=utf-8");
   });
 
   // Search input

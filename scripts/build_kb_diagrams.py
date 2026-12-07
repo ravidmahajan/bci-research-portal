@@ -617,7 +617,7 @@ def build_epilepsy_scorecard():
         (0.345, 0.31, RED, "3–11 MIN · CRITICAL WINDOW",
          "Cardiorespiratory Collapse → Terminal Apnea (≤11 min)\nPre-Bötzinger brainstem hypoxia precedes arrest"),
         (0.675, 0.305, "#f43f5e", "11–15 MIN · TERMINAL",
-         "Cardiac Arrest / Asystole (5.1 / 1,000 py EMU)\nLast breath precedes last heartbeat in 100% of cases"),
+         "Cardiac Arrest / Asystole (5.1 / 1,000 py EMU)\nLast breath preceded asystole in 10/10 monitored cases"),
     ]
     for cx, cw, col, hd, bd in cards_m:
         rounded_box(ax1, cx, 0.07, cw, 0.40, fc=WELL, ec=col, lw=1.0, r=0.015, zorder=3)

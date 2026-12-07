@@ -125,7 +125,7 @@
     { name: "Sub-Scalp EEG", inv: "Minimally Invasive", physics: "Electrical potentials recorded under skin, outside skull", res: "Durable months-to-years telemetry; low channel count", trade: "No craniotomy; built for ultra-long-term 3-yr epilepsy tracking (Epiminder Minder FDA De Novo/510(k); UNEEG SubQ)." },
     { name: "Endovascular Stentrode", inv: "Minimally Invasive", physics: "Cortical potentials recorded from inside cerebral blood vessel via jugular catheter", res: "Avoids open skull surgery; moderate signal bandwidth", trade: "Nitinol mesh stent (Synchron); constrained to blood-vessel geometry & chronic lead reliability (Gen-2 trial paused Nov 2026)." },
     { name: "Cortical Surface (ECoG / Epidural)", inv: "Invasive", physics: "High-density microelectrode film resting on/over brain surface", res: "Strong balance of spatial precision & millisecond timing", trade: "Avoids penetrating neural parenchyma (Precision Layer 7 <30d 510(k), China NMPA-approved Neuracle NEO, ONWARD WIMAGINE, INBRAIN graphene)." },
-    { name: "Intracortical Penetrating Arrays", inv: "Invasive", physics: "Single-neuron action potential spikes + local field potentials", res: "Finest cellular (~50 µm) spatial & 1 ms temporal resolution", trade: "Powers fastest speech (97.5% acc, 10 ms voice) & cursor BCIs (Blackrock Utah Array, Neuralink N1, Paradromics Connexus, Axoft Fleuron); highest surgical/glosis challenge." },
+    { name: "Intracortical Penetrating Arrays", inv: "Invasive", physics: "Single-neuron action potential spikes + local field potentials", res: "Finest cellular (~50 µm) spatial & 1 ms temporal resolution", trade: "Powers fastest speech (97.5% acc, 10 ms voice) & cursor BCIs (Blackrock Utah Array, Neuralink N1, Paradromics Connexus, Axoft Fleuron); highest surgical/gliosis challenge." },
     { name: "Surface EMG (Peripheral)", inv: "Peripheral", physics: "Spinal motor-unit electrical bursts amplified at limb muscles", res: "High SNR; millisecond volitional motor intent", trade: "Surgery-free neuromotor bridge driving bionic prosthetics (Coapt/Ottobock/IBT) & Meta's calibration-free wristband (Nature 2025); requires intact peripheral nerves." }
   ];
 
@@ -155,22 +155,34 @@
   ];
 
   const LANDMARK_PAPERS = [
-    { year: "1929", era: "classic", authors: "Hans Berger", contrib: "First published human scalp EEG and occipital alpha rhythm.", why: "Proved human electrical brain rhythms can be measured non-invasively outside the skull." },
-    { year: "1973", era: "classic", authors: "Jacques J. Vidal", contrib: "Coined 'Brain-Computer Interface' and outlined direct neural communication (working demo 1977).", why: "Founded modern BCI systems engineering." },
-    { year: "1988", era: "classic", authors: "Farwell & Donchin", contrib: "P300 oddball virtual-keyboard speller.", why: "Established the classic reactive EEG communication benchmark." },
-    { year: "1990s", era: "classic", authors: "Pfurtscheller & colleagues", contrib: "Event-Related Desynchronization (ERD) of sensorimotor Mu/Beta rhythms.", why: "Underpins motor-imagery BCIs and post-stroke neurorehabilitation." },
-    { year: "1996", era: "classic", authors: "Makeig, Bell, Jung & Sejnowski", contrib: "Independent Component Analysis (ICA) for EEG.", why: "Enabled mathematical unmixing of eye blinks and cardiac artifacts from genuine brain sources." },
-    { year: "2002 / 2003", era: "classic", authors: "Wolpaw et al. (Clin. Neurophysiol.); Parasuraman", contrib: "Formal clinical BCI framework (Wolpaw); coined Neuroergonomics (Parasuraman).", why: "Defined clinical BCI taxonomy and real-world 'brain at work' HCI science." },
-    { year: "2006 / 2012", era: "classic", authors: "Hochberg et al. (Nature)", contrib: "BrainGate intracortical cursor and 3D robotic arm control in tetraplegia.", why: "Proved multi-year human device control via penetrating microelectrode arrays." },
-    { year: "2009 / 2012", era: "classic", authors: "Suzana Herculano-Houzel (PNAS)", contrib: "Measured ~86 billion human neurons and ~20 W resting scaling.", why: "Corrected textbook '100 billion' myths with quantitative primate neuroanatomy." },
-    { year: "2011", era: "classic", authors: "Zander & Kothe", contrib: "Formalized Active, Reactive, and Passive BCI taxonomy.", why: "Shifted HCI toward unobtrusive real-time cognitive-state adaptation." },
-    { year: "2013", era: "classic", authors: "Ryvlin et al. (The Lancet Neurology)", contrib: "MORTEMUS international SUDEP pathophysiology study (160 EMUs).", why: "Mapped the 3–11 minute post-seizure terminal apnea cascade preceding cardiac arrest." },
-    { year: "2018–2020", era: "tools", authors: "Jayaram & Barachant; Pion-Tonachini et al.; Chang et al.", contrib: "MOABB BCI benchmarks (updated 2025), ICLabel automated component classifier, and ASR real-time artifact reconstruction.", why: "Standardized reproducible EEG cleaning and fair cross-dataset ML evaluation." },
-    { year: "2021 / 2023", era: "modern", authors: "Willett et al.; Metzger et al.; Lorach et al. (Nature); Tang et al. (Nat. Neurosci.)", contrib: "Imagined handwriting (90 cpm), attempted speech (62 wpm, 23.8% WER), wireless brain–spine walking bridge, and fMRI semantic decoding.", why: "Catalyzed modern clinical speech restoration, SCI mobility, and mental-privacy research." },
-    { year: "2023", era: "modern", authors: "Violante et al. (Nature Neuroscience)", contrib: "Non-invasive Temporal Interference (TI) stimulation of the deep human hippocampus.", why: "Demonstrated focal deep-brain neuromodulation without surgery." },
-    { year: "2024", era: "modern", authors: "Card et al. (NEJM); Herr et al. (Nat. Med.); Jiang et al. (ICLR)", contrib: "97.5% sustained ALS speech accuracy (8.4 mos), AMI biomimetic prosthetic leg, and LaBraM EEG foundation model.", why: "United sustained clinical accuracy, surgical proprioception, and foundation-model scaling." },
-    { year: "2025", era: "modern", authors: "Wairagkar (Nature); Littlejohn (Nat. Neurosci.); Kunz (Cell); Holz/Palanker (NEJM); Meta (Nature); Bhagubai (Sci. Data)", contrib: "10 ms direct voice synthesis, 80 ms streaming, inner-speech 98.75% mental password, PRIMA vision chip, calibration-free sEMG wristband, and SeizeIT2 open dataset.", why: "Pivotal year connecting instantaneous voice, sight restoration, cognitive privacy gates, and wearables." },
-    { year: "2026", era: "modern", authors: "Topoglu, Krueger, de Visser & Ayaz (Science Robotics); Lévy et al. (Nat. Neurosci.)", contrib: "Expressive robot error trust collapse & oxytocin vigilance; Meta Brain2Qwerty MEG (29% CER) vs. EEG (67% CER).", why: "Clarified social-trust neurobiology in HRI and non-invasive brain-to-text physical limits." }
+    { id: "berger1929", year: "1929", era: "classic", authors: "Hans Berger", contrib: "First published human scalp EEG and occipital alpha rhythm.", why: "Proved human electrical brain rhythms can be measured non-invasively outside the skull.", url: "https://doi.org/10.1007/BF01797193", bibtex: "@article{berger1929elektrenkephalogramm,\n  author = {Berger, Hans},\n  title = {Ueber das Elektrenkephalogramm des Menschen},\n  journal = {Archiv fuer Psychiatrie und Nervenkrankheiten},\n  volume = {87},\n  pages = {527--570},\n  year = {1929},\n  doi = {10.1007/BF01797193}\n}" },
+    { id: "vidal1973", year: "1973", era: "classic", authors: "Jacques J. Vidal", contrib: "Coined 'Brain-Computer Interface' and outlined direct neural communication (working demo 1977).", why: "Founded modern BCI systems engineering.", url: "https://doi.org/10.1146/annurev.bb.02.060173.001105", bibtex: "@article{vidal1973toward,\n  author = {Vidal, Jacques J.},\n  title = {Toward Direct Brain-Computer Communication},\n  journal = {Annual Review of Biophysics and Bioengineering},\n  volume = {2},\n  pages = {157--180},\n  year = {1973},\n  doi = {10.1146/annurev.bb.02.060173.001105}\n}" },
+    { id: "farwell1988", year: "1988", era: "classic", authors: "Farwell & Donchin", contrib: "P300 oddball virtual-keyboard speller.", why: "Established the classic reactive EEG communication benchmark.", url: "https://doi.org/10.1016/0013-4694(88)90149-6", bibtex: "@article{farwell1988talking,\n  author = {Farwell, Lawrence A. and Donchin, Emanuel},\n  title = {Talking off the top of your head: toward a mental prosthesis utilizing event-related brain potentials},\n  journal = {Electroencephalography and Clinical Neurophysiology},\n  volume = {70},\n  number = {6},\n  pages = {510--523},\n  year = {1988},\n  doi = {10.1016/0013-4694(88)90149-6}\n}" },
+    { id: "pfurtscheller1999", year: "1990s", era: "classic", authors: "Pfurtscheller & Lopes da Silva", contrib: "Event-Related Desynchronization (ERD) of sensorimotor Mu/Beta rhythms.", why: "Underpins motor-imagery BCIs and post-stroke neurorehabilitation.", url: "https://doi.org/10.1016/S1388-2457(99)00141-8", bibtex: "@article{pfurtscheller1999erd,\n  author = {Pfurtscheller, Gert and Lopes da Silva, Fernando H.},\n  title = {Event-related EEG/MEG synchronization and desynchronization: basic principles},\n  journal = {Clinical Neurophysiology},\n  volume = {110},\n  number = {11},\n  pages = {1842--1857},\n  year = {1999},\n  doi = {10.1016/S1388-2457(99)00141-8}\n}" },
+    { id: "makeig1996", year: "1996", era: "classic", authors: "Makeig, Bell, Jung & Sejnowski", contrib: "Independent Component Analysis (ICA) for EEG.", why: "Enabled mathematical unmixing of eye blinks and cardiac artifacts from genuine brain sources.", url: "https://proceedings.neurips.cc/paper/1995/hash/754dda4b1ba34c6fa89716b85d68532b-Abstract.html", bibtex: "@inproceedings{makeig1996ica,\n  author = {Makeig, Scott and Bell, Anthony J. and Jung, Tzyy-Ping and Sejnowski, Terrence J.},\n  title = {Independent Component Analysis of Electroencephalographic Data},\n  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},\n  volume = {8},\n  year = {1996}\n}" },
+    { id: "wolpaw2002", year: "2002 / 2003", era: "classic", authors: "Wolpaw et al. (Clin. Neurophysiol.); Parasuraman", contrib: "Formal clinical BCI framework (Wolpaw); coined Neuroergonomics (Parasuraman).", why: "Defined clinical BCI taxonomy and real-world 'brain at work' HCI science.", url: "https://doi.org/10.1016/S1388-2457(02)00057-3", bibtex: "@article{wolpaw2002bci,\n  author = {Wolpaw, Jonathan R. and Birbaumer, Niels and McFarland, Dennis J. and Pfurtscheller, Gert and Vaughan, Theresa M.},\n  title = {Brain--computer interfaces for communication and control},\n  journal = {Clinical Neurophysiology},\n  volume = {113},\n  number = {6},\n  pages = {767--791},\n  year = {2002},\n  doi = {10.1016/S1388-2457(02)00057-3}\n}" },
+    { id: "hochberg2006", year: "2006 / 2012", era: "classic", authors: "Hochberg et al. (Nature)", contrib: "BrainGate intracortical cursor and 3D robotic arm control in tetraplegia.", why: "Proved multi-year human device control via penetrating microelectrode arrays.", url: "https://doi.org/10.1038/nature04970", bibtex: "@article{hochberg2006neuronal,\n  author = {Hochberg, Leigh R. and Serruya, Mijail D. and Friehs, Gerhard M. and others},\n  title = {Neuronal ensemble control of prosthetic devices by a human with tetraplegia},\n  journal = {Nature},\n  volume = {442},\n  pages = {164--171},\n  year = {2006},\n  doi = {10.1038/nature04970}\n}" },
+    { id: "herculano2012", year: "2009 / 2012", era: "classic", authors: "Suzana Herculano-Houzel (PNAS)", contrib: "Measured ~86 billion human neurons and ~20 W resting scaling.", why: "Corrected textbook '100 billion' myths with quantitative primate neuroanatomy.", url: "https://doi.org/10.1073/pnas.1201895109", bibtex: "@article{herculanohouzel2012remarkable,\n  author = {Herculano-Houzel, Suzana},\n  title = {The remarkable, yet not extraordinary, human brain as a scaled-up primate brain and its associated cost},\n  journal = {PNAS},\n  volume = {109},\n  number = {Suppl 1},\n  pages = {10661--10668},\n  year = {2012},\n  doi = {10.1073/pnas.1201895109}\n}" },
+    { id: "zander2011", year: "2011", era: "classic", authors: "Zander & Kothe", contrib: "Formalized Active, Reactive, and Passive BCI taxonomy.", why: "Shifted HCI toward unobtrusive real-time cognitive-state adaptation.", url: "https://doi.org/10.1088/1741-2560/8/2/025005", bibtex: "@article{zander2011towards,\n  author = {Zander, Thorsten O. and Kothe, Christian},\n  title = {Towards passive brain--computer interfaces: applying brain--computer interface technology to human--machine systems in general},\n  journal = {Journal of Neural Engineering},\n  volume = {8},\n  number = {2},\n  pages = {025005},\n  year = {2011},\n  doi = {10.1088/1741-2560/8/2/025005}\n}" },
+    { id: "ryvlin2013", year: "2013", era: "classic", authors: "Ryvlin et al. (The Lancet Neurology)", contrib: "MORTEMUS international SUDEP pathophysiology study (160 EMUs).", why: "Mapped the 3–11 minute post-seizure terminal apnea cascade preceding cardiac arrest.", url: "https://doi.org/10.1016/S1474-4422(13)70214-X", bibtex: "@article{ryvlin2013mortemus,\n  author = {Ryvlin, Philippe and Nashef, Lina and Lhatoo, Samden D. and others},\n  title = {Incidence and mechanisms of cardiorespiratory arrests in epilepsy monitoring units (MORTEMUS): a retrospective study},\n  journal = {The Lancet Neurology},\n  volume = {12},\n  number = {10},\n  pages = {966--977},\n  year = {2013},\n  doi = {10.1016/S1474-4422(13)70214-X}\n}" },
+    { id: "moabb2018", year: "2018–2020", era: "tools", authors: "Jayaram & Barachant; Pion-Tonachini et al.; Chang et al.", contrib: "MOABB BCI benchmarks (updated 2025), ICLabel automated component classifier, and ASR real-time artifact reconstruction.", why: "Standardized reproducible EEG cleaning and fair cross-dataset ML evaluation.", url: "https://doi.org/10.1088/1741-2552/aadea0", bibtex: "@article{jayaram2018moabb,\n  author = {Jayaram, Vinay and Barachant, Alexandre},\n  title = {MOABB: trustworthy algorithm benchmarking for BCIs},\n  journal = {Journal of Neural Engineering},\n  volume = {15},\n  number = {6},\n  pages = {066011},\n  year = {2018},\n  doi = {10.1088/1741-2552/aadea0}\n}" },
+    { id: "willett2023", year: "2021 / 2023", era: "modern", authors: "Willett et al.; Metzger et al.; Lorach et al. (Nature); Tang et al. (Nat. Neurosci.)", contrib: "Imagined handwriting (90 cpm), attempted speech (62 wpm, 23.8% WER), wireless brain–spine walking bridge, and fMRI semantic decoding.", why: "Catalyzed modern clinical speech restoration, SCI mobility, and mental-privacy research.", url: "https://doi.org/10.1038/s41586-023-06377-x", bibtex: "@article{willett2023speech,\n  author = {Willett, Francis R. and Kunz, Erin M. and Fan, Chaofei and others},\n  title = {A high-performance speech neuroprosthesis},\n  journal = {Nature},\n  volume = {620},\n  pages = {1031--1036},\n  year = {2023},\n  doi = {10.1038/s41586-023-06377-x}\n}" },
+    { id: "violante2023", year: "2023", era: "modern", authors: "Violante et al. (Nature Neuroscience)", contrib: "Non-invasive Temporal Interference (TI) stimulation of the deep human hippocampus.", why: "Demonstrated focal deep-brain neuromodulation without surgery.", url: "https://doi.org/10.1038/s41593-023-01456-8", bibtex: "@article{violante2023ti,\n  author = {Violante, Ines R. and Alania, Ketevan and Cassara, Antonino M. and others},\n  title = {Non-invasive temporal interference electrical stimulation of the human hippocampus},\n  journal = {Nature Neuroscience},\n  volume = {26},\n  pages = {1994--2004},\n  year = {2023},\n  doi = {10.1038/s41593-023-01456-8}\n}" },
+    { id: "card2024", year: "2024", era: "modern", authors: "Card et al. (NEJM); Herr et al. (Nat. Med.); Jiang et al. (ICLR)", contrib: "97.5% sustained ALS speech accuracy (8.4 mos), AMI biomimetic prosthetic leg, and LaBraM EEG foundation model.", why: "United sustained clinical accuracy, surgical proprioception, and foundation-model scaling.", url: "https://doi.org/10.1056/NEJMoa2314132", bibtex: "@article{card2024speech,\n  author = {Card, Nicholas S. and Wairagkar, Maitreyee and Iacobacci, Carrina and others},\n  title = {An Accurate and Rapidly Calibrating Speech Neuroprosthesis},\n  journal = {New England Journal of Medicine},\n  volume = {391},\n  pages = {609--618},\n  year = {2024},\n  doi = {10.1056/NEJMoa2314132}\n}" },
+    { id: "wairagkar2025", year: "2025", era: "modern", authors: "Wairagkar (Nature); Littlejohn (Nat. Neurosci.); Kunz (Cell); Holz/Palanker (NEJM); Meta (Nature); Bhagubai (Sci. Data)", contrib: "10 ms direct voice synthesis, 80 ms streaming, inner-speech 98.75% mental password, PRIMA vision chip, calibration-free sEMG wristband, and SeizeIT2 open dataset.", why: "Pivotal year connecting instantaneous voice, sight restoration, cognitive privacy gates, and wearables.", url: "https://pubmed.ncbi.nlm.nih.gov/?term=Wairagkar+instantaneous+voice+synthesis+2025+Nature", bibtex: "@article{wairagkar2025voice,\n  author = {Wairagkar, Maitreyee and Card, Nicholas S. and Singer-Clark, Tyler and others},\n  title = {An instantaneous voice-synthesis neuroprosthesis},\n  journal = {Nature},\n  year = {2025}\n}" },
+    { id: "topoglu2026", year: "2026", era: "modern", authors: "Topoglu, Krueger, de Visser & Ayaz (Science Robotics); Lévy et al. (Nat. Neurosci.)", contrib: "Expressive robot error trust collapse & oxytocin vigilance; Meta Brain2Qwerty MEG (29% CER) vs. EEG (67% CER).", why: "Clarified social-trust neurobiology in HRI and non-invasive brain-to-text physical limits.", url: "https://drexel.edu/biomed/news-and-events/news/2026/August/Ayaz-expressive-robot-mistakes/", bibtex: "@article{topoglu2026hri,\n  author = {Topoglu, Yigit and Krueger, Frank and de Visser, Ewart J. and Ayaz, Hasan},\n  title = {Multilevel dynamics of the brain, hormones, mind, and behavior in social human-robot interaction},\n  journal = {Science Robotics},\n  year = {2026}\n}" }
+  ];
+
+  const OPEN_DATASETS = [
+    { name: "BCI Competition IV (2a & 2b)", cat: "EEG", mod: "22-ch EEG + 3 EOG (250 Hz)", subjects: "9 subjects · 4-class Motor Imagery", license: "Open Research", url: "https://www.bbci.de/competition/iv/" },
+    { name: "PhysioNet EEGMMIDB", cat: "EEG", mod: "64-ch EEG (160 Hz, BCI2000)", subjects: "109 subjects · Motor Execution & Imagery", license: "ODC-By 1.0", url: "https://physionet.org/content/eegmmidb/1.0.0/" },
+    { name: "SeizeIT2 (OpenNeuro BIDS)", cat: "Clinical Epilepsy", mod: "Behind-ear EEG + ECG + EMG (250 Hz) + IMU", subjects: "125 patients · 11,626 hrs · 883 focal seizures", license: "CC0 (Public Domain)", url: "https://openneuro.org/" },
+    { name: "Temple University Hospital (TUH) EEG Corpus", cat: "Clinical Epilepsy", mod: "Clinical scalp EEG (10–20 montage)", subjects: ">60,000 clinical EEG sessions (seizure/artifact/abnormal)", license: "Open Registration", url: "https://isip.piconepress.com/projects/tuh_eeg/" },
+    { name: "MOABB (Mother of All BCI Benchmarks)", cat: "EEG", mod: "MI, P300 & SSVEP standardized Python API", subjects: "30+ aggregated public BCI datasets", license: "BSD-3-Clause", url: "https://moabb.neurotechx.com/" },
+    { name: "SEED / DEAP / WESAD", cat: "sEMG / Multimodal", mod: "EEG + PPG + EDA + Temp + Resp", subjects: "Affective states, valence/arousal & wearable stress", license: "Academic Request / Open", url: "https://bcmi.sjtu.edu.cn/home/seed/" },
+    { name: "NinaPro (DB1–DB10)", cat: "sEMG / Multimodal", mod: "Multi-channel forearm sEMG + kinematics", subjects: "Intact & amputee upper-limb hand grasps", license: "Academic Open", url: "https://ninapro.hevs.ch/" },
+    { name: "WAY-EEG-GAL", cat: "sEMG / Multimodal", mod: "32-ch EEG (500 Hz) + 5-ch sEMG + grasp force", subjects: "12 subjects · 3,936 grasp-and-lift trials", license: "CC BY 4.0", url: "https://www.nature.com/articles/sdata201447" },
+    { name: "Human Connectome Project (HCP)", cat: "MRI / Connectome", mod: "3T/7T Structural MRI, dMRI (DTI), tfMRI, MEG", subjects: "1,200 healthy young adults", license: "HCP Open Access", url: "https://www.humanconnectome.org/" }
   ];
 
   const STARTUPS = [
@@ -229,16 +241,48 @@
   ];
 
   // State
+  const SAVED_PAPERS_KEY = "bci-kb-saved-papers-v1";
+  let savedPaperIds = new Set();
+  try {
+    const raw = JSON.parse(localStorage.getItem(SAVED_PAPERS_KEY) || "[]");
+    if (Array.isArray(raw)) savedPaperIds = new Set(raw);
+  } catch { /* ignore */ }
+
+  function persistSavedPapers() {
+    try {
+      localStorage.setItem(SAVED_PAPERS_KEY, JSON.stringify([...savedPaperIds]));
+    } catch { /* ignore */ }
+  }
+
+  function downloadTextFile(filename, content, mime = "text/plain;charset=utf-8") {
+    const blob = new Blob([content], { type: mime });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      URL.revokeObjectURL(a.href);
+      a.remove();
+    }, 300);
+  }
+
   let activeChapter = "ch1";
   let activeWave = "mu";
   let activeModFilter = "All";
   let activePaperEra = "all";
+  let paperSavedOnly = false;
   let paperSearch = "";
+  let activeDatasetCat = "All";
+  let datasetSearch = "";
   let startupTier = "All";
   let startupMod = "All";
   let startupSearch = "";
   let glossarySearch = "";
   let globalSearch = "";
+  let calcFs = 250;
+  let calcWindow = 2.0;
+  let calcBand = "mu";
 
   function esc(val) {
     return String(val ?? "")
@@ -358,6 +402,93 @@
     `;
   }
 
+  function renderEegCalculator() {
+    const bands = {
+      delta: { label: "Delta (0.5–4 Hz)", fLow: 0.5, fHigh: 4 },
+      theta: { label: "Theta (4–8 Hz)", fLow: 4, fHigh: 8 },
+      alpha: { label: "Alpha (8–12 Hz)", fLow: 8, fHigh: 12 },
+      mu: { label: "Mu / SMR (8–13 Hz)", fLow: 8, fHigh: 13 },
+      beta: { label: "Beta (13–30 Hz)", fLow: 13, fHigh: 30 },
+      gamma: { label: "High-Gamma (30–80 Hz)", fLow: 30, fHigh: 80 }
+    };
+    const b = bands[calcBand] || bands.mu;
+    const nyquist = calcFs / 2;
+    const df = 1 / calcWindow;
+    const samples = Math.round(calcFs * calcWindow);
+    const cycles = b.fLow * calcWindow;
+    const minWinFor3Cycles = (3 / b.fLow).toFixed(2);
+
+    let advisory = `OK: ${cycles.toFixed(1)} full cycles of ${b.fLow} Hz fit in a ${calcWindow}s window (≥3 cycles recommended for stable PSD/ERD) and ${b.fHigh} Hz is safely below the ${nyquist} Hz Nyquist limit.`;
+    let warn = false;
+    if (b.fHigh >= nyquist * 0.8) {
+      advisory = `WARNING: High edge (${b.fHigh} Hz) approaches or exceeds 80% of Nyquist (${nyquist} Hz). Increase sampling rate fs to at least ${Math.ceil(b.fHigh * 3)} Hz for clean anti-aliasing.`;
+      warn = true;
+    } else if (cycles < 3) {
+      advisory = `ADVISORY: Only ${cycles.toFixed(1)} cycles of ${b.fLow} Hz fit in ${calcWindow}s. Increase epoch window to ≥${minWinFor3Cycles}s for reliable spectral power estimation in ${b.label}.`;
+      warn = true;
+    }
+
+    return `
+      <div class="kb-card">
+        <span class="kb-badge-mini">PHD BENCH UTILITY · SIGNAL PROCESSING</span>
+        <h4>Interactive EEG Sampling &amp; FFT Resolution Calculator</h4>
+        <p class="kb-sub">Verify Nyquist bounds, spectral bin spacing (Δf = 1 / T), and minimum epoch length before designing your preprocessing pipeline.</p>
+        <div class="kb-calc-controls">
+          <label>Sampling Rate (f<sub>s</sub>)
+            <select id="kb-calc-fs" class="kb-input">
+              ${[128, 250, 500, 1000, 2048].map((v) => `<option value="${v}" ${calcFs === v ? "selected" : ""}>${v} Hz</option>`).join("")}
+            </select>
+          </label>
+          <label>Epoch Window (T)
+            <select id="kb-calc-win" class="kb-input">
+              ${[0.5, 1.0, 2.0, 4.0, 8.0].map((v) => `<option value="${v}" ${calcWindow === v ? "selected" : ""}>${v.toFixed(1)} s</option>`).join("")}
+            </select>
+          </label>
+          <label>Target Frequency Band
+            <select id="kb-calc-band" class="kb-input">
+              ${Object.entries(bands).map(([k, obj]) => `<option value="${k}" ${calcBand === k ? "selected" : ""}>${esc(obj.label)}</option>`).join("")}
+            </select>
+          </label>
+        </div>
+        <div class="kb-kpi-row" style="margin-top:0.85rem;">
+          <div class="kb-kpi"><span class="kb-kpi-v">${nyquist} Hz</span><span class="kb-kpi-l">Nyquist Limit (f<sub>s</sub> / 2)</span></div>
+          <div class="kb-kpi"><span class="kb-kpi-v">${df.toFixed(3)} Hz</span><span class="kb-kpi-l">FFT Bin Resolution (Δf = 1/T)</span></div>
+          <div class="kb-kpi"><span class="kb-kpi-v">${samples.toLocaleString()}</span><span class="kb-kpi-l">Samples per Epoch (N = f<sub>s</sub>·T)</span></div>
+          <div class="kb-kpi"><span class="kb-kpi-v">${cycles.toFixed(1)}×</span><span class="kb-kpi-l">Cycles at ${b.fLow} Hz Edge</span></div>
+        </div>
+        <div class="kb-callout ${warn ? "kb-callout-warn" : ""}">${esc(advisory)}</div>
+      </div>
+
+      <div class="kb-card">
+        <span class="kb-badge-mini">PHD BENCH UTILITY · REPRODUCIBLE STARTER PIPELINES</span>
+        <h4>Copyable MNE-Python &amp; Lab Streaming Layer (LSL) Code Starters</h4>
+        <div class="kb-three-col" style="margin-top:0.75rem;">
+          <div class="kb-code-card">
+            <div class="kb-code-head"><strong>1. MNE Bandpass + Notch + ICA</strong><button type="button" class="kb-act-btn" data-copy-snippet="mne_ica">⎘ Copy</button></div>
+            <pre class="kb-code-pre">import mne
+raw = mne.io.read_raw_edf("sub01.edf", preload=True)
+raw.notch_filter([50., 60.]).filter(1., 40.)
+ica = mne.preprocessing.ICA(n_components=15, random_state=42)
+ica.fit(raw) # Pair with mne-icalabel to reject EOG/ECG</pre>
+          </div>
+          <div class="kb-code-card">
+            <div class="kb-code-head"><strong>2. Mu / Beta ERD Welch PSD</strong><button type="button" class="kb-act-btn" data-copy-snippet="mne_psd">⎘ Copy</button></div>
+            <pre class="kb-code-pre">psd = epochs.compute_psd(method="welch", fmin=8., fmax=30.)
+mu_power = psd.get_data(fmin=8., fmax=13.).mean(axis=-1)
+erd_pct = 100. * (mu_power - baseline) / baseline</pre>
+          </div>
+          <div class="kb-code-card">
+            <div class="kb-code-head"><strong>3. Real-Time LSL Stream (pylsl)</strong><button type="button" class="kb-act-btn" data-copy-snippet="pylsl">⎘ Copy</button></div>
+            <pre class="kb-code-pre">from pylsl import StreamInlet, resolve_byprop
+streams = resolve_byprop("type", "EEG", timeout=5)
+inlet = StreamInlet(streams[0])
+sample, ts = inlet.pull_sample() # Sub-ms aligned clock</pre>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderChapter2() {
     return `
       <div class="kb-ch-head">
@@ -411,6 +542,8 @@
           </div>
         </div>
       </div>
+
+      ${renderEegCalculator()}
 
       <div class="kb-card">
         <h4>Curated Visual Walkthroughs (External Learning Videos)</h4>
@@ -536,7 +669,7 @@
       <article class="kb-card">
         <span class="kb-badge-mini">4.2 · EPILEPSY, SUDEP, WEARABLES &amp; CLOSED-LOOP RNS</span>
         <h4>Tiered Epilepsy Monitoring: MORTEMUS Cascade, SeizeIT2 &amp; NeuroPace RNS</h4>
-        <p>Roughly <strong>3.4 million Americans</strong> live with epilepsy (~1/3 drug-resistant), and patients miss nearly 90% of absence seizures in self-reported diaries. The international <strong>MORTEMUS</strong> study (Ryvlin et al., <em>Lancet Neurology</em> 2013; 160 EMUs, 16 SUDEP deaths, 14 nocturnal, 5.1/1,000 py) mapped a stereotyped 3–15 minute post-seizure collapse where brainstem <strong>pre-Bötzinger hypoxia</strong> causes terminal apnea (≤11 min) before cardiac arrest in 100% of cases. Permanent closed-loop <strong>NeuroPace RNS</strong> (FDA-approved 2013) improved median seizure reduction from 44% (Yr 1) to <strong>75% at Year 9</strong> (LTT n=230; SUDEP 2.8/1,000 py) and <strong>82% at Year 3+</strong> in Real-World Outcomes (n=150), while enabling multiday circadian seizure forecasting (AUC 0.72–0.92).</p>
+        <p>Roughly <strong>3.4 million Americans</strong> live with epilepsy (~1/3 drug-resistant), and patients miss nearly 90% of absence seizures in self-reported diaries. The international <strong>MORTEMUS</strong> study (Ryvlin et al., <em>Lancet Neurology</em> 2013; 160 EMUs, 16 SUDEP deaths, 14 nocturnal, 5.1/1,000 py) mapped a stereotyped 3–15 minute post-seizure collapse where brainstem <strong>pre-Bötzinger hypoxia</strong> causes terminal apnea (≤11 min) before cardiac arrest in all 10 monitored cases with complete cardiorespiratory data. Permanent closed-loop <strong>NeuroPace RNS</strong> (FDA-approved 2013) improved median seizure reduction from 44% (Yr 1) to <strong>75% at Year 9</strong> (LTT n=230; SUDEP 2.8/1,000 py) and <strong>82% at Year 3+</strong> in Real-World Outcomes (n=150), while enabling multiday circadian seizure forecasting (AUC 0.72–0.92).</p>
         ${diagramCard("epilepsy")}
         <div class="kb-callout kb-callout-warn">
           <strong>2026 AES / Epilepsy Foundation / Danny Did Joint Position Statement Caveats:</strong> FDA-cleared wrist detectors (Empatica Embrace2 / EpiMonitor on EmbracePlus) work best for convulsive tonic-clonic seizures but miss most nonconvulsive focal events, suffer caregiver alert fatigue, and experience physiological baseline shifts across NREM/REM sleep. Crucially, <strong>there is insufficient evidence that wearables prevent SUDEP</strong>, diverse skin-tone/ethnic populations remain under-validated, and non-hospital data ownership requires strict safeguards. Open datasets like <strong>SeizeIT2</strong> (<em>Sci. Data</em> Jul 2025; 125 patients, 11,626 hrs, 883 focal seizures, BIDS CC0) aim to close the focal-seizure gap.
@@ -741,19 +874,40 @@
   function renderChapter7() {
     const q = paperSearch.trim().toLowerCase();
     const list = LANDMARK_PAPERS.filter((p) => {
+      if (paperSavedOnly && !savedPaperIds.has(p.id)) return false;
       if (activePaperEra !== "all" && p.era !== activePaperEra) return false;
       if (!q) return true;
       return `${p.year} ${p.authors} ${p.contrib} ${p.why}`.toLowerCase().includes(q);
     });
 
+    const dsCats = ["All", "EEG", "Clinical Epilepsy", "sEMG / Multimodal", "MRI / Connectome"];
+    const dq = datasetSearch.trim().toLowerCase();
+    const dsList = OPEN_DATASETS.filter((d) => {
+      if (activeDatasetCat !== "All" && d.cat !== activeDatasetCat) return false;
+      if (!dq) return true;
+      return `${d.name} ${d.cat} ${d.mod} ${d.subjects} ${d.license}`.toLowerCase().includes(dq);
+    });
+
     return `
       <div class="kb-ch-head">
-        <span class="kb-kicker">CHAPTER 07 · ESSENTIAL RESEARCH CANON (1929–2026)</span>
-        <h3>Chronological Landmark Papers Across Neuroscience, Signal Processing &amp; BCI</h3>
-        <p>Filter by era or search by author, journal, or breakthrough to build a structured primary-literature foundation from Hans Berger's 1929 scalp EEG through 2026 clinical milestones.</p>
+        <span class="kb-kicker">CHAPTER 07 · PRIMARY LITERATURE &amp; OPEN BENCHMARK DATASETS</span>
+        <h3>Chronological Landmark Canon (1929–2026) &amp; Open Research Datasets</h3>
+        <p>Open primary publications directly via DOI/PubMed, copy clean BibTeX for Overleaf/Zotero, bookmark papers to your research list, or jump straight to canonical open BCI and neuroimaging datasets.</p>
       </div>
 
       <div class="kb-card">
+        <div class="kb-card-top">
+          <div>
+            <h4>Landmark Research Canon (1929–2026)</h4>
+            <p class="kb-sub">Click any <strong>DOI / Source ↗</strong> link to inspect the paper or copy <strong>BibTeX</strong> in one click.</p>
+          </div>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <button type="button" class="btn ${paperSavedOnly ? "btn-primary" : ""}" id="kb-paper-saved-toggle">${paperSavedOnly ? `★ Saved (${savedPaperIds.size}) · ON` : `☆ Saved (${savedPaperIds.size})`}</button>
+            <button type="button" class="btn" id="kb-export-bib" title="Download saved (or all visible) papers as .bib">⬇ Export .bib</button>
+            <button type="button" class="btn" id="kb-export-md" title="Download saved (or all visible) papers as Markdown notes">⬇ Export .md</button>
+          </div>
+        </div>
+
         <div class="kb-toolbar">
           <div class="kb-filter-pills">
             <button type="button" class="kb-pill ${activePaperEra === "all" ? "active" : ""}" data-paper-era="all">All (${LANDMARK_PAPERS.length})</button>
@@ -767,17 +921,62 @@
         <div class="kb-table-wrap">
           <table class="kb-table">
             <thead>
-              <tr><th>Year</th><th>Authors &amp; Venue</th><th>Core Contribution</th><th>Why It Matters</th></tr>
+              <tr><th>Year</th><th>Authors &amp; Venue</th><th>Core Contribution</th><th>Why It Matters</th><th>Citation &amp; Source</th></tr>
             </thead>
             <tbody>
-              ${list.length ? list.map((p) => `
+              ${list.length ? list.map((p) => {
+                const isSaved = savedPaperIds.has(p.id);
+                return `
+                  <tr>
+                    <td><span class="kb-year-pill">${esc(p.year)}</span></td>
+                    <td><strong>${esc(p.authors)}</strong></td>
+                    <td>${esc(p.contrib)}</td>
+                    <td>${esc(p.why)}</td>
+                    <td style="white-space:nowrap;">
+                      <div class="kb-paper-acts">
+                        <a class="kb-act-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">DOI / Paper ↗</a>
+                        <button type="button" class="kb-act-btn" data-copy-bib="${esc(p.id)}">⎘ BibTeX</button>
+                        <button type="button" class="kb-act-btn ${isSaved ? "is-saved" : ""}" data-save-paper="${esc(p.id)}">${isSaved ? "★" : "☆"}</button>
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              }).join("") : `<tr><td colspan="5" class="kb-empty">No landmark papers match your current filter.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="kb-card">
+        <div class="kb-card-top">
+          <div>
+            <h4>Open BCI &amp; Neuroimaging Benchmark Datasets (${dsList.length})</h4>
+            <p class="kb-sub">Canonical public datasets for reproducible PhD experiments, cross-subject validation, and foundation-model benchmarking.</p>
+          </div>
+          <input id="kb-ds-search" class="kb-input" type="search" placeholder="Filter datasets (BIDS, EEG, sEMG, seizure…)" value="${esc(datasetSearch)}" aria-label="Search open datasets" />
+        </div>
+
+        <div class="kb-filter-pills" style="margin-bottom:0.8rem;">
+          ${dsCats.map((c) => `<button type="button" class="kb-pill ${activeDatasetCat === c ? "active" : ""}" data-ds-cat="${esc(c)}">${esc(c)}</button>`).join("")}
+        </div>
+
+        <div class="kb-table-wrap">
+          <table class="kb-table">
+            <thead>
+              <tr><th>Dataset</th><th>Category</th><th>Modalities &amp; Specs</th><th>Cohort / Scope</th><th>License &amp; Access</th></tr>
+            </thead>
+            <tbody>
+              ${dsList.length ? dsList.map((d) => `
                 <tr>
-                  <td><span class="kb-year-pill">${esc(p.year)}</span></td>
-                  <td><strong>${esc(p.authors)}</strong></td>
-                  <td>${esc(p.contrib)}</td>
-                  <td>${esc(p.why)}</td>
+                  <td><strong>${esc(d.name)}</strong></td>
+                  <td><span class="kb-gloss-cat">${esc(d.cat)}</span></td>
+                  <td>${esc(d.mod)}</td>
+                  <td>${esc(d.subjects)}</td>
+                  <td style="white-space:nowrap;">
+                    <a class="kb-act-link" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.license)} ↗</a>
+                  </td>
                 </tr>
-              `).join("") : `<tr><td colspan="4" class="kb-empty">No landmark papers match "${esc(paperSearch)}".</td></tr>`}
+              `).join("") : `<tr><td colspan="5" class="kb-empty">No open datasets match "${esc(datasetSearch)}".</td></tr>`}
             </tbody>
           </table>
         </div>
@@ -1153,6 +1352,70 @@
       });
     }
 
+    root.querySelector("#kb-paper-saved-toggle")?.addEventListener("click", () => {
+      paperSavedOnly = !paperSavedOnly;
+      renderKnowledgeBase();
+    });
+
+    root.querySelectorAll("[data-copy-bib]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const p = LANDMARK_PAPERS.find((x) => x.id === btn.dataset.copyBib);
+        if (!p) return;
+        try {
+          await navigator.clipboard.writeText(p.bibtex);
+          btn.textContent = "✓ Copied";
+          setTimeout(() => { btn.textContent = "⎘ BibTeX"; }, 1600);
+        } catch {
+          btn.textContent = "✓ Ready";
+        }
+      });
+    });
+
+    root.querySelectorAll("[data-save-paper]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pid = btn.dataset.savePaper;
+        if (savedPaperIds.has(pid)) savedPaperIds.delete(pid);
+        else savedPaperIds.add(pid);
+        persistSavedPapers();
+        renderKnowledgeBase();
+      });
+    });
+
+    root.querySelector("#kb-export-bib")?.addEventListener("click", () => {
+      const target = savedPaperIds.size
+        ? LANDMARK_PAPERS.filter((p) => savedPaperIds.has(p.id))
+        : LANDMARK_PAPERS;
+      const content = target.map((p) => p.bibtex).join("\n\n") + "\n";
+      downloadTextFile("bci_landmark_papers.bib", content);
+    });
+
+    root.querySelector("#kb-export-md")?.addEventListener("click", () => {
+      const target = savedPaperIds.size
+        ? LANDMARK_PAPERS.filter((p) => savedPaperIds.has(p.id))
+        : LANDMARK_PAPERS;
+      const lines = [
+        "# BCI & Neuroscience Literature Reading List",
+        "",
+        ...target.map((p) => `- **${p.year} — ${p.authors}**: ${p.contrib} *(${p.why})* — [Paper](${p.url})`),
+      ];
+      downloadTextFile("bci_reading_list.md", lines.join("\n") + "\n", "text/markdown;charset=utf-8");
+    });
+
+    root.querySelectorAll("[data-ds-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeDatasetCat = btn.dataset.dsCat;
+        renderKnowledgeBase();
+      });
+    });
+
+    const dsSearch = root.querySelector("#kb-ds-search");
+    if (dsSearch) {
+      dsSearch.addEventListener("input", (e) => {
+        datasetSearch = e.target.value;
+        renderKnowledgeBase();
+      });
+    }
+
     root.querySelectorAll("[data-st-tier]").forEach((btn) => {
       btn.addEventListener("click", () => {
         startupTier = btn.dataset.stTier;
@@ -1182,6 +1445,38 @@
         renderKnowledgeBase();
       });
     }
+
+    root.querySelector("#kb-calc-fs")?.addEventListener("change", (e) => {
+      calcFs = Number(e.target.value);
+      renderKnowledgeBase();
+    });
+    root.querySelector("#kb-calc-win")?.addEventListener("change", (e) => {
+      calcWindow = Number(e.target.value);
+      renderKnowledgeBase();
+    });
+    root.querySelector("#kb-calc-band")?.addEventListener("change", (e) => {
+      calcBand = e.target.value;
+      renderKnowledgeBase();
+    });
+
+    const CODE_SNIPPETS = {
+      mne_ica: `import mne\nraw = mne.io.read_raw_edf("sub01.edf", preload=True)\nraw.notch_filter([50., 60.]).filter(1., 40.)\nica = mne.preprocessing.ICA(n_components=15, random_state=42)\nica.fit(raw)  # Pair with mne-icalabel to reject EOG/ECG`,
+      mne_psd: `psd = epochs.compute_psd(method="welch", fmin=8., fmax=30.)\nmu_power = psd.get_data(fmin=8., fmax=13.).mean(axis=-1)\nerd_pct = 100. * (mu_power - baseline) / baseline`,
+      pylsl: `from pylsl import StreamInlet, resolve_byprop\nstreams = resolve_byprop("type", "EEG", timeout=5)\ninlet = StreamInlet(streams[0])\nsample, ts = inlet.pull_sample()  # Sub-ms aligned clock`,
+    };
+    root.querySelectorAll("[data-copy-snippet]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const code = CODE_SNIPPETS[btn.dataset.copySnippet];
+        if (!code) return;
+        try {
+          await navigator.clipboard.writeText(code);
+          btn.textContent = "✓ Copied";
+          setTimeout(() => { btn.textContent = "⎘ Copy"; }, 1600);
+        } catch {
+          btn.textContent = "✓ Ready";
+        }
+      });
+    });
 
     root.querySelectorAll("[data-kb-zoom]").forEach((el) => {
       const open = () => {

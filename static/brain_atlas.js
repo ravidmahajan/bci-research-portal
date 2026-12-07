@@ -19,7 +19,7 @@ const BRAIN_REGIONS = [
     etymology: "Latin: tempora — the lobe beneath the temple",
     functionText: "Processes auditory input, speech comprehension, episodic memory, and emotional valence/arousal.",
     electrodes: ["T7", "T8", "FT7", "FT8"],
-    bands: "Beta (14–30 Hz) & Gamma (30–45 Hz)",
+    bands: "Beta (13–30 Hz) & Gamma (30+ Hz)",
     bciProject: { tab: "kb", label: "Knowledge Base: Brain Basics & Epilepsy/Temporal Circuits" },
     polygon: "240,520 260,455 312,408 420,392 542,358 652,358 722,415 755,505 730,588 640,602 500,618 380,642 295,622 242,568",
   },
@@ -30,7 +30,7 @@ const BRAIN_REGIONS = [
     etymology: "Precentral gyrus anterior to the central sulcus",
     functionText: "Executes voluntary contralateral hand, arm, foot, and tongue movement commands via corticospinal tracts.",
     electrodes: ["C3", "Cz", "C4", "C1", "C2"],
-    bands: "Mu (8–12 Hz) & Beta (13–30 Hz) ERD/ERS",
+    bands: "Mu (8–13 Hz) & Beta (13–30 Hz) ERD/ERS",
     bciProject: { tab: "kb", label: "Knowledge Base: Motor Imagery & Mu/Beta ERD" },
     polygon: "492,42 582,58 548,128 506,196 486,265 470,330 454,385 388,396 396,345 410,272 428,195 464,114",
   },
@@ -41,7 +41,7 @@ const BRAIN_REGIONS = [
     etymology: "Postcentral gyrus immediately posterior to the central sulcus",
     functionText: "Integrates tactile touch, finger proprioception, and grasp force feedback essential for closed-loop control.",
     electrodes: ["CP3", "CP1", "CPz", "CP2", "CP4"],
-    bands: "Mu (8–12 Hz) & Sensorimotor Beta",
+    bands: "Mu (8–13 Hz) & Sensorimotor Beta (13–30 Hz)",
     bciProject: { tab: "kb", label: "Knowledge Base: Bionic Haptics & Sensorimotor Feedback" },
     polygon: "582,58 662,78 625,152 595,222 566,295 542,358 454,385 470,330 486,265 506,196 548,128",
   },
@@ -52,7 +52,7 @@ const BRAIN_REGIONS = [
     etymology: "Latin: prae ('before') + frons ('forehead')",
     functionText: "Governs executive attention, working memory, and emotion regulation; sits above the orbits (prone to EOG blink shortcuts).",
     electrodes: ["Fp1", "Fp2", "AF3", "AF4"],
-    bands: "Theta (4–7 Hz) & Frontal Alpha",
+    bands: "Theta (4–8 Hz) & Frontal Alpha (8–12 Hz)",
     bciProject: { tab: "kb", label: "Knowledge Base: Prefrontal fNIRS & HRI Trust" },
     polygon: "54,290 88,195 172,130 178,240 186,360 225,488 196,528 112,505 56,425 36,355",
   },
@@ -116,9 +116,9 @@ const BRAIN_REGIONS = [
     name: "cerebellum",
     category: "Hindbrain Motor Coordinator",
     etymology: "Latin: cerebellum — 'little brain'",
-    functionText: "Fine-tunes movement timing, smoothness, posture balance, and real-time motor error correction.",
-    electrodes: ["Subcortical / Posterior Fossa"],
-    bands: "High-Freq Cerebellar Timing & Motor Coordination",
+    functionText: "Fine-tunes movement timing, smoothness, posture balance, and real-time motor error correction. Note: standard scalp EEG cannot cleanly isolate deep cerebellar signals directly; MEG or specialized cerebellar montages are typically required.",
+    electrodes: ["Posterior Fossa (Limited Scalp EEG · MEG/fMRI Preferred)"],
+    bands: "Cerebellar Timing (Poorly Resolved by Routine Scalp EEG)",
     bciProject: { tab: "gallery", label: "Exhibits: Cerebellar Forward Models & Coordination" },
     polygon: "550,604 675,598 836,606 866,636 840,702 770,740 668,750 602,718 564,666",
   },
@@ -127,16 +127,65 @@ const BRAIN_REGIONS = [
     name: "brainstem",
     category: "Midbrain, Pons & Medulla",
     etymology: "Central stalk linking cortex and spinal cord",
-    functionText: "Relays corticospinal motor commands and regulates autonomic heart rate (PPG) and sympathetic arousal (EDA).",
-    electrodes: ["Autonomic Output: PPG / HRV & EDA"],
-    bands: "Autonomic Sympathetic / Parasympathetic Tone",
+    functionText: "Relays corticospinal motor commands and regulates breathing (pre-Bötzinger complex), heart rate, and sympathetic arousal. Note: routine scalp EEG does not resolve deep brainstem nuclei directly; studies use specialized ABRs or peripheral PPG/EDA autonomic proxies.",
+    electrodes: ["Deep Subcortical (ABR / Peripheral PPG & EDA Proxies)"],
+    bands: "Autonomic Proxies (PPG/HRV & EDA) · Auditory Brainstem Response",
     bciProject: { tab: "eanatomy", label: "Brain e-Anatomy: Brainstem & Pre-Bötzinger Anatomy" },
     polygon: "482,622 550,604 578,680 624,735 658,756 676,822 645,834 610,814 556,725 496,660",
   },
 ];
 
+const PARADIGM_PRESETS = [
+  {
+    id: "mi",
+    label: "Motor Imagery (ERD)",
+    regionId: "primary-motor-cortex",
+    electrodes: ["C3", "Cz", "C4", "FC3", "FC4", "CP3", "CP4", "Pz"],
+    feature: "Contralateral Mu (8–13 Hz) & Beta (13–30 Hz) Event-Related Desynchronization",
+    confounders: "Jaw/neck EMG (>20 Hz), subtle overt muscle contraction (audit with forearm sEMG), 50/60 Hz line noise.",
+    mne: `ch_names = ['C3', 'Cz', 'C4', 'FC3', 'FC4', 'CP3', 'CP4', 'Pz']\nraw.pick(ch_names).set_montage('standard_1020').filter(8., 30., fir_design='firwin')`
+  },
+  {
+    id: "p300",
+    label: "P300 Speller",
+    regionId: "parietal-lobe",
+    electrodes: ["Fz", "Cz", "Pz", "P3", "P4", "PO7", "PO8", "Oz"],
+    feature: "Time-locked centro-parietal positive ERP peak ~300 ms post-target flash",
+    confounders: "Ocular blinks & saccades (EOG), slow electrode drift (<0.1 Hz); epoch −0.2 to +0.8 s with baseline correction.",
+    mne: `ch_names = ['Fz', 'Cz', 'Pz', 'P3', 'P4', 'PO7', 'PO8', 'Oz']\nraw.pick(ch_names).filter(0.1, 20.) # Preserve P300 ERP waveform`
+  },
+  {
+    id: "ssvep",
+    label: "SSVEP Flicker",
+    regionId: "occipital-lobe",
+    electrodes: ["O1", "Oz", "O2", "PO3", "POz", "PO4", "PO7", "PO8"],
+    feature: "Narrowband visual-cortex PSD peaks at stimulus flicker frequency (f0) and harmonics (2f0, 3f0)",
+    confounders: "Eyes-closed occipital Alpha (8–12 Hz) overlap, monitor refresh-rate jitter, neck muscle tension.",
+    mne: `ch_names = ['O1', 'Oz', 'O2', 'PO3', 'POz', 'PO4', 'PO7', 'PO8']\nraw.pick(ch_names).filter(4., 45.) # Capture fundamental + 2nd/3rd harmonics`
+  },
+  {
+    id: "workload",
+    label: "Cognitive Workload",
+    regionId: "prefrontal-cortex",
+    electrodes: ["Fp1", "Fp2", "AF3", "AF4", "F3", "Fz", "F4", "Pz"],
+    feature: "Frontal-midline Theta (4–8 Hz, Fz) rise paired with parietal Alpha (8–12 Hz, Pz) suppression",
+    confounders: "Severe frontal EOG blink shortcuts (Fp1/Fp2) & brow furrowing EMG — always apply ICA/ICLabel + ocular occlusion checks.",
+    mne: `ch_names = ['Fp1', 'Fp2', 'AF3', 'AF4', 'F3', 'Fz', 'F4', 'Pz']\nraw.pick(ch_names).filter(1., 40.) # Follow with ICA to remove EOG`
+  },
+  {
+    id: "epilepsy",
+    label: "Focal Epilepsy (Temporal)",
+    regionId: "temporal-lobe",
+    electrodes: ["T7", "T8", "FT7", "FT8", "TP7", "TP8", "F7", "F8"],
+    feature: "Rhythmic ictal spike-and-wave evolution (0.5–60 Hz) & behind-the-ear ambulatory focal seizure signatures",
+    confounders: "Chewing/temporalis muscle EMG (20–100 Hz), motion jolts, sleep-stage baseline shifts (NREM/REM).",
+    mne: `ch_names = ['T7', 'T8', 'FT7', 'FT8', 'TP7', 'TP8', 'F7', 'F8']\nraw.pick(ch_names).notch_filter([50., 60.]).filter(0.5, 60.)`
+  }
+];
+
 const BrainAtlasState = {
   index: 0,
+  activeParadigmId: null,
 };
 
 function _preloadBrainAssets() {
@@ -278,6 +327,57 @@ function renderBrainAtlas() {
   pillsEl.querySelectorAll("[data-reg-idx]").forEach((btn) => {
     btn.addEventListener("click", () => selectRegionByIndex(Number(btn.dataset.regIdx)));
   });
+
+  const pPillsEl = document.getElementById("atlas-paradigm-pills");
+  const pCardEl = document.getElementById("atlas-paradigm-card");
+  if (pPillsEl && pCardEl) {
+    pPillsEl.innerHTML = PARADIGM_PRESETS.map((p) => {
+      const active = p.id === BrainAtlasState.activeParadigmId ? "active" : "";
+      return `<button type="button" class="pill-opt ${active}" data-paradigm-id="${p.id}">${p.label}</button>`;
+    }).join("");
+    pPillsEl.querySelectorAll("[data-paradigm-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pid = btn.dataset.paradigmId;
+        BrainAtlasState.activeParadigmId = BrainAtlasState.activeParadigmId === pid ? null : pid;
+        const preset = PARADIGM_PRESETS.find((x) => x.id === BrainAtlasState.activeParadigmId);
+        if (preset) {
+          selectRegionById(preset.regionId);
+        } else {
+          renderBrainAtlas();
+        }
+      });
+    });
+
+    const curPreset = PARADIGM_PRESETS.find((x) => x.id === BrainAtlasState.activeParadigmId);
+    if (curPreset) {
+      pCardEl.style.display = "block";
+      pCardEl.innerHTML = `
+        <div class="atlas-p-top">
+          <div>
+            <strong>${curPreset.label} — Recommended 10–20 Montage</strong>
+            <span class="atlas-p-chs">${curPreset.electrodes.join(" · ")}</span>
+          </div>
+          <button type="button" class="btn btn-primary" id="atlas-copy-mne">⎘ Copy MNE-Python Snippet</button>
+        </div>
+        <p><b>Target Biomarker:</b> ${curPreset.feature}</p>
+        <p><b>Primary Artifact Confounders:</b> ${curPreset.confounders}</p>
+        <pre class="kb-code-pre">${curPreset.mne}</pre>
+      `;
+      const copyBtn = document.getElementById("atlas-copy-mne");
+      copyBtn?.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(curPreset.mne);
+          copyBtn.textContent = "✓ Copied MNE Snippet";
+          setTimeout(() => { copyBtn.textContent = "⎘ Copy MNE-Python Snippet"; }, 1600);
+        } catch {
+          copyBtn.textContent = "✓ Ready";
+        }
+      });
+    } else {
+      pCardEl.style.display = "none";
+      pCardEl.innerHTML = "";
+    }
+  }
 }
 
 function initBrainAtlas() {

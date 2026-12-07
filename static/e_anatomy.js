@@ -591,7 +591,7 @@ const EA_BRIEFS = [
     takeaways: [
       "Store multimodal MRI/EEG cohorts in BIDS format for effortless cross-tool interoperability.",
       "Use FreeSurfer + MNE-Python to link structural T1 MRI directly to real-time cortical ROI decoding.",
-      "All 20 high-resolution Brain e-Anatomy plates on this page are downloadable with one click for study & teaching.",
+      "All high-resolution Brain e-Anatomy plates on this page are downloadable with one click for academic study & teaching.",
     ],
   },
 ];
@@ -607,6 +607,8 @@ function getAllPacsItems() {
     ...(typeof EA_CLINICAL_CASES !== "undefined" ? EA_CLINICAL_CASES : []),
   ];
 }
+
+let eaCaseAttributions = {};
 
 let eaState = {
   scope: "all",
@@ -1221,6 +1223,22 @@ function openPacsViewer(id) {
     });
   });
 
+  const attrEl = document.getElementById("ea-v-attribution");
+  if (attrEl) {
+    const attr = eaCaseAttributions[item.image];
+    if (attr) {
+      attrEl.style.display = "block";
+      attrEl.innerHTML = `
+        <strong>Image Provenance &amp; License</strong>
+        <span>${eaEsc(attr.file)}</span>
+        <span>Credit: ${eaEsc(attr.artist)} · License: <b>${eaEsc(attr.license)}</b> · <a href="${eaEsc(attr.source_url)}" target="_blank" rel="noopener noreferrer">Wikimedia Source ↗</a></span>
+      `;
+    } else {
+      attrEl.style.display = "none";
+      attrEl.innerHTML = "";
+    }
+  }
+
   resetPacsControls();
   if (eaState.activePinId != null) {
     selectPacsLandmark(eaState.activePinId);
@@ -1463,6 +1481,13 @@ function initEAnatomy() {
       if (e.target === briefDlg) briefDlg.close();
     });
   }
+
+  fetch("/assets/eanatomy/case_attributions.json")
+    .then((r) => (r.ok ? r.json() : {}))
+    .then((data) => {
+      eaCaseAttributions = data || {};
+    })
+    .catch(() => {});
 
   renderEAnatomySections();
 }

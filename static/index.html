@@ -163,8 +163,17 @@
         </div>
 
         <div class="atlas-region-strip">
-          <span class="atlas-strip-label">Jump to Brain Region (11 Cortical &amp; Subcortical BCI Targets)</span>
+          <span class="atlas-strip-label">Jump to Brain Region (Cortical &amp; Subcortical BCI Targets)</span>
           <div id="atlas-region-pills" class="pill-group"></div>
+        </div>
+
+        <div class="atlas-paradigm-strip">
+          <div class="atlas-paradigm-head">
+            <span class="atlas-strip-label">PhD Paradigm → 10–20 EEG Montage Presets</span>
+            <span class="atlas-explore-hint">Select a BCI paradigm to highlight its cortical target, recommended electrodes, confounders &amp; MNE-Python list</span>
+          </div>
+          <div id="atlas-paradigm-pills" class="pill-group"></div>
+          <div id="atlas-paradigm-card" class="atlas-paradigm-card" style="display:none;"></div>
         </div>
       </div>
     </section>
@@ -237,6 +246,8 @@
         <div class="cur-toolbar">
           <input id="gallery-search" class="search-input" type="search" placeholder="Search exhibits by ID, mechanism, or concept (amygdala, myelin, DTI, Stroop, H.M., McGurk)…" aria-label="Search neuroscience exhibits" />
           <button id="gal-saved-toggle" type="button" class="pill-opt" aria-label="Filter by personal Reading List">☆ Reading List (0)</button>
+          <button id="gal-export-bib" type="button" class="btn" title="Export Reading List (or current plates) to BibTeX">⬇ .bib</button>
+          <button id="gal-export-md" type="button" class="btn" title="Export Reading List (or current plates) to Markdown">⬇ .md</button>
           <span id="gallery-match-count" class="cur-match-count" aria-live="polite"></span>
         </div>
       </div>
@@ -365,6 +376,9 @@
           <h4>Cross-Linked Atlas Views</h4>
           <div id="ea-v-related" class="ea-rel-wrap"></div>
         </div>
+
+        <div id="ea-v-attribution" class="ea-attribution-box" style="display:none;"></div>
+        <p class="ea-disclaimer">Educational &amp; research reference only — not intended for clinical diagnosis or patient care.</p>
       </aside>
     </div>
   </dialog>
@@ -437,8 +451,8 @@
   </dialog>
 
   <footer>
-    <span>Brain / Bio-Scan BCI Suite</span>
-    <span>Clinical Neuroanatomy · Neuroscience Exhibits · BCI Knowledge Base</span>
+    <span>Brain / Bio-Scan Portal — Clinical Neuroanatomy · Exhibits · BCI Knowledge Base</span>
+    <span>Educational &amp; Research Reference Only · Not for Clinical Diagnosis</span>
   </footer>
 
   <script src="/app.js" defer></script>
