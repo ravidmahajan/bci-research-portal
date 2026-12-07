@@ -1,0 +1,37 @@
+{
+  "case_meningioma.jpg": {
+    "wikimedia_title": "File:MRIMeningioma.png",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/MRIMeningioma.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  "case_ftd_pet_mri.jpg": {
+    "wikimedia_title": "File:Pick's disease.png",
+    "license": "CC BY-SA 3.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Pick%27s_disease.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  "case_fazekas_flair.jpg": {
+    "wikimedia_title": "File:Leucoaraiose1.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Leucoaraiose1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  "case_brain_hemorrhage.jpg": {
+    "wikimedia_title": "File:Hemorrhagic stroke.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Hemorrhagic_stroke.jpg/1280px-Hemorrhagic_stroke.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "case_artery_dissection.jpg": {
+    "wikimedia_title": "File:Angio MR.jpg",
+    "license": "CC BY 2.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Angio_MR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  "case_brainstem_metastasis.jpg": {
+    "wikimedia_title": "File:Brain MRI 133200 T1 ce.png",
+    "license": "CC BY-SA 3.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Brain_MRI_133200_T1_ce.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  "case_iih_icp_mri.jpg": {
+    "wikimedia_title": "File:Empty Sella MRT T2 sag 002.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Empty_Sella_MRT_T2_sag_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  }
+}

@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brain / Bio-Scan — Clinical Neuroanatomy, Exhibits &amp; BCI Knowledge Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/bioscan_theme.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">BCI</div>
+        <div>
+          <h1>BRAIN <span class="brand-slash">/</span> BIO-SCAN PORTAL</h1>
+          <p>Clinical Neuroanatomy Atlas · Neuroscience Exhibits · BCI Knowledge Base</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button id="theme-toggle" class="btn" type="button" aria-label="Toggle light or dark theme">☀ Light Mode</button>
+      </div>
+    </div>
+
+    <div class="tab-bar-wrap">
+      <nav class="tab-bar" role="tablist" aria-label="Portal Sections">
+        <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-overview" data-tab="overview">Overview</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-brain" data-tab="brain">Brain Explorer</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-eanatomy" data-tab="eanatomy">Brain e-Anatomy</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-gallery" data-tab="gallery">Exhibits</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-kb" data-tab="kb">Knowledge Base</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- OVERVIEW PANEL -->
+    <section id="panel-overview" class="panel active" role="tabpanel">
+      <div class="hero bioscan-hero">
+        <div class="bioscan-hero-left">
+          <div>
+            <span class="hero-kicker">BRAIN / BIO-SCAN · INTERACTIVE NEUROSCIENCE &amp; BCI PORTAL</span>
+            <h2>Clinical Neuroanatomy, 3D Cortical Exploration, Curated Exhibits &amp; BCI Knowledge Base</h2>
+            <p>
+              Explore photorealistic 3D cortical regions, interactive 3T MRI &amp; neuroradiology clinical cases, a multi-scale neuroscience exhibit monograph, and a 9-chapter Brain–Computer Interface knowledge base.
+            </p>
+          </div>
+
+          <div class="bioscan-actions">
+            <button type="button" class="btn btn-primary" onclick="switchTab('eanatomy')">Brain e-Anatomy</button>
+            <button type="button" class="btn" onclick="switchTab('kb')">Knowledge Base</button>
+            <button type="button" class="btn" onclick="switchTab('brain')">Brain Explorer</button>
+            <button type="button" class="btn" onclick="switchTab('gallery')">Exhibits</button>
+          </div>
+
+          <div class="bio-metrics-block" aria-label="Portal Coverage Overview">
+            <div class="bio-metrics-head">NEURAL ATLAS <span>INTERACTIVE SUITE</span></div>
+            <div class="bio-metric-row">
+              <span class="bio-metric-key">BIOLOGICAL HARDWARE</span>
+              <span class="bio-metric-val is-ok">~86B NEURONS · &gt;100T SYNAPSES · 20W</span>
+            </div>
+            <div class="bio-metric-row">
+              <span class="bio-metric-key">BRAIN E-ANATOMY</span>
+              <span class="bio-metric-val is-gold">HUMAN &amp; VET PACS · CLINICAL CASES · E-MRI</span>
+            </div>
+            <div class="bio-metric-row">
+              <span class="bio-metric-key">NEUROSCIENCE EXHIBITS</span>
+              <span class="bio-metric-val">CURATORIAL MONOGRAPH · GUIDED PHD TRAILS</span>
+            </div>
+            <div class="bio-metric-row">
+              <span class="bio-metric-key">3D BRAIN EXPLORER</span>
+              <span class="bio-metric-val">INTERACTIVE CORTICAL &amp; SUBCORTICAL ATLAS</span>
+            </div>
+            <div class="bio-metric-row">
+              <span class="bio-metric-key">BCI KNOWLEDGE BASE</span>
+              <span class="bio-metric-val is-gold">NEUROSCIENCE · SENSING · REGULATION · ECOSYSTEM</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="bioscan-console" aria-label="Interactive Bio-Scan Summary Block">
+          <div class="bioscan-console-top">
+            <div class="bioscan-console-title">SUMMARY BLOCK <span>/ BIO-SCAN</span></div>
+            <div class="bioscan-mode-switch" role="group" aria-label="Select Bio-Scan View">
+              <button type="button" class="bioscan-mode-btn active" data-bio-scan="cortex">3D CORTEX</button>
+              <button type="button" class="bioscan-mode-btn" data-bio-scan="sagittal">SAGITTAL</button>
+              <button type="button" class="bioscan-mode-btn" data-bio-scan="axial">AXIAL T2</button>
+              <button type="button" class="bioscan-mode-btn" data-bio-scan="mra">MRA</button>
+            </div>
+          </div>
+
+          <div class="bioscan-viewport" id="bioscan-viewport" title="Click to launch full Brain e-Anatomy PACS Atlas" onclick="switchTab('eanatomy')">
+            <div class="bioscan-sweep" aria-hidden="true"></div>
+            <img id="bioscan-img" class="bioscan-scan-img is-amber" src="/assets/eanatomy/brain_encephalon.jpg" alt="Interactive Bio-Scan 3D Brain Render" />
+            <div class="bioscan-hud-bl" id="bio-hud-label">3D CORTICAL SURFACE</div>
+          </div>
+
+          <div class="bioscan-twin">
+            <div class="bioscan-widget">
+              <div class="bioscan-widget-label">NEURAL OSCILLATION</div>
+              <svg class="bioscan-wave-svg" viewBox="0 0 180 54" fill="none" aria-hidden="true">
+                <path d="M2 30 C16 26, 24 14, 38 18 C52 22, 58 34, 72 20 C86 6, 98 10, 110 26 C122 42, 134 46, 146 34 C156 24, 166 22, 178 26" stroke="#e2b66d" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M2 30 C16 26, 24 14, 38 18 C52 22, 58 34, 72 20 C86 6, 98 10, 110 26 C122 42, 134 46, 146 34 C156 24, 166 22, 178 26 L178 54 L2 54 Z" fill="url(#bioWaveGrad)" opacity="0.22" />
+                <defs>
+                  <linearGradient id="bioWaveGrad" x1="0" y1="0" x2="0" y2="54" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#e2b66d" />
+                    <stop offset="100%" stop-color="#e2b66d" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="bioscan-widget-foot"><span>0.5–100 Hz</span> / EEG BANDS</div>
+            </div>
+
+            <div class="bioscan-widget">
+              <div class="bioscan-widget-label">BRAIN POWER</div>
+              <div class="bioscan-ring-wrap">
+                <svg width="62" height="62" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="3" />
+                  <circle id="bio-ring-arc" cx="32" cy="32" r="26" fill="none" stroke="#e2b66d" stroke-width="3" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="28" transform="rotate(-90 32 32)" />
+                </svg>
+                <span id="bio-ring-val" class="bioscan-ring-val">20W</span>
+              </div>
+              <div class="bioscan-widget-foot"><span>86B NEURONS</span> / REST</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div id="overview-stages" class="pipeline-grid" aria-label="Interactive Portal Sections"></div>
+    </section>
+
+    <!-- INTERACTIVE 3D BRAIN EXPLORER PANEL -->
+    <section id="panel-brain" class="panel" role="tabpanel">
+      <div id="brain-atlas-root" class="atlas-shell">
+        <div class="atlas-hud">
+          <div class="atlas-explore-heading">
+            <span class="atlas-explore-kicker">INTERACTIVE 3D CORTICAL EXPLORER</span>
+            <span class="atlas-explore-hint">Hover or click any cortical region on the 3D brain, or use ◀ / ▶ arrows</span>
+          </div>
+
+          <div class="atlas-hud-nav">
+            <span id="atlas-counter" class="atlas-stat-chip">1 / 11</span>
+            <button id="atlas-prev" type="button" class="btn">◀ Prev</button>
+            <button id="atlas-next" type="button" class="btn">Next ▶</button>
+          </div>
+        </div>
+
+        <div class="atlas-stage">
+          <div id="atlas-left-peek" class="atlas-left-peek" title="Click to jump to previous brain region"></div>
+          <div id="atlas-center-hero" class="atlas-center-hero"></div>
+          <aside id="atlas-right-mini" class="atlas-right-mini" aria-label="Anatomical reference and BCI link"></aside>
+        </div>
+
+        <div class="atlas-prompt-wrap">
+          <div id="atlas-kicker" class="atlas-kicker"></div>
+          <div id="atlas-word-display" class="atlas-word-display" aria-live="polite"></div>
+          <p id="atlas-etymology" class="atlas-etymology"></p>
+        </div>
+
+        <div class="atlas-region-strip">
+          <span class="atlas-strip-label">Jump to Brain Region (11 Cortical &amp; Subcortical BCI Targets)</span>
+          <div id="atlas-region-pills" class="pill-group"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRAIN E-ANATOMY CLINICAL RADIOLOGY ATLAS PANEL -->
+    <section id="panel-eanatomy" class="panel" role="tabpanel">
+      <div class="ea-shell">
+        <div class="ea-top-bar">
+          <div>
+            <div class="ea-kicker">INTERACTIVE CLINICAL NEUROANATOMY ATLAS</div>
+            <h2 class="ea-heading">e-Anatomy — Brain Search &amp; Clinical PACS Atlas</h2>
+            <p class="ea-lead">
+              Clinical neuroimaging modules, anatomical structures, comparative veterinary neuroanatomy, neuroradiology cases, and interactive e-MRI physics courses.
+            </p>
+          </div>
+          <div class="ea-search-box">
+            <label for="ea-search" class="sr-only">Search Brain e-Anatomy modules, cases, e-MRI physics, Latin parts, or vet anatomy</label>
+            <div class="ea-search-wrap">
+              <span class="ea-search-ico" aria-hidden="true">🔍</span>
+              <input id="ea-search" class="ea-search-input" type="search" placeholder="Search Brain, Meningioma, Fazekas, BOLD, DTI, Dog MRI, Dura mater, Ventriculi…" autocomplete="off" />
+            </div>
+            <div id="ea-match-count" class="ea-match-count" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div id="ea-scope-tabs" class="ea-scope-tabs" role="group" aria-label="Filter Brain Atlas by Species Scope">
+          <button type="button" class="ea-scope-btn active" data-ea-scope="all" aria-pressed="true">🔍 ALL (87)</button>
+          <button type="button" class="ea-scope-btn" data-ea-scope="human" aria-pressed="false">👤 HUMAN (67)</button>
+          <button type="button" class="ea-scope-btn" data-ea-scope="animal" aria-pressed="false">🐾 ANIMAL (20)</button>
+        </div>
+
+        <div class="ea-filter-bar">
+          <div id="ea-filter-pills" class="pill-group" role="group" aria-label="Filter Brain e-Anatomy categories">
+            <button type="button" class="pill-opt active" data-ea-filter="all">All Sections</button>
+            <button type="button" class="pill-opt" data-ea-filter="modules">Modules (12)</button>
+            <button type="button" class="pill-opt" data-ea-filter="parts">Anatomical Parts (28)</button>
+            <button type="button" class="pill-opt" data-ea-filter="vet">Vet-Anatomy (20)</button>
+            <button type="button" class="pill-opt" data-ea-filter="cases">e-Cases (24)</button>
+            <button type="button" class="pill-opt" data-ea-filter="courses">e-MRI &amp; Courses (14)</button>
+            <button type="button" class="pill-opt" data-ea-filter="briefs">Blog Posts (9)</button>
+            <button type="button" class="pill-opt" data-ea-filter="mri">MRI</button>
+            <button type="button" class="pill-opt" data-ea-filter="ct">CT</button>
+            <button type="button" class="pill-opt" data-ea-filter="vascular">Vascular</button>
+          </div>
+        </div>
+
+        <div id="ea-sections-root"></div>
+      </div>
+    </section>
+
+    <!-- NEUROSCIENCE EXHIBIT CURATORIAL MONOGRAPH PANEL -->
+    <section id="panel-gallery" class="panel" role="tabpanel">
+      <div class="cur-masthead">
+        <div class="cur-masthead-top">
+          <div>
+            <span class="hero-kicker">CURATORIAL MONOGRAPH · NEUROSCIENCE ARCHIVE</span>
+            <h2 class="cur-masthead-title">From Single Synapses to Conscious Society</h2>
+          </div>
+          <div id="gal-view-modes" class="pill-group" role="group" aria-label="Exhibit Display Mode">
+            <button type="button" class="pill-opt active" data-gal-view="monograph">🏛 Curatorial Monograph</button>
+            <button type="button" class="pill-opt" data-gal-view="tours">🧭 Guided PhD Trails</button>
+            <button type="button" class="pill-opt" data-gal-view="ledger">📋 Plate Catalog</button>
+          </div>
+        </div>
+
+        <div id="gal-scale-ladder" class="cur-scale-ladder" role="group" aria-label="Filter Exhibits by Chapter"></div>
+
+        <div id="gal-scale-thesis" class="cur-thesis-box"></div>
+
+        <div class="cur-toolbar">
+          <input id="gallery-search" class="search-input" type="search" placeholder="Search exhibits by ID, mechanism, or concept (amygdala, myelin, DTI, Stroop, H.M., McGurk)…" aria-label="Search neuroscience exhibits" />
+          <button id="gal-saved-toggle" type="button" class="pill-opt" aria-label="Filter by personal Reading List">☆ Reading List (0)</button>
+          <span id="gallery-match-count" class="cur-match-count" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div id="gallery-sections-root"></div>
+    </section>
+
+    <!-- KNOWLEDGE BASE PANEL (9 CHAPTERS · 7 REALISTIC DIAGRAMS) -->
+    <section id="panel-kb" class="panel" role="tabpanel">
+      <div id="kb-root"></div>
+    </section>
+
+  </main>
+
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-head">
+      <strong id="lightbox-title">Figure Preview</strong>
+      <button id="lightbox-close" class="btn" type="button">✕ Close</button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" src="" alt="Expanded research figure" />
+    </div>
+  </dialog>
+
+  <dialog id="gallery-lightbox" class="lightbox gallery-lightbox" aria-labelledby="glb-title">
+    <div class="lightbox-head">
+      <div>
+        <div id="glb-cat" class="glb-cat"></div>
+        <strong id="glb-title" class="glb-title">Exhibit Preview</strong>
+      </div>
+      <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+        <button id="glb-bookmark" class="btn" type="button">☆ Save</button>
+        <button id="glb-copy-cite" class="btn" type="button">⎘ Copy BibTeX</button>
+        <button id="glb-prev" class="btn" type="button" aria-label="Previous exhibit">◀ Prev</button>
+        <button id="glb-next" class="btn" type="button" aria-label="Next exhibit">Next ▶</button>
+        <a id="glb-download" class="btn btn-primary" href="#" download>⬇ Download Full-HD</a>
+        <button id="glb-close" class="btn" type="button">✕ Close</button>
+      </div>
+    </div>
+    <div class="glb-layout">
+      <div class="glb-img-wrap">
+        <img id="glb-img" src="" alt="Full-HD restored exhibit photograph" />
+      </div>
+      <div class="glb-info">
+        <div class="glb-meta-pill" id="glb-meta"></div>
+        <h4>Curatorial Scientific Commentary</h4>
+        <p id="glb-desc"></p>
+        <div class="cur-spot-inquiry">
+          <span>PHD SEMINAR REFLECTION</span>
+          <p id="glb-inquiry"></p>
+        </div>
+        <div class="glb-bci-box">
+          <strong>BCI Research Connection</strong>
+          <p id="glb-bci"></p>
+        </div>
+        <button id="glb-jump-proj" type="button" class="btn btn-primary" style="justify-content:center;"></button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="eanatomy-viewer" class="lightbox ea-pacs-dialog" aria-labelledby="ea-v-title">
+    <div class="lightbox-head ea-pacs-head">
+      <div>
+        <div id="ea-v-kicker" class="ea-v-kicker"></div>
+        <strong id="ea-v-title" class="ea-v-title">Brain Module</strong>
+        <div id="ea-v-latin" class="ea-v-latin"></div>
+      </div>
+      <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
+        <button id="ea-v-prev" class="btn" type="button" aria-label="Previous brain view">◀ Prev</button>
+        <button id="ea-v-next" class="btn" type="button" aria-label="Next brain view">Next ▶</button>
+        <a id="ea-v-download" class="btn btn-primary" href="#" download>⬇ Download HD</a>
+        <button id="ea-v-close" class="btn" type="button">✕ Close</button>
+      </div>
+    </div>
+
+    <div class="ea-pacs-toolbar" role="toolbar" aria-label="Clinical PACS image windowing controls">
+      <label class="ea-tool-slider">
+        <span>Brightness <b id="ea-val-bright">100%</b></span>
+        <input id="ea-rng-bright" type="range" min="50" max="180" value="100" />
+      </label>
+      <label class="ea-tool-slider">
+        <span>Contrast <b id="ea-val-contrast">100%</b></span>
+        <input id="ea-rng-contrast" type="range" min="60" max="200" value="100" />
+      </label>
+      <label class="ea-tool-slider">
+        <span>Zoom <b id="ea-val-zoom">1.0×</b></span>
+        <input id="ea-rng-zoom" type="range" min="1" max="2.2" step="0.1" value="1" />
+      </label>
+      <div class="ea-tool-btns">
+        <button id="ea-btn-invert" class="btn ea-tool-btn" type="button">◐ Invert</button>
+        <button id="ea-btn-pins" class="btn ea-tool-btn active" type="button">📍 Pins: ON</button>
+        <button id="ea-btn-reset" class="btn ea-tool-btn" type="button">↺ Reset</button>
+      </div>
+    </div>
+
+    <div class="ea-pacs-layout">
+      <div class="ea-pacs-stage">
+        <div id="ea-pacs-stage-inner" class="ea-pacs-stage-inner">
+          <img id="ea-pacs-img" src="" alt="Clinical brain neuroimaging view" />
+          <div id="ea-pacs-pins" class="ea-pacs-pins"></div>
+        </div>
+        <div id="ea-v-plane" class="ea-pacs-plane-bar"></div>
+      </div>
+
+      <aside class="ea-pacs-sidebar">
+        <div id="ea-v-case-workup" class="ea-case-workup" style="display:none;"></div>
+
+        <div id="ea-pacs-pin-detail" class="ea-pin-detail"></div>
+
+        <div class="ea-side-block">
+          <h4>Interactive Anatomical Landmarks</h4>
+          <div id="ea-v-landmarks" class="ea-lm-list"></div>
+        </div>
+
+        <div class="ea-side-block">
+          <h4>Clinical Overview</h4>
+          <p id="ea-v-summary" class="ea-side-text"></p>
+        </div>
+
+        <div class="glb-bci-box">
+          <strong>BCI &amp; Neuroengineering Relevance</strong>
+          <p id="ea-v-bci" style="margin:0;font-size:0.84rem;line-height:1.5;"></p>
+        </div>
+
+        <div class="ea-side-block">
+          <h4>Cross-Linked Atlas Views</h4>
+          <div id="ea-v-related" class="ea-rel-wrap"></div>
+        </div>
+      </aside>
+    </div>
+  </dialog>
+
+  <dialog id="eanatomy-course-modal" class="lightbox ea-course-dialog" aria-labelledby="ea-c-title">
+    <div class="lightbox-head">
+      <div>
+        <div id="ea-c-chapter" class="ea-v-kicker"></div>
+        <strong id="ea-c-title" class="ea-v-title">e-MRI Course</strong>
+        <div id="ea-c-sub" class="ea-v-latin"></div>
+      </div>
+      <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+        <a id="ea-c-download" class="btn btn-primary" href="#" download>⬇ Download Physics Plate</a>
+        <button id="ea-c-close" class="btn" type="button">✕ Close</button>
+      </div>
+    </div>
+    <div class="ea-course-layout">
+      <div class="ea-course-fig">
+        <img id="ea-c-img" src="" alt="e-MRI Physics Diagram" />
+      </div>
+      <div class="ea-course-content">
+        <div id="ea-c-eq" class="ea-eq-banner"></div>
+        <div id="ea-c-params" class="ea-params-pill"></div>
+        <p id="ea-c-summary" class="ea-side-text" style="font-size:0.9rem;"></p>
+        <div id="ea-c-sections" class="ea-course-secs"></div>
+        <div class="glb-bci-box">
+          <strong>BCI &amp; Neuroengineering Relevance</strong>
+          <p id="ea-c-bci" style="margin:0;font-size:0.84rem;line-height:1.5;"></p>
+        </div>
+        <div style="margin-top:0.5rem;display:flex;justify-content:flex-end;">
+          <button id="ea-c-jump" type="button" class="btn btn-primary"></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="eanatomy-foundations-modal" class="lightbox ea-brief-dialog" aria-labelledby="ea-f-title">
+    <div class="lightbox-head">
+      <div>
+        <div class="ea-v-kicker">STRUCTURED NEUROANATOMY CURRICULUM · 6 MODULES</div>
+        <strong id="ea-f-title" class="ea-v-title">Foundations of neuroanatomy course</strong>
+      </div>
+      <button id="ea-f-close" class="btn" type="button">✕ Close</button>
+    </div>
+    <p id="ea-f-summary" class="ea-side-text" style="margin-bottom:1rem;font-size:0.92rem;"></p>
+    <div id="ea-f-modules" class="ea-f-grid"></div>
+  </dialog>
+
+  <dialog id="eanatomy-brief-modal" class="lightbox ea-brief-dialog" aria-labelledby="ea-b-title">
+    <div class="lightbox-head">
+      <div>
+        <div id="ea-b-meta" class="ea-v-kicker"></div>
+        <strong id="ea-b-title" class="ea-v-title">Neuroimaging Brief</strong>
+      </div>
+      <button id="ea-b-close" class="btn" type="button">✕ Close</button>
+    </div>
+    <div class="ea-brief-body">
+      <div class="ea-brief-hero">
+        <img id="ea-b-img" src="" alt="Neuroimaging brief figure" />
+      </div>
+      <div id="ea-b-body" class="ea-brief-prose"></div>
+      <div class="ea-brief-takeaways">
+        <h4>Key Clinical &amp; Engineering Takeaways</h4>
+        <ul id="ea-b-takeaways"></ul>
+      </div>
+      <div style="margin-top:1rem;display:flex;justify-content:flex-end;">
+        <button id="ea-b-open-module" type="button" class="btn btn-primary">Open Related Module</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer>
+    <span>Brain / Bio-Scan BCI Suite</span>
+    <span>Clinical Neuroanatomy · Neuroscience Exhibits · BCI Knowledge Base</span>
+  </footer>
+
+  <script src="/app.js" defer></script>
+  <script src="/brain_atlas.js" defer></script>
+  <script src="/e_anatomy_extra.js" defer></script>
+  <script src="/e_anatomy.js" defer></script>
+  <script src="/gallery.js" defer></script>
+  <script src="/knowledge_base.js" defer></script>
+</body>
+</html>
