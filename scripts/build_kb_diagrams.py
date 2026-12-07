@@ -101,7 +101,7 @@ def add_header(fig, kicker: str, title: str, subtitle: str):
 
 def add_footer(fig, text: str):
     fig.text(0.032, 0.018, text, fontsize=8.3, color=INK_MUTED)
-    fig.text(0.968, 0.018, "BIO-SCAN KNOWLEDGE BASE · HD PLATE",
+    fig.text(0.968, 0.018, "BIO-SCAN KNOWLEDGE BASE · REFERENCE FIGURE",
              fontsize=8.0, color=BORDER_GOLD, ha="right", family="DejaVu Sans Mono")
 
 
@@ -568,7 +568,7 @@ def build_sensing_invasiveness_loop():
         axR_bg.text(0.11, yy + 0.011, m_t, fontsize=8.0, fontweight="bold", color=INK, va="center", zorder=5)
         axR_bg.text(0.11, yy - 0.014, m_d, fontsize=7.1, color=INK_SUB, va="center", zorder=5)
 
-    add_footer(fig, "Sources: BCI, HCI & Neuroscience Guide (Dec 2026); Real 3T Sagittal MRI & 3D Meninges Bio-Scan Plates; Violante (Nat. Neurosci. 2023).")
+    add_footer(fig, "Sources: BCI, HCI & Neuroscience Guide (Dec 2026); Real 3T Sagittal MRI & 3D Meninges Bio-Scan Renders; Violante (Nat. Neurosci. 2023).")
     out = OUT_DIR / "kb_sensing_invasiveness_loop.jpg"
     fig.savefig(out, dpi=130, facecolor=BG, pil_kwargs={"quality": 93})
     plt.close(fig)

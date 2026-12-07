@@ -111,7 +111,7 @@ const GUIDED_PHD_TOURS = [
     id: "tour-biophysics-bci",
     num: "TRAIL 01",
     title: "From Squid Giant Axon to Closed-Loop BCI",
-    duration: "6 Plates · Biophysics → Motor Decoding",
+    duration: "6 Exhibits · Biophysics → Motor Decoding",
     thesis:
       "Trace the physical chain of neural engineering from a single giant invertebrate axon to saltatory myelin speed, contralateral motor cortex planning, and high-DOF robotic hand control.",
     projectTab: "kb",
@@ -129,7 +129,7 @@ const GUIDED_PHD_TOURS = [
     id: "tour-predictive-brain",
     num: "TRAIL 02",
     title: "The Predictive Brain: Illusions, Conflict & Error Signals",
-    duration: "6 Plates · Active Inference → ErrP",
+    duration: "6 Exhibits · Active Inference → ErrP",
     thesis:
       "Explore how the brain predicts sensory consequences before they arrive — revealed dramatically when predictions clash with reality in self-tickling, Stroop conflict, and McGurk speech fusion.",
     projectTab: "brain",
@@ -147,7 +147,7 @@ const GUIDED_PHD_TOURS = [
     id: "tour-lifespan-connectome",
     num: "TRAIL 03",
     title: "Wiring, Plasticity & The 90-Year Lifespan Connectome",
-    duration: "7 Plates · Birth → Age 90 → Recovery",
+    duration: "7 Exhibits · Birth → Age 90 → Recovery",
     thesis:
       "Follow the human connectome across nine decades: from early synaptic explosion and competitive pruning to 3D white-matter tractography, healthy aging, and post-injury cortical reorganization.",
     projectTab: "eanatomy",
@@ -166,7 +166,7 @@ const GUIDED_PHD_TOURS = [
     id: "tour-affect-neuroethics",
     num: "TRAIL 04",
     title: "Affective Circuits, Shortcuts & Responsible Neuroethics",
-    duration: "5 Plates · Emotion → Autonomic → Privacy",
+    duration: "5 Exhibits · Emotion → Autonomic → Privacy",
     thesis:
       "Examine fast subcortical emotion highways and autonomic arousal markers alongside the ethical imperative for shortcut-audited, privacy-preserving neurotechnology.",
     projectTab: "kb",
@@ -358,14 +358,13 @@ function renderSpotlightPlate(item, flatIndex, scaleMeta) {
   const code = getPlateCode(item);
   const saved = GalleryState.savedSlugs.has(item.slug);
   return `
-    <article class="cur-spotlight" data-gal-idx="${flatIndex}" tabindex="0" role="button" aria-label="Inspect featured plate ${_gEsc(item.title)} in Full-HD">
+    <article class="cur-spotlight" data-gal-idx="${flatIndex}" tabindex="0" role="button" aria-label="Inspect featured exhibit ${_gEsc(item.title)}">
       <div class="cur-spot-media">
         <img src="${_gEsc(item.hd_url)}" alt="${_gEsc(item.title)}" loading="lazy" />
-        <span class="cur-plate-code">${code} · FEATURED PLATE</span>
-        <span class="gal-hd-badge" style="top:auto;bottom:0.7rem;left:0.7rem;">HD ${_gEsc(item.hd_resolution)}</span>
-        <a class="gal-download-btn" href="${_gEsc(item.hd_url)}" download="${_gEsc(item.download_filename)}" title="Download Full-HD (${_gEsc(item.hd_resolution)})" aria-label="Download Full-HD ${_gEsc(item.title)}" data-gal-download="true">
+        <span class="cur-plate-code">${code} · FEATURED EXHIBIT</span>
+        <a class="gal-download-btn" href="${_gEsc(item.hd_url)}" download="${_gEsc(item.download_filename)}" title="Download high-resolution image (${_gEsc(item.hd_resolution)})" aria-label="Download ${_gEsc(item.title)}" data-gal-download="true">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>HD</span>
+          <span>Save</span>
         </a>
       </div>
       <div class="cur-spot-plaque">
@@ -394,16 +393,16 @@ function renderGalleryCard(item, flatIndex, scaleMeta) {
   const code = getPlateCode(item);
   const saved = GalleryState.savedSlugs.has(item.slug);
   return `
-    <article class="gal-card cur-plate-card" data-gal-idx="${flatIndex}" tabindex="0" role="button" aria-label="Inspect ${_gEsc(item.title)} in Full-HD">
+    <article class="gal-card cur-plate-card" data-gal-idx="${flatIndex}" tabindex="0" role="button" aria-label="Inspect ${_gEsc(item.title)}">
       <div class="gal-media">
         <img src="${_gEsc(item.thumb_url)}" alt="${_gEsc(item.title)}" loading="lazy" />
-        <span class="gal-hd-badge">${code} · ${_gEsc(item.hd_resolution)}</span>
+        <span class="gal-hd-badge">${code}</span>
         <a
           class="gal-download-btn"
           href="${_gEsc(item.hd_url)}"
           download="${_gEsc(item.download_filename)}"
-          title="Download Full-HD (${_gEsc(item.hd_resolution)}, ${_gEsc(item.hd_size_kb)} KB)"
-          aria-label="Download Full-HD ${_gEsc(item.title)}"
+          title="Download image (${_gEsc(item.hd_resolution)}, ${_gEsc(item.hd_size_kb)} KB)"
+          aria-label="Download ${_gEsc(item.title)}"
           data-gal-download="true"
         >
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -411,9 +410,9 @@ function renderGalleryCard(item, flatIndex, scaleMeta) {
             <polyline points="7 10 12 15 17 10"/>
             <line x1="12" y1="15" x2="12" y2="3"/>
           </svg>
-          <span>HD</span>
+          <span>Save</span>
         </a>
-        <div class="gal-zoom-hint" aria-hidden="true">Inspect Full-HD Plate &amp; Seminar Notes</div>
+        <div class="gal-zoom-hint" aria-hidden="true">Inspect Exhibit &amp; Seminar Notes</div>
       </div>
       <div class="gal-body">
         <div class="cur-card-meta-row">
@@ -506,9 +505,9 @@ function renderGuidedToursView() {
           <div class="cur-stop-card">
             <div class="cur-stop-thumb">
               <img src="${_gEsc(item.thumb_url)}" alt="${_gEsc(item.title)}" loading="lazy" />
-              <a class="gal-download-btn" href="${_gEsc(item.hd_url)}" download="${_gEsc(item.download_filename)}" title="Download Full-HD" aria-label="Download Full-HD ${_gEsc(item.title)}" data-gal-download="true">
+              <a class="gal-download-btn" href="${_gEsc(item.hd_url)}" download="${_gEsc(item.download_filename)}" title="Download image" aria-label="Download ${_gEsc(item.title)}" data-gal-download="true">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>HD</span>
+                <span>Save</span>
               </a>
             </div>
             <div class="cur-stop-body">
@@ -560,7 +559,7 @@ function renderArchivalLedgerView(filtered) {
           <td style="font-size:0.78rem;color:var(--text-muted);">${_gEsc(item.bci_link)}</td>
           <td style="white-space:nowrap;">
             <button type="button" class="cur-save-mini ${saved ? "is-saved" : ""}" data-bookmark-slug="${_gEsc(item.slug)}" title="Save to Reading List">${saved ? "★" : "☆"}</button>
-            <a class="btn" style="padding:0.28rem 0.55rem;font-size:0.68rem;margin-left:0.35rem;" href="${_gEsc(item.hd_url)}" download="${_gEsc(item.download_filename)}" data-gal-download="true">⬇ HD</a>
+            <a class="btn" style="padding:0.28rem 0.55rem;font-size:0.68rem;margin-left:0.35rem;" href="${_gEsc(item.hd_url)}" download="${_gEsc(item.download_filename)}" data-gal-download="true">⬇ Image</a>
           </td>
         </tr>
       `;
@@ -571,15 +570,15 @@ function renderArchivalLedgerView(filtered) {
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.85rem;">
         <div>
-          <h3>Plate Catalog</h3>
-          <p class="card-sub" style="margin:0;">Click any row to open the Full-HD Plate Inspector, bookmark plates to your Reading List, or download 1920px HD plates.</p>
+          <h3>Exhibit Index</h3>
+          <p class="card-sub" style="margin:0;">Click any row to open the Exhibit Inspector, bookmark entries to your Reading List, or download high-resolution figures.</p>
         </div>
-        <span class="badge badge-info">Full-HD 1920px Plates</span>
+        <span class="badge badge-info">Searchable Reference Index</span>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>ID</th><th>Plate</th><th>Exhibit Title &amp; Summary</th><th>Scale</th><th>BCI Engineering Link</th><th>Actions</th></tr>
+            <tr><th>ID</th><th>Preview</th><th>Exhibit Title &amp; Summary</th><th>Scale</th><th>BCI Engineering Link</th><th>Actions</th></tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
         </table>
@@ -598,7 +597,7 @@ function renderGalleryBody() {
     root.innerHTML = renderGuidedToursView();
     if (countEl) {
       const t = GUIDED_PHD_TOURS.find((x) => x.id === GalleryState.activeTourId) || GUIDED_PHD_TOURS[0];
-      countEl.textContent = `Guided PhD Trail · ${t.title} (${GalleryState.filteredItems.length} curated plates)`;
+      countEl.textContent = `Guided PhD Trail · ${t.title} (${GalleryState.filteredItems.length} curated exhibits)`;
     }
     root.querySelectorAll("[data-tour-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -611,7 +610,7 @@ function renderGalleryBody() {
     GalleryState.filteredItems = filtered;
     if (countEl) {
       const isFiltering = Boolean(GalleryState.searchQuery.trim()) || GalleryState.savedOnly || GalleryState.activeCategory !== "all";
-      countEl.textContent = isFiltering ? `${filtered.length} plate${filtered.length === 1 ? "" : "s"}` : "";
+      countEl.textContent = isFiltering ? `${filtered.length} exhibit${filtered.length === 1 ? "" : "s"}` : "";
     }
     if (filtered.length === 0) {
       root.innerHTML = `
@@ -619,7 +618,7 @@ function renderGalleryBody() {
           <p style="margin:0 0 0.85rem;color:var(--text-muted);">
             ${
               GalleryState.savedOnly
-                ? "Your Reading List is currently empty. Click ☆ SAVE on any exhibit plate to curate your own PhD study deck."
+                ? "Your Reading List is currently empty. Click ☆ SAVE on any exhibit to curate your own PhD study deck."
                 : `No exhibits matched "<strong>${_gEsc(GalleryState.searchQuery)}</strong>". Try searching for <em>amygdala</em>, <em>axon</em>, <em>DTI</em>, <em>myelin</em>, or <em>Stroop</em>.`
             }
           </p>
@@ -694,7 +693,7 @@ function openGalleryLightbox(idx) {
   document.getElementById("glb-img").alt = item.title;
   document.getElementById("glb-desc").textContent = item.detailed_description;
   document.getElementById("glb-bci").textContent = item.bci_link;
-  document.getElementById("glb-meta").textContent = `${code} · Full-HD ${item.hd_resolution} · ${item.hd_size_kb} KB`;
+  document.getElementById("glb-meta").textContent = `${code} · ${item.hd_resolution} · ${item.hd_size_kb} KB`;
 
   const inquiryEl = document.getElementById("glb-inquiry");
   if (inquiryEl) inquiryEl.textContent = scale.inquiryPrompt;
@@ -712,7 +711,7 @@ function openGalleryLightbox(idx) {
   if (citeBtn) {
     citeBtn.textContent = "⎘ Copy BibTeX";
     citeBtn.onclick = async () => {
-      const bib = `@misc{brain_bioscan_${item.slug.replace(/[^a-z0-9]/gi, "_")},\n  title = {${item.title}},\n  howpublished = {Brain / Bio-Scan Portal — Curatorial Neuroscience Monograph},\n  note = {Plate ${code}, Chapter ${scale.roman} (${scale.shortLabel})},\n  year = {2026}\n}`;
+      const bib = `@misc{brain_bioscan_${item.slug.replace(/[^a-z0-9]/gi, "_")},\n  title = {${item.title}},\n  howpublished = {Brain / Bio-Scan Portal — Curatorial Neuroscience Monograph},\n  note = {Exhibit ${code}, Chapter ${scale.roman} (${scale.shortLabel})},\n  year = {2026}\n}`;
       try {
         await navigator.clipboard.writeText(bib);
         citeBtn.textContent = "✓ BibTeX Copied";
@@ -759,7 +758,7 @@ async function initGallery() {
     renderScaleLadder();
     renderGalleryBody();
   } catch (err) {
-    root.innerHTML = `<div class="card"><p style="margin:0;color:var(--text-muted);">Loading Full-HD Curatorial Monograph archive… click Refresh.</p></div>`;
+    root.innerHTML = `<div class="card"><p style="margin:0;color:var(--text-muted);">Loading Curatorial Monograph archive… click Refresh.</p></div>`;
     console.warn("Gallery manifest not ready yet:", err);
   }
 
@@ -805,7 +804,7 @@ async function initGallery() {
       .map((item) => {
         const code = getPlateCode(item);
         const scale = getScaleMeta(item.category);
-        return `@misc{brain_bioscan_${item.slug.replace(/[^a-z0-9]/gi, "_")},\n  title = {${item.title}},\n  howpublished = {Brain / Bio-Scan Portal — Curatorial Neuroscience Monograph},\n  note = {Plate ${code}, Chapter ${scale.roman} (${scale.shortLabel})},\n  year = {2026}\n}`;
+        return `@misc{brain_bioscan_${item.slug.replace(/[^a-z0-9]/gi, "_")},\n  title = {${item.title}},\n  howpublished = {Brain / Bio-Scan Portal — Curatorial Neuroscience Monograph},\n  note = {Exhibit ${code}, Chapter ${scale.roman} (${scale.shortLabel})},\n  year = {2026}\n}`;
       })
       .join("\n\n");
     _downloadGalleryExport("neuroscience_exhibits.bib", bib + "\n", "text/plain;charset=utf-8");

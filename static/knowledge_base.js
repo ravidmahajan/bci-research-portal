@@ -1230,7 +1230,7 @@ sample, ts = inlet.pull_sample() # Sub-ms aligned clock</pre>
       <div class="kb-hero">
         <div class="kb-hero-top">
           <div>
-            <span class="hero-kicker">NEUROTECHNOLOGY KNOWLEDGE BASE · 9 CHAPTERS · 7 HD DIAGRAMS · DEC 2026</span>
+            <span class="hero-kicker">NEUROTECHNOLOGY KNOWLEDGE BASE · 9 CHAPTERS · SCIENTIFIC DIAGRAMS · DEC 2026</span>
             <h2>Complete Guide to Brain–Computer Interfaces, HCI &amp; Neuroscience</h2>
             <p>Plain-English foundations united with peer-reviewed clinical benchmarks, workshop engineering deep dives, 27 neurotech startups, regulatory/neurorights law, and 7 photorealistic Bio-Scan scientific diagrams.</p>
           </div>

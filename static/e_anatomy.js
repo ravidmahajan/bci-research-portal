@@ -484,7 +484,7 @@ const EA_BRIEFS = [
     excerpt:
       "How dynamic Brightness/Contrast windowing, radiology inversion, and toggleable Terminologia Anatomica pins bridge radiology training and BCI source localization.",
     body: [
-      "Modern neuroanatomy learning requires far more than static textbook plates. Clinical radiologists continuously sweep Window Width (W) and Window Level (L) to highlight subtle gray–white differentiation on non-contrast CT (W:80 L:40 HU) or isolate hyperintense CSF on 3T T2-weighted MRI.",
+      "Modern neuroanatomy learning requires far more than static textbook diagrams. Clinical radiologists continuously sweep Window Width (W) and Window Level (L) to highlight subtle gray–white differentiation on non-contrast CT (W:80 L:40 HU) or isolate hyperintense CSF on 3T T2-weighted MRI.",
       "Every module and anatomical part in this Brain e-Anatomy section opens inside an interactive clinical PACS viewer featuring real-time Brightness, Contrast, Zoom, and Radiology Invert controls alongside clickable Latin Terminologia Anatomica landmarks.",
       "For BCI engineers, inspecting axial, sagittal, and coronal MRI alongside vascular and ventricular casts makes forward-model physics tangible: you can directly see the skull bone thickness, CSF layers, and cortical gyral folding that govern sLORETA scalp-to-cortex projection.",
     ],
@@ -591,7 +591,7 @@ const EA_BRIEFS = [
     takeaways: [
       "Store multimodal MRI/EEG cohorts in BIDS format for effortless cross-tool interoperability.",
       "Use FreeSurfer + MNE-Python to link structural T1 MRI directly to real-time cortical ROI decoding.",
-      "All high-resolution Brain e-Anatomy plates on this page are downloadable with one click for academic study & teaching.",
+      "All high-resolution Brain e-Anatomy figures on this page are downloadable with one click for academic study & teaching.",
     ],
   },
 ];
@@ -747,7 +747,7 @@ function renderModuleCard(item) {
         <div class="ea-card-title">${eaEsc(item.title)}</div>
         <div class="ea-card-sub">${eaEsc(item.subtitle)}</div>
       </div>
-      <a class="ea-dl-icon" href="${eaEsc(item.image)}" download="${eaEsc(fname)}" title="Download Full-HD ${eaEsc(item.title)}" aria-label="Download ${eaEsc(item.title)} HD image" onclick="event.stopPropagation()">
+      <a class="ea-dl-icon" href="${eaEsc(item.image)}" download="${eaEsc(fname)}" title="Download ${eaEsc(item.title)}" aria-label="Download ${eaEsc(item.title)} image" onclick="event.stopPropagation()">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       </a>
     </article>
@@ -765,7 +765,7 @@ function renderPartCard(item) {
         <div class="ea-card-title">${eaEsc(item.title)}</div>
         <div class="ea-card-sub ea-card-latin">${eaEsc(item.subtitle)}</div>
       </div>
-      <a class="ea-dl-icon" href="${eaEsc(item.image)}" download="${eaEsc(fname)}" title="Download Full-HD ${eaEsc(item.title)}" aria-label="Download ${eaEsc(item.title)} HD image" onclick="event.stopPropagation()">
+      <a class="ea-dl-icon" href="${eaEsc(item.image)}" download="${eaEsc(fname)}" title="Download ${eaEsc(item.title)}" aria-label="Download ${eaEsc(item.title)} image" onclick="event.stopPropagation()">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       </a>
     </article>
@@ -784,7 +784,7 @@ function renderCaseCard(item) {
         <div class="ea-card-title">${eaEsc(item.title)}</div>
         <div class="ea-card-sub">${eaEsc(item.subtitle)}</div>
       </div>
-      <a class="ea-dl-icon" href="${eaEsc(item.image)}" download="${eaEsc(fname)}" title="Download Full-HD ${eaEsc(item.title)}" aria-label="Download ${eaEsc(item.title)} HD image" onclick="event.stopPropagation()">
+      <a class="ea-dl-icon" href="${eaEsc(item.image)}" download="${eaEsc(fname)}" title="Download ${eaEsc(item.title)}" aria-label="Download ${eaEsc(item.title)} image" onclick="event.stopPropagation()">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       </a>
     </article>
@@ -802,7 +802,7 @@ function renderCourseCard(c) {
         <div class="ea-card-title">${eaEsc(c.title)}</div>
         <div class="ea-card-sub">${eaEsc(c.subtitle)}</div>
       </div>
-      <a class="ea-dl-icon" href="${eaEsc(c.image)}" download="${eaEsc(fname)}" title="Download HD Physics Figure" aria-label="Download ${eaEsc(c.title)} figure" onclick="event.stopPropagation()">
+      <a class="ea-dl-icon" href="${eaEsc(c.image)}" download="${eaEsc(fname)}" title="Download Physics Figure" aria-label="Download ${eaEsc(c.title)} figure" onclick="event.stopPropagation()">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       </a>
     </article>

@@ -86,7 +86,7 @@ const BRAIN_REGIONS = [
     functionText: "Coordinates complex bimanual sequences, internal motor imagery initiation, and foot/midline motor activation.",
     electrodes: ["FCz", "Cz", "FC1", "FC2"],
     bands: "Mu/Beta & Bereitschaftspotential (Readiness)",
-    bciProject: { tab: "gallery", label: "Exhibits: SMA Readiness & Motor Planning Plates" },
+    bciProject: { tab: "gallery", label: "Exhibits: SMA Readiness & Motor Planning" },
     polygon: "314,66 422,40 528,42 512,100 436,110 344,118",
   },
   {

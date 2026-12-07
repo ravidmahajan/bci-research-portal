@@ -235,7 +235,7 @@
           <div id="gal-view-modes" class="pill-group" role="group" aria-label="Exhibit Display Mode">
             <button type="button" class="pill-opt active" data-gal-view="monograph">🏛 Curatorial Monograph</button>
             <button type="button" class="pill-opt" data-gal-view="tours">🧭 Guided PhD Trails</button>
-            <button type="button" class="pill-opt" data-gal-view="ledger">📋 Plate Catalog</button>
+            <button type="button" class="pill-opt" data-gal-view="ledger">📋 Exhibit Index</button>
           </div>
         </div>
 
@@ -246,8 +246,8 @@
         <div class="cur-toolbar">
           <input id="gallery-search" class="search-input" type="search" placeholder="Search exhibits by ID, mechanism, or concept (amygdala, myelin, DTI, Stroop, H.M., McGurk)…" aria-label="Search neuroscience exhibits" />
           <button id="gal-saved-toggle" type="button" class="pill-opt" aria-label="Filter by personal Reading List">☆ Reading List (0)</button>
-          <button id="gal-export-bib" type="button" class="btn" title="Export Reading List (or current plates) to BibTeX">⬇ .bib</button>
-          <button id="gal-export-md" type="button" class="btn" title="Export Reading List (or current plates) to Markdown">⬇ .md</button>
+          <button id="gal-export-bib" type="button" class="btn" title="Export Reading List (or current exhibits) to BibTeX">⬇ .bib</button>
+          <button id="gal-export-md" type="button" class="btn" title="Export Reading List (or current exhibits) to Markdown">⬇ .md</button>
           <span id="gallery-match-count" class="cur-match-count" aria-live="polite"></span>
         </div>
       </div>
@@ -283,13 +283,13 @@
         <button id="glb-copy-cite" class="btn" type="button">⎘ Copy BibTeX</button>
         <button id="glb-prev" class="btn" type="button" aria-label="Previous exhibit">◀ Prev</button>
         <button id="glb-next" class="btn" type="button" aria-label="Next exhibit">Next ▶</button>
-        <a id="glb-download" class="btn btn-primary" href="#" download>⬇ Download Full-HD</a>
+        <a id="glb-download" class="btn btn-primary" href="#" download>⬇ Download Image</a>
         <button id="glb-close" class="btn" type="button">✕ Close</button>
       </div>
     </div>
     <div class="glb-layout">
       <div class="glb-img-wrap">
-        <img id="glb-img" src="" alt="Full-HD restored exhibit photograph" />
+        <img id="glb-img" src="" alt="High-resolution exhibit photograph" />
       </div>
       <div class="glb-info">
         <div class="glb-meta-pill" id="glb-meta"></div>
@@ -318,7 +318,7 @@
       <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
         <button id="ea-v-prev" class="btn" type="button" aria-label="Previous brain view">◀ Prev</button>
         <button id="ea-v-next" class="btn" type="button" aria-label="Next brain view">Next ▶</button>
-        <a id="ea-v-download" class="btn btn-primary" href="#" download>⬇ Download HD</a>
+        <a id="ea-v-download" class="btn btn-primary" href="#" download>⬇ Download Image</a>
         <button id="ea-v-close" class="btn" type="button">✕ Close</button>
       </div>
     </div>
@@ -391,7 +391,7 @@
         <div id="ea-c-sub" class="ea-v-latin"></div>
       </div>
       <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
-        <a id="ea-c-download" class="btn btn-primary" href="#" download>⬇ Download Physics Plate</a>
+        <a id="ea-c-download" class="btn btn-primary" href="#" download>⬇ Download Physics Figure</a>
         <button id="ea-c-close" class="btn" type="button">✕ Close</button>
       </div>
     </div>

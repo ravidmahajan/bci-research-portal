@@ -1232,7 +1232,7 @@ const EA_FOUNDATIONS_COURSE = {
   subtitle: "6-Module Interactive Cross-Sectional & Functional Brain Curriculum",
   image: "/assets/eanatomy/mri_axial_brain.jpg",
   summary:
-    "A structured, self-paced PhD-to-beginner neuroanatomy curriculum integrating 3D gross anatomy, cranial meninges, ventricular CSF circulation, vascular stroke territories, brainstem pathways, and cross-sectional CT/MRI correlation directly linked to our interactive PACS plates.",
+    "A structured, self-paced PhD-to-beginner neuroanatomy curriculum integrating 3D gross anatomy, cranial meninges, ventricular CSF circulation, vascular stroke territories, brainstem pathways, and cross-sectional CT/MRI correlation directly linked to our interactive PACS views.",
   modules: [
     {
       num: "Module 01",
@@ -1297,7 +1297,7 @@ const EA_EXTRA_BRIEFS = [
     takeaways: [
       "Switch seamlessly between ALL (87), HUMAN (67), and ANIMAL (20) using the top scope bar.",
       "Compare human mid-sagittal 3T MRI directly with canine mid-sagittal T2 MRI to visualize quadruped vs. bipedal cranial flexure.",
-      "Every single plate supports 1-click Full-HD download directly from the card hover icon or PACS viewer.",
+      "Every atlas view supports 1-click high-resolution image download directly from the card hover icon or PACS viewer.",
     ],
   },
   {

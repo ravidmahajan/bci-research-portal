@@ -6,7 +6,7 @@ Interactive neuroscience, clinical neuroanatomy, curated exhibit, and Brain–Co
 - **Overview** — Interactive Bio-Scan Console (`3D Cortex`, `Sagittal T1`, `Axial T2`, `Cerebral MRA`) and quick-launch portal cards.
 - **Brain Explorer** — Interactive 3D cortical & subcortical explorer with hover/click selection, 10–20 EEG landmarks, frequency bands, and lateral reference view.
 - **Brain e-Anatomy** — Human & comparative veterinary brain neuroimaging modules, anatomical structures, clinical neuroradiology e-Cases, Foundations curriculum, and e-MRI physics courses with a built-in Clinical PACS viewer.
-- **Exhibits** — Curatorial neuroscience monograph (Chapters I–VI), Guided PhD Trails, Plate Catalog, BibTeX export, HD downloads, and local Reading List.
+- **Exhibits** — Curatorial neuroscience monograph (Chapters I–VI), Guided PhD Trails, Exhibit Index, BibTeX export, high-resolution image downloads, and local Reading List.
 - **Knowledge Base** — 9-chapter BCI, HCI & Neuroscience guide featuring 7 high-resolution composite scientific diagrams, interactive brainwave explorer, 12-modality sensing matrix, 1929–2026 landmark paper canon, 27-startup ecosystem directory, and searchable glossary.
 
 ## Local Preview
