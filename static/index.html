@@ -450,9 +450,27 @@
     </div>
   </dialog>
 
-  <footer>
-    <span>Brain / Bio-Scan Portal — Clinical Neuroanatomy · Exhibits · BCI Knowledge Base</span>
-    <span>Educational &amp; Research Reference Only · Not for Clinical Diagnosis</span>
+  <footer class="site-footer">
+    <div class="site-footer-top">
+      <div class="site-footer-brand">
+        <span class="site-footer-mark" aria-hidden="true">BCI</span>
+        <div class="site-footer-brand-text">
+          <strong class="site-footer-name">BRAIN <span class="brand-slash">/</span> BIO-SCAN PORTAL</strong>
+          <span class="site-footer-sub">Clinical Neuroanatomy · Neuroscience Exhibits · BCI Knowledge Base</span>
+        </div>
+      </div>
+      <nav class="site-footer-nav" aria-label="Footer navigation">
+        <button type="button" onclick="switchTab('overview')">Overview</button>
+        <button type="button" onclick="switchTab('brain')">Brain Explorer</button>
+        <button type="button" onclick="switchTab('eanatomy')">Brain e-Anatomy</button>
+        <button type="button" onclick="switchTab('gallery')">Exhibits</button>
+        <button type="button" onclick="switchTab('kb')">Knowledge Base</button>
+      </nav>
+    </div>
+    <div class="site-footer-bottom">
+      <span class="site-footer-copy">&copy; 2026 <strong>Ravi Mahajan</strong>. All rights reserved.</span>
+      <span class="site-footer-note">Educational &amp; Research Reference Only &middot; Not for Clinical Diagnosis</span>
+    </div>
   </footer>
 
   <script src="/app.js" defer></script>
