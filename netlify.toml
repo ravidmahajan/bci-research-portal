@@ -1,7 +1,30 @@
 [build]
   publish = "static"
   command = ""
+  functions = "netlify/functions"
+  edge_functions = "netlify/edge-functions"
 
+[functions]
+  node_bundler = "esbuild"
+
+# Edge Bot Guard: blocks AI/scraper bots and logs non-JS bot crawls on homepage & data manifests
+[[edge_functions]]
+  path = "/"
+  function = "bot-guard"
+
+[[edge_functions]]
+  path = "/index.html"
+  function = "bot-guard"
+
+[[edge_functions]]
+  path = "/assets/gallery/gallery_manifest.json"
+  function = "bot-guard"
+
+[[edge_functions]]
+  path = "/assets/eanatomy/case_attributions.json"
+  function = "bot-guard"
+
+# Global security headers
 [[headers]]
   for = "/*"
   [headers.values]
@@ -9,15 +32,41 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
+# Block search & image indexing of media archives and data manifests
 [[headers]]
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+    X-Robots-Tag = "noindex, nofollow, noarchive, noimageindex"
 
 [[headers]]
   for = "/assets/gallery/gallery_manifest.json"
   [headers.values]
     Cache-Control = "public, max-age=300, must-revalidate"
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+
+[[headers]]
+  for = "/assets/eanatomy/case_attributions.json"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-store, no-cache, must-revalidate"
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+
+# Explicit API routes MUST precede the SPA catch-all so Netlify Functions v2 always win
+[[redirects]]
+  from = "/api/track"
+  to = "/.netlify/functions/track"
+  status = 200
+
+[[redirects]]
+  from = "/api/owner-analytics"
+  to = "/.netlify/functions/owner-analytics"
+  status = 200
 
 [[redirects]]
   from = "/*"

@@ -1,0 +1,10 @@
+{
+  "name": "bci-research-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Brain / Bio-Scan Portal — Clinical Neuroanatomy, Exhibits & BCI Knowledge Base",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

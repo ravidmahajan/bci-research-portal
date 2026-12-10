@@ -132,6 +132,18 @@
       </div>
 
       <div id="overview-stages" class="pipeline-grid" aria-label="Interactive Portal Sections"></div>
+
+      <div id="portal-visitor-bar" class="visitor-strip" aria-label="Portal Visitor Count">
+        <div class="visitor-strip-left">
+          <span class="visitor-live-dot" aria-hidden="true"></span>
+          <span class="visitor-strip-label">PORTAL VISITORS</span>
+        </div>
+        <div class="visitor-strip-metrics">
+          <span class="visitor-metric"><strong id="pub-unique-visitors">—</strong> unique visitors</span>
+          <span class="visitor-sep" aria-hidden="true">·</span>
+          <span class="visitor-metric"><strong id="pub-total-visits">—</strong> total visits</span>
+        </div>
+      </div>
     </section>
 
     <!-- INTERACTIVE 3D BRAIN EXPLORER PANEL -->
@@ -473,11 +485,56 @@
     </div>
   </footer>
 
+  <dialog id="owner-analytics-dialog" class="lightbox owner-analytics-dialog" aria-labelledby="oa-title">
+    <div class="lightbox-head">
+      <div>
+        <div class="ea-v-kicker">PRIVATE OWNER TELEMETRY · SERVER-VERIFIED ACCESS</div>
+        <strong id="oa-title" class="ea-v-title">Visitor IP, Geo-Location &amp; Bot Traffic Console</strong>
+      </div>
+      <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
+        <button id="oa-refresh-btn" class="btn" type="button" style="display:none;">↻ Refresh</button>
+        <button id="oa-export-csv" class="btn" type="button" style="display:none;">⬇ CSV</button>
+        <button id="oa-export-json" class="btn" type="button" style="display:none;">⬇ JSON</button>
+        <button id="oa-clear-btn" class="btn" type="button" style="display:none;">🗑 Clear</button>
+        <button id="oa-logout-btn" class="btn" type="button" style="display:none;">Lock</button>
+        <button id="oa-close-btn" class="btn" type="button">✕ Close</button>
+      </div>
+    </div>
+
+    <div id="oa-auth-view" class="oa-auth-view">
+      <p class="oa-auth-desc">
+        Enter your private <code>ANALYTICS_ADMIN_KEY</code> passkey to inspect visitor IPs, geographic origins, and allowed/blocked bot crawlers. Regular visitors only see the public visitor counter.
+      </p>
+      <form id="oa-auth-form" class="oa-auth-form" autocomplete="off">
+        <label for="oa-passkey-input" class="sr-only">Owner Passkey</label>
+        <input id="oa-passkey-input" class="oa-input" type="password" placeholder="Enter owner passkey…" required />
+        <button id="oa-unlock-btn" class="btn btn-primary" type="submit">Unlock Telemetry</button>
+      </form>
+      <div id="oa-auth-error" class="oa-auth-error" role="alert" style="display:none;"></div>
+    </div>
+
+    <div id="oa-dash-view" class="oa-dash-view" style="display:none;">
+      <div id="oa-kpis" class="oa-kpis"></div>
+
+      <div class="oa-toolbar">
+        <div id="oa-tabs" class="pill-group" role="tablist" aria-label="Owner analytics sections">
+          <button type="button" class="pill-opt active" data-oa-tab="humans">Unique Visitors (IP &amp; Geo)</button>
+          <button type="button" class="pill-opt" data-oa-tab="bots">Bots &amp; Crawlers</button>
+          <button type="button" class="pill-opt" data-oa-tab="sessions">Recent Human Log</button>
+        </div>
+        <input id="oa-search" class="oa-search" type="search" placeholder="Filter by IP, country, city, bot name, path…" aria-label="Filter telemetry records" />
+      </div>
+
+      <div id="oa-content" class="oa-content"></div>
+    </div>
+  </dialog>
+
   <script src="/app.js" defer></script>
   <script src="/brain_atlas.js" defer></script>
   <script src="/e_anatomy_extra.js" defer></script>
   <script src="/e_anatomy.js" defer></script>
   <script src="/gallery.js" defer></script>
   <script src="/knowledge_base.js" defer></script>
+  <script src="/analytics.js" defer></script>
 </body>
 </html>

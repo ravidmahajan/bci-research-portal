@@ -10,12 +10,24 @@ Interactive neuroscience, clinical neuroanatomy, curated exhibit, and Brain–Co
 - **Knowledge Base** — 9-chapter BCI, HCI & Neuroscience guide featuring 7 high-resolution composite scientific diagrams, interactive brainwave explorer, 12-modality sensing matrix, 1929–2026 landmark paper canon, 27-startup ecosystem directory, and searchable glossary.
 
 ## Local Preview
-No build step or backend is required — the entire site is static inside `static/`:
+Run the included local preview server (which mirrors the Netlify visitor counter, private owner analytics, and Edge bot-guard behavior):
 
 ```bash
-python -m http.server 8050 --directory static
+ANALYTICS_ADMIN_KEY=your-local-passkey python server.py --host 127.0.0.1 --port 8050
 ```
-Then open `http://127.0.0.1:8050/`.
+Then open `http://127.0.0.1:8050/` (or `http://127.0.0.1:8050/?owner=1` to test the hidden owner console).
+
+## Private Visitor Analytics & Bot Crawl Control (Netlify)
+- **Public View**: Only aggregate `unique visitors` and `total visits` are shown at the bottom of the Homepage (`/api/track` never returns IPs, locations, or bot data).
+- **Private Owner Console**: Stored server-side in **Netlify Blobs** with Edge GeoIP (`context.ip` + `context.geo`). Completely invisible to visitors — open `https://<your-site>.netlify.app/?owner=1` and unlock with your private passkey.
+- **Selective Bot Crawl Policy**: `static/robots.txt`, HTTP `X-Robots-Tag` headers in `netlify.toml`, and `netlify/edge-functions/bot-guard.mjs` allow standard search engines (`Googlebot`, `Bingbot`, `DuckDuckBot`, `Applebot`) on the Homepage only while blocking `/assets/*`, JSON manifests, APIs, and AI/bulk scrapers (`GPTBot`, `ClaudeBot`, `CCBot`, `Bytespider`, `Scrapy`, etc.) with `403 Forbidden`.
+
+### Required One-Time Netlify Setup
+In **Netlify Dashboard → Site configuration → Environment variables**, add:
+- **Key**: `ANALYTICS_ADMIN_KEY`
+- **Value**: a strong private passkey only you know (at least 6 characters)
+
+Then trigger a redeploy (or push to `main`).
 
 ## Deploy to Netlify
 This repository includes a pre-configured `netlify.toml` (`publish = "static"`):

@@ -3351,5 +3351,324 @@ footer.site-footer {
   color: #f1f5f9;
 }
 
+/* ============================================================================
+   Public Homepage Visitor Counter & Private Owner Telemetry Console
+   ============================================================================ */
+.visitor-strip {
+  margin-top: 1.45rem;
+  padding: 0.78rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.visitor-strip-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.visitor-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(226, 182, 109, 0.18);
+}
+
+.visitor-strip-label {
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.visitor-strip-metrics {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.visitor-metric strong {
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+
+.visitor-sep {
+  opacity: 0.45;
+}
+
+[data-theme="light"] .visitor-strip {
+  background: #ffffff;
+  border-color: #dfd7c7;
+  color: #525968;
+}
+
+[data-theme="light"] .visitor-strip-label {
+  color: #8c5c12;
+}
+
+[data-theme="light"] .visitor-live-dot {
+  background: #b47d2a;
+  box-shadow: 0 0 0 3px rgba(180, 125, 42, 0.18);
+}
+
+[data-theme="light"] .visitor-metric strong {
+  color: #16181f;
+}
+
+/* Owner Analytics Modal */
+.owner-analytics-dialog {
+  width: min(1120px, 95vw);
+  max-height: 90dvh;
+}
+
+.oa-auth-view {
+  padding: 1.25rem 0.25rem 0.5rem;
+  max-width: 560px;
+}
+
+.oa-auth-desc {
+  margin: 0 0 1rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.oa-auth-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.oa-input,
+.oa-search {
+  flex: 1 1 220px;
+  padding: 0.56rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-soft, #0c0e13);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.oa-auth-error {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+  font-size: 0.8rem;
+}
+
+.oa-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.oa-kpi {
+  padding: 0.85rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.025);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.oa-kpi span {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.oa-kpi strong {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  color: var(--text);
+}
+
+.oa-kpi small {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.oa-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.oa-sub-strip {
+  margin-bottom: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.oa-sub-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.oa-geo-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.oa-geo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.6rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.74rem;
+  color: var(--text);
+}
+
+.oa-geo-pill b {
+  font-family: var(--font-mono);
+  color: var(--gold);
+}
+
+.oa-geo-pill em {
+  font-style: normal;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.oa-geo-pill.is-blocked {
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.oa-geo-pill.is-allowed {
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+.oa-table-wrap {
+  max-height: 44dvh;
+  overflow: auto;
+}
+
+.oa-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.oa-cc {
+  display: inline-block;
+  padding: 0.08rem 0.35rem;
+  margin-right: 0.35rem;
+  border-radius: 3px;
+  background: rgba(226, 182, 109, 0.14);
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.oa-badge-block {
+  display: inline-block;
+  padding: 0.14rem 0.45rem;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+
+.oa-badge-ok {
+  display: inline-block;
+  padding: 0.14rem 0.45rem;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: rgba(52, 211, 153, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
+}
+
+.oa-cat-tag {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  margin-left: 0.3rem;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+}
+
+.oa-empty {
+  text-align: center;
+  padding: 1.5rem !important;
+  color: var(--text-muted);
+}
+
+[data-theme="light"] .oa-input,
+[data-theme="light"] .oa-search {
+  background: #ffffff;
+  border-color: #d6c8ae;
+  color: #16181f;
+}
+
+[data-theme="light"] .oa-kpi,
+[data-theme="light"] .oa-geo-pill {
+  background: #f9f6ef;
+  border-color: #dfd7c7;
+}
+
+[data-theme="light"] .oa-kpi span,
+[data-theme="light"] .oa-sub-label,
+[data-theme="light"] .oa-geo-pill b,
+[data-theme="light"] .oa-cc {
+  color: #8c5c12;
+}
+
+[data-theme="light"] .oa-badge-block {
+  color: #b91c1c;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+[data-theme="light"] .oa-badge-ok {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+[data-theme="light"] .oa-auth-error {
+  color: #b91c1c;
+  background: rgba(239, 68, 68, 0.08);
+}
+
 
 

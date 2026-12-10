@@ -14,6 +14,8 @@ desktop.ini
 
 # Netlify & Local Env
 .netlify/
+node_modules/
+.local_analytics.json
 .env
 .env.*
 *.log

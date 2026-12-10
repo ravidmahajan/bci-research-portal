@@ -10,19 +10,114 @@ Serves:
 from __future__ import annotations
 
 import argparse
+import hashlib
+import hmac
 import json
 import mimetypes
 import os
 import re
+import threading
+import time
+from datetime import datetime, timezone
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import unquote
 
 PORTAL_DIR = Path(__file__).resolve().parent
 STATIC_DIR = PORTAL_DIR / "static"
 WORKSPACE_ROOT = PORTAL_DIR.parent
+LOCAL_ANALYTICS_FILE = PORTAL_DIR / ".local_analytics.json"
+_ANALYTICS_LOCK = threading.Lock()
+_SESSION_WINDOW_SEC = 15 * 60
+
+_ALLOWED_SEARCH_BOTS = [
+    ("Googlebot", re.compile(r"googlebot|google-inspectiontool|storebot-google", re.I)),
+    ("Bingbot", re.compile(r"bingbot|adidxbot|bingpreview", re.I)),
+    ("DuckDuckBot", re.compile(r"duckduckbot", re.I)),
+    ("Applebot", re.compile(r"applebot(?!-extended)", re.I)),
+    ("YandexBot", re.compile(r"yandexbot", re.I)),
+    ("Yahoo Slurp", re.compile(r"slurp", re.I)),
+]
+_AI_CRAWLERS = [
+    ("GPTBot", re.compile(r"gptbot", re.I)),
+    ("ChatGPT-User", re.compile(r"chatgpt-user", re.I)),
+    ("OAI-SearchBot", re.compile(r"oai-searchbot", re.I)),
+    ("ClaudeBot", re.compile(r"claudebot|claude-web|anthropic-ai", re.I)),
+    ("Google-Extended", re.compile(r"google-extended", re.I)),
+    ("PerplexityBot", re.compile(r"perplexitybot", re.I)),
+    ("CCBot", re.compile(r"ccbot", re.I)),
+    ("Bytespider", re.compile(r"bytespider", re.I)),
+    ("Amazonbot", re.compile(r"amazonbot", re.I)),
+    ("Meta-ExternalAgent", re.compile(r"meta-externalagent|meta-externalfetcher|facebookexternalhit", re.I)),
+    ("Applebot-Extended", re.compile(r"applebot-extended", re.I)),
+    ("Cohere-AI", re.compile(r"cohere-ai", re.I)),
+    ("Diffbot", re.compile(r"diffbot", re.I)),
+    ("YouBot", re.compile(r"youbot", re.I)),
+]
+_SCRAPER_BOTS = [
+    ("AhrefsBot", re.compile(r"ahrefsbot", re.I)),
+    ("SemrushBot", re.compile(r"semrushbot", re.I)),
+    ("MJ12bot", re.compile(r"mj12bot", re.I)),
+    ("DotBot", re.compile(r"dotbot", re.I)),
+    ("PetalBot", re.compile(r"petalbot", re.I)),
+    ("BLEXBot", re.compile(r"blexbot", re.I)),
+    ("DataForSeoBot", re.compile(r"dataforseobot", re.I)),
+    ("Scrapy", re.compile(r"scrapy", re.I)),
+    ("HeadlessChrome", re.compile(r"headlesschrome", re.I)),
+    ("Playwright", re.compile(r"playwright", re.I)),
+    ("Puppeteer", re.compile(r"puppeteer", re.I)),
+    ("Selenium", re.compile(r"selenium|webdriver", re.I)),
+    ("PhantomJS", re.compile(r"phantomjs", re.I)),
+    ("Python HTTP Client", re.compile(r"python-requests|python-urllib|aiohttp|httpx", re.I)),
+    ("cURL", re.compile(r"\bcurl/", re.I)),
+    ("Wget", re.compile(r"\bwget/", re.I)),
+    ("Go HTTP Client", re.compile(r"go-http-client", re.I)),
+    ("Generic Bot", re.compile(r"\b(bot|crawler|spider|scraper|archiver|fetcher|slurp)\b", re.I)),
+]
+
+_GUARDED_PATHS = {
+    "/",
+    "/index.html",
+    "/assets/gallery/gallery_manifest.json",
+    "/assets/eanatomy/case_attributions.json",
+}
+
+
+def _classify_agent(ua: str, webdriver: bool = False) -> Dict[str, Any]:
+    s = (ua or "").strip()
+    if len(s) < 8:
+        return {"isBot": True, "category": "scraper_bot", "botName": "Empty/Minimal UA", "allowHomepageCrawl": False}
+    for name, rx in _AI_CRAWLERS:
+        if rx.search(s):
+            return {"isBot": True, "category": "ai_bot", "botName": name, "allowHomepageCrawl": False}
+    for name, rx in _ALLOWED_SEARCH_BOTS:
+        if rx.search(s):
+            return {"isBot": True, "category": "search_bot", "botName": name, "allowHomepageCrawl": True}
+    for name, rx in _SCRAPER_BOTS:
+        if rx.search(s):
+            return {"isBot": True, "category": "scraper_bot", "botName": name, "allowHomepageCrawl": False}
+    if webdriver:
+        return {"isBot": True, "category": "scraper_bot", "botName": "Automated Browser (WebDriver)", "allowHomepageCrawl": False}
+    return {"isBot": False, "category": "human", "botName": None, "allowHomepageCrawl": True}
+
+
+def _load_local_analytics() -> Dict[str, Any]:
+    default = {"counts": {"uniqueVisitors": 0, "totalVisits": 0}, "uniqueIps": {}, "recentHumans": [], "recentBots": []}
+    if not LOCAL_ANALYTICS_FILE.exists():
+        return default
+    try:
+        data = json.loads(LOCAL_ANALYTICS_FILE.read_text(encoding="utf-8"))
+        for k, v in default.items():
+            data.setdefault(k, v)
+        return data
+    except Exception:
+        return default
+
+
+def _save_local_analytics(data: Dict[str, Any]) -> None:
+    LOCAL_ANALYTICS_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
 PROJECT_MAP = {
     "p1": WORKSPACE_ROOT / "eeg-mi-robust-bench",
@@ -203,12 +298,65 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
         with open(file_path, "rb") as f:
             self.wfile.write(f.read())
 
+    def _client_ip(self) -> str:
+        xff = self.headers.get("X-Forwarded-For")
+        if xff:
+            return xff.split(",")[0].strip()
+        return self.client_address[0] if self.client_address else "127.0.0.1"
+
+    def _log_local_bot(self, path: str, agent: Dict[str, Any], blocked: bool, source: str) -> None:
+        now_iso = datetime.now(timezone.utc).isoformat()
+        rec = {
+            "timestamp": now_iso,
+            "ip": self._client_ip(),
+            "botName": agent.get("botName") or "Unknown Bot",
+            "botCategory": agent.get("category") or "scraper_bot",
+            "blocked": blocked,
+            "source": source,
+            "path": path,
+            "city": "Local Dev",
+            "region": "Localhost",
+            "country": "Local Preview",
+            "countryCode": "XX",
+            "timezone": "Local",
+            "userAgent": (self.headers.get("User-Agent") or "")[:260],
+        }
+        with _ANALYTICS_LOCK:
+            db = _load_local_analytics()
+            db["recentBots"].insert(0, rec)
+            db["recentBots"] = db["recentBots"][:200]
+            _save_local_analytics(db)
+
     def do_GET(self) -> None:
         path = unquote(self.path.split("?", 1)[0])
+
+        if path == "/api/track":
+            with _ANALYTICS_LOCK:
+                db = _load_local_analytics()
+                counts = db["counts"]
+            self._send_json({"uniqueVisitors": counts["uniqueVisitors"], "totalVisits": counts["totalVisits"]})
+            return
 
         if path == "/api/overview":
             self._send_json(collect_portal_payload())
             return
+
+        if path in _GUARDED_PATHS:
+            ua = self.headers.get("User-Agent") or ""
+            agent = _classify_agent(ua, webdriver=False)
+            if agent["isBot"]:
+                is_home = path in ("/", "/index.html")
+                should_allow = bool(agent["allowHomepageCrawl"] and is_home)
+                self._log_local_bot(path, agent, blocked=not should_allow, source="edge_guard")
+                if not should_allow:
+                    msg = b"Access restricted: Automated crawling of this resource is not permitted by site policy."
+                    self.send_response(HTTPStatus.FORBIDDEN)
+                    self.send_header("Content-Type", "text/plain; charset=utf-8")
+                    self.send_header("X-Robots-Tag", "noindex, nofollow, noarchive, noimageindex")
+                    self.send_header("Content-Length", str(len(msg)))
+                    self.end_headers()
+                    self.wfile.write(msg)
+                    return
 
         if path.startswith("/api/files/"):
             # Format: /api/files/<p1|p2|p3|p4>/<relative_subpath>
@@ -232,6 +380,177 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
         static_target = (STATIC_DIR / path.lstrip("/")).resolve()
         if str(static_target).startswith(str(STATIC_DIR.resolve())) and static_target.is_file():
             self._serve_file_with_range(static_target)
+            return
+
+        self.send_error(HTTPStatus.NOT_FOUND, "Route not found")
+
+    def _read_json_body(self) -> Dict[str, Any]:
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+            raw = self.rfile.read(min(length, 65536)) if length > 0 else b"{}"
+            return json.loads(raw.decode("utf-8"))
+        except Exception:
+            return {}
+
+    def do_POST(self) -> None:
+        path = unquote(self.path.split("?", 1)[0])
+        body = self._read_json_body()
+
+        if path == "/api/track":
+            ua = (self.headers.get("User-Agent") or "")[:280]
+            webdriver = bool(body.get("webdriver"))
+            agent = _classify_agent(ua, webdriver=webdriver)
+            req_path = str(body.get("path") or "/")[:120]
+            referrer = str(body.get("referrer") or self.headers.get("Referer") or "Direct")[:220]
+
+            if agent["isBot"]:
+                self._log_local_bot(req_path, agent, blocked=False, source="js_client")
+                with _ANALYTICS_LOCK:
+                    counts = _load_local_analytics()["counts"]
+                self._send_json({"uniqueVisitors": counts["uniqueVisitors"], "totalVisits": counts["totalVisits"]})
+                return
+
+            ip = self._client_ip()
+            now_iso = datetime.now(timezone.utc).isoformat()
+            now_ts = time.time()
+
+            with _ANALYTICS_LOCK:
+                db = _load_local_analytics()
+                existing = db["uniqueIps"].get(ip)
+                is_new_unique = existing is None
+                last_ts = existing.get("_lastTs", 0) if existing else 0
+                is_new_session = is_new_unique or (now_ts - last_ts >= _SESSION_WINDOW_SEC)
+
+                rec = {
+                    "ip": ip,
+                    "city": "Local Dev",
+                    "region": "Localhost",
+                    "country": "Local Preview",
+                    "countryCode": "XX",
+                    "timezone": "Local",
+                    "firstSeen": existing["firstSeen"] if existing else now_iso,
+                    "lastSeen": now_iso,
+                    "_lastTs": now_ts,
+                    "visits": (existing.get("visits", 0) if existing else 0) + (1 if is_new_session else 0),
+                    "lastPath": req_path,
+                    "referrer": referrer,
+                    "userAgent": ua,
+                }
+                db["uniqueIps"][ip] = rec
+
+                if is_new_session:
+                    db["counts"]["totalVisits"] += 1
+                    if is_new_unique:
+                        db["counts"]["uniqueVisitors"] += 1
+                    db["recentHumans"].insert(
+                        0,
+                        {
+                            "timestamp": now_iso,
+                            "ip": ip,
+                            "city": rec["city"],
+                            "region": rec["region"],
+                            "country": rec["country"],
+                            "countryCode": rec["countryCode"],
+                            "timezone": rec["timezone"],
+                            "path": req_path,
+                            "referrer": referrer,
+                            "isNewUnique": is_new_unique,
+                            "userAgent": ua,
+                        },
+                    )
+                    db["recentHumans"] = db["recentHumans"][:200]
+
+                _save_local_analytics(db)
+                counts = db["counts"]
+
+            self._send_json({"uniqueVisitors": counts["uniqueVisitors"], "totalVisits": counts["totalVisits"]})
+            return
+
+        if path == "/api/owner-analytics":
+            expected = os.environ.get("ANALYTICS_ADMIN_KEY", "").strip()
+            if len(expected) < 6:
+                self._send_json(
+                    {
+                        "error": "Owner passkey is not configured. Set ANALYTICS_ADMIN_KEY environment variable.",
+                        "code": "NOT_CONFIGURED",
+                    },
+                    status=503,
+                )
+                return
+
+            auth = self.headers.get("Authorization") or ""
+            token = auth[7:].strip() if auth.startswith("Bearer ") else ""
+            h_tok = hashlib.sha256(token.encode("utf-8")).digest()
+            h_exp = hashlib.sha256(expected.encode("utf-8")).digest()
+            if not token or not hmac.compare_digest(h_tok, h_exp):
+                time.sleep(0.35)
+                self._send_json({"error": "Invalid owner passkey."}, status=401)
+                return
+
+            with _ANALYTICS_LOCK:
+                db = _load_local_analytics()
+                if body.get("action") == "clear":
+                    db = {"counts": {"uniqueVisitors": 0, "totalVisits": 0}, "uniqueIps": {}, "recentHumans": [], "recentBots": []}
+                    _save_local_analytics(db)
+                    self._send_json({"cleared": True})
+                    return
+
+                unique_ips = sorted(
+                    [{k: v for k, v in rec.items() if not k.startswith("_")} for rec in db["uniqueIps"].values()],
+                    key=lambda x: x.get("lastSeen", ""),
+                    reverse=True,
+                )
+                recent_humans = db["recentHumans"][:150]
+                recent_bots = db["recentBots"][:150]
+
+                cmap: Dict[str, Dict[str, Any]] = {}
+                for v in unique_ips:
+                    cc = v.get("countryCode", "XX")
+                    prev = cmap.get(cc) or {"country": v.get("country", "Unknown"), "countryCode": cc, "visitors": 0, "visits": 0}
+                    prev["visitors"] += 1
+                    prev["visits"] += v.get("visits", 1)
+                    cmap[cc] = prev
+                countries = sorted(cmap.values(), key=lambda x: (-x["visitors"], -x["visits"]))
+
+                bmap: Dict[str, Dict[str, Any]] = {}
+                blocked = ai = search = scraper = 0
+                for b in recent_bots:
+                    if b.get("blocked"):
+                        blocked += 1
+                    cat = b.get("botCategory")
+                    if cat == "ai_bot":
+                        ai += 1
+                    elif cat == "search_bot":
+                        search += 1
+                    else:
+                        scraper += 1
+                    bn = b.get("botName", "Unknown Bot")
+                    prev = bmap.get(bn) or {"botName": bn, "category": cat or "scraper_bot", "hits": 0, "blocked": 0, "lastSeen": b.get("timestamp")}
+                    prev["hits"] += 1
+                    if b.get("blocked"):
+                        prev["blocked"] += 1
+                    bmap[bn] = prev
+
+                payload = {
+                    "summary": {
+                        "uniqueVisitors": max(db["counts"]["uniqueVisitors"], len(unique_ips)),
+                        "totalVisits": db["counts"]["totalVisits"],
+                        "totalBotHits": len(recent_bots),
+                        "blockedBotHits": blocked,
+                        "aiBotHits": ai,
+                        "searchBotHits": search,
+                        "scraperBotHits": scraper,
+                        "uniqueCountries": len([c for c in countries if c["countryCode"] != "XX"]),
+                        "lastUpdated": datetime.now(timezone.utc).isoformat(),
+                    },
+                    "countries": countries,
+                    "botSummary": sorted(bmap.values(), key=lambda x: -x["hits"]),
+                    "uniqueIps": unique_ips,
+                    "recentHumans": recent_humans,
+                    "recentBots": recent_bots,
+                }
+
+            self._send_json(payload)
             return
 
         self.send_error(HTTPStatus.NOT_FOUND, "Route not found")
