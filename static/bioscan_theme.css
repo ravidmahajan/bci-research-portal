@@ -3374,7 +3374,16 @@ footer.site-footer {
 .visitor-strip-left {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.55rem;
+}
+
+.visitor-strip-desc {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  letter-spacing: 0;
+  color: var(--text-muted);
+  opacity: 0.88;
 }
 
 .visitor-live-dot {

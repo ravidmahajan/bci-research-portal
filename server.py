@@ -30,7 +30,7 @@ STATIC_DIR = PORTAL_DIR / "static"
 WORKSPACE_ROOT = PORTAL_DIR.parent
 LOCAL_ANALYTICS_FILE = PORTAL_DIR / ".local_analytics.json"
 _ANALYTICS_LOCK = threading.Lock()
-_SESSION_WINDOW_SEC = 15 * 60
+_DOUBLE_FIRE_GUARD_SEC = 3
 
 _ALLOWED_SEARCH_BOTS = [
     ("Googlebot", re.compile(r"googlebot|google-inspectiontool|storebot-google", re.I)),
@@ -411,18 +411,21 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
                 return
 
             ip = self._client_ip()
+            visitor_id = re.sub(r"[^a-zA-Z0-9_-]", "", str(body.get("visitorId") or ""))[:48]
+            visitor_key = f"{ip}|{visitor_id}" if visitor_id else ip
             now_iso = datetime.now(timezone.utc).isoformat()
             now_ts = time.time()
 
             with _ANALYTICS_LOCK:
                 db = _load_local_analytics()
-                existing = db["uniqueIps"].get(ip)
+                existing = db["uniqueIps"].get(visitor_key)
                 is_new_unique = existing is None
                 last_ts = existing.get("_lastTs", 0) if existing else 0
-                is_new_session = is_new_unique or (now_ts - last_ts >= _SESSION_WINDOW_SEC)
+                should_count = is_new_unique or (now_ts - last_ts >= _DOUBLE_FIRE_GUARD_SEC)
 
                 rec = {
                     "ip": ip,
+                    "visitorId": visitor_id or (existing.get("visitorId", "") if existing else ""),
                     "city": "Local Dev",
                     "region": "Localhost",
                     "country": "Local Preview",
@@ -431,14 +434,14 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
                     "firstSeen": existing["firstSeen"] if existing else now_iso,
                     "lastSeen": now_iso,
                     "_lastTs": now_ts,
-                    "visits": (existing.get("visits", 0) if existing else 0) + (1 if is_new_session else 0),
+                    "visits": (existing.get("visits", 0) if existing else 0) + (1 if should_count else 0),
                     "lastPath": req_path,
                     "referrer": referrer,
                     "userAgent": ua,
                 }
-                db["uniqueIps"][ip] = rec
+                db["uniqueIps"][visitor_key] = rec
 
-                if is_new_session:
+                if should_count:
                     db["counts"]["totalVisits"] += 1
                     if is_new_unique:
                         db["counts"]["uniqueVisitors"] += 1

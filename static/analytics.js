@@ -10,6 +10,7 @@
 
 (function () {
   const OWNER_SESSION_KEY = "bioscan_owner_token_session";
+  const VISITOR_ID_KEY = "bioscan_vid_v1";
 
   const OAState = {
     token: "",
@@ -46,9 +47,38 @@
     }
   }
 
+  function getOrCreateVisitorId() {
+    try {
+      let vid = localStorage.getItem(VISITOR_ID_KEY);
+      if (!vid) {
+        vid =
+          (typeof crypto !== "undefined" && crypto.randomUUID
+            ? crypto.randomUUID().replaceAll("-", "")
+            : Math.random().toString(36).slice(2) + Date.now().toString(36)
+          ).slice(0, 32);
+        localStorage.setItem(VISITOR_ID_KEY, vid);
+      }
+      return vid;
+    } catch {
+      return "";
+    }
+  }
+
+  function formatLocation(v) {
+    const parts = [v.city, v.region, v.country]
+      .map((s) => String(s || "").trim())
+      .filter((s) => s && s.toLowerCase() !== "unknown");
+    const unique = [];
+    parts.forEach((p) => {
+      if (!unique.includes(p)) unique.push(p);
+    });
+    return unique.length ? unique.join(", ") : "Unknown location";
+  }
+
   function shortUA(ua) {
     const s = String(ua || "");
-    if (!s) return "Unknown";
+    if (!s) return "Unknown client";
+    const device = /Mobile|Android|iPhone|iPad/i.test(s) ? (/iPad|Tablet/i.test(s) ? "Tablet" : "Mobile") : "Desktop";
     let browser = "Browser";
     if (/Edg\//i.test(s)) browser = "Edge";
     else if (/Chrome\//i.test(s) && !/Chromium/i.test(s)) browser = "Chrome";
@@ -62,17 +92,21 @@
     else if (/iPhone|iPad|iOS/i.test(s)) os = "iOS";
     else if (/Linux/i.test(s)) os = "Linux";
 
-    return os ? `${browser} · ${os}` : browser;
+    return os ? `${device} · ${browser} · ${os}` : `${device} · ${browser}`;
   }
 
   function renderPublicCounts(payload) {
     const uniqEl = document.getElementById("pub-unique-visitors");
+    const uniqLbl = document.getElementById("pub-unique-label");
     const totEl = document.getElementById("pub-total-visits");
+    const totLbl = document.getElementById("pub-visits-label");
     if (uniqEl && typeof payload?.uniqueVisitors === "number") {
       uniqEl.textContent = fmtNum(payload.uniqueVisitors);
+      if (uniqLbl) uniqLbl.textContent = payload.uniqueVisitors === 1 ? "unique visitor" : "unique visitors";
     }
     if (totEl && typeof payload?.totalVisits === "number") {
       totEl.textContent = fmtNum(payload.totalVisits);
+      if (totLbl) totLbl.textContent = payload.totalVisits === 1 ? "total visit" : "total visits";
     }
   }
 
@@ -81,6 +115,7 @@
       const isOwnerParam = new URLSearchParams(window.location.search).get("owner") === "1";
       // Do not inflate public visit count when owner opens the admin console parameter directly
       const method = isOwnerParam ? "GET" : "POST";
+      const visitorId = isOwnerParam ? "" : getOrCreateVisitorId();
       const opts = {
         method,
         cache: "no-store",
@@ -91,6 +126,7 @@
                 path: window.location.pathname || "/",
                 referrer: document.referrer || "Direct",
                 webdriver: Boolean(navigator.webdriver),
+                visitorId,
               })
             : undefined,
       };
@@ -231,7 +267,7 @@
               <td class="oa-mono">${aEsc(v.ip)}</td>
               <td>
                 <span class="oa-cc">${aEsc(v.countryCode || "XX")}</span>
-                ${aEsc([v.city, v.region, v.country].filter(Boolean).join(", "))}
+                ${aEsc(formatLocation(v))}
               </td>
               <td class="oa-mono">${fmtNum(v.visits || 1)}</td>
               <td class="oa-mono">${aEsc(fmtTime(v.lastSeen))}</td>
@@ -283,7 +319,7 @@
                   <td><strong>${aEsc(b.botName || "Unknown")}</strong> <span class="oa-cat-tag">${aEsc(catTxt)}</span></td>
                   <td><span class="${badgeCls}">${badgeTxt}</span></td>
                   <td class="oa-mono">${aEsc(b.ip)}</td>
-                  <td><span class="oa-cc">${aEsc(b.countryCode || "XX")}</span> ${aEsc([b.city, b.country].filter(Boolean).join(", "))}</td>
+                  <td><span class="oa-cc">${aEsc(b.countryCode || "XX")}</span> ${aEsc(formatLocation(b))}</td>
                   <td class="oa-mono">${aEsc(b.path || "/")}</td>
                 </tr>
               `;
@@ -321,7 +357,7 @@
           <tr>
             <td class="oa-mono">${aEsc(fmtTime(h.timestamp))}</td>
             <td class="oa-mono">${aEsc(h.ip)}</td>
-            <td><span class="oa-cc">${aEsc(h.countryCode || "XX")}</span> ${aEsc([h.city, h.region, h.country].filter(Boolean).join(", "))}</td>
+            <td><span class="oa-cc">${aEsc(h.countryCode || "XX")}</span> ${aEsc(formatLocation(h))}</td>
             <td class="oa-mono">${aEsc(h.path || "/")}</td>
             <td>${aEsc(h.referrer || "Direct")}</td>
             <td>${h.isNewUnique ? `<span class="oa-badge-ok">NEW</span>` : `<span class="oa-cat-tag">RETURN</span>`}</td>

@@ -3,8 +3,8 @@
  * Endpoint: GET / POST /api/track
  *
  * PRIVACY GUARANTEE:
- *  - Records IP, Edge GeoIP (city/region/country/timezone), referrer, and bot classification
- *    into private server-side Netlify Blobs ("bioscan-analytics").
+ *  - Records IP, Edge GeoIP (context.geo + x-nf-geo Base64 fallback), referrer,
+ *    and bot classification into private server-side Netlify Blobs ("bioscan-analytics").
  *  - Public responses NEVER expose IPs, locations, user agents, or bot logs —
  *    ONLY aggregate { uniqueVisitors, totalVisits } counts.
  */
@@ -13,7 +13,7 @@ import { getStore } from "@netlify/blobs";
 import { classifyAgent, invertedTimestampKey } from "../lib/bot-classifier.mjs";
 
 const STORE_NAME = "bioscan-analytics";
-const SESSION_WINDOW_MS = 15 * 60 * 1000; // 15-minute visit debounce per IP
+const DOUBLE_FIRE_GUARD_MS = 3000; // Prevent double-counting duplicate page-load bursts within 3s
 
 const PUBLIC_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
@@ -31,8 +31,27 @@ function getClientIp(req, context) {
   return "unknown";
 }
 
-function hashIp(ip) {
-  return crypto.createHash("sha256").update(String(ip)).digest("hex").slice(0, 24);
+function getGeoData(req, context) {
+  const direct = context?.geo;
+  if (direct && (direct.city || direct.country?.code || direct.country?.name)) {
+    return direct;
+  }
+  const encoded = req.headers.get("x-nf-geo");
+  if (encoded) {
+    try {
+      const decoded = Buffer.from(encoded, "base64").toString("utf8");
+      const parsed = JSON.parse(decoded);
+      if (parsed && typeof parsed === "object") return parsed;
+    } catch {
+      // ignore malformed header
+    }
+  }
+  return direct || {};
+}
+
+function hashVisitor(ip, visitorId) {
+  const raw = visitorId ? `${ip}|${visitorId}` : String(ip);
+  return crypto.createHash("sha256").update(raw).digest("hex").slice(0, 24);
 }
 
 async function readCounts(store) {
@@ -59,7 +78,6 @@ export default async function handler(req, context) {
       return new Response(JSON.stringify(counts), { status: 200, headers: PUBLIC_HEADERS });
     }
 
-    // Parse optional client payload defensively
     let body = {};
     try {
       body = await req.json();
@@ -69,17 +87,18 @@ export default async function handler(req, context) {
 
     const ua = String(req.headers.get("user-agent") || "").slice(0, 280);
     const ip = getClientIp(req, context);
-    const geo = context?.geo || {};
+    const geo = getGeoData(req, context);
     const nowIso = new Date().toISOString();
     const nowMs = Date.now();
 
     const path = String(body.path || "/").slice(0, 120);
     const referrer = String(body.referrer || req.headers.get("referer") || "").slice(0, 220);
     const webdriver = Boolean(body.webdriver);
+    const visitorId = String(body.visitorId || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48);
 
     const agent = classifyAgent(ua, { webdriver });
 
-    // If a bot/headless browser executed JS, log it strictly in bot logs and do NOT increment human counts
+    // Bots/headless browsers log strictly into private bot logs without inflating human counts
     if (agent.isBot) {
       const botRecord = {
         timestamp: nowIso,
@@ -101,17 +120,19 @@ export default async function handler(req, context) {
       return new Response(JSON.stringify(counts), { status: 200, headers: PUBLIC_HEADERS });
     }
 
-    // Human visitor tracking (atomic per-IP key)
-    const ipKey = `u/${hashIp(ip)}`;
-    const existing = await store.get(ipKey, { type: "json", consistency: "strong" });
+    // Unique visitor key combines IP + anonymous per-browser ID so shared Wi-Fi devices count distinctly,
+    // while repeat reloads in the same browser increment totalVisits without inflating uniqueVisitors.
+    const visitorKey = `u/${hashVisitor(ip, visitorId)}`;
+    const existing = await store.get(visitorKey, { type: "json", consistency: "strong" });
     const counts = await readCounts(store);
 
     const isNewUnique = !existing;
     const lastMs = existing?.lastSeen ? Date.parse(existing.lastSeen) : 0;
-    const isNewSession = isNewUnique || nowMs - lastMs >= SESSION_WINDOW_MS;
+    const shouldCountVisit = isNewUnique || nowMs - lastMs >= DOUBLE_FIRE_GUARD_MS;
 
     const visitorRecord = {
       ip,
+      visitorId: visitorId || existing?.visitorId || "",
       city: geo.city || existing?.city || "Unknown",
       region: geo.subdivision?.name || existing?.region || "",
       country: geo.country?.name || existing?.country || "Unknown",
@@ -121,15 +142,15 @@ export default async function handler(req, context) {
       longitude: geo.longitude ?? existing?.longitude ?? null,
       firstSeen: existing?.firstSeen || nowIso,
       lastSeen: nowIso,
-      visits: (existing?.visits || 0) + (isNewSession ? 1 : 0),
+      visits: (existing?.visits || 0) + (shouldCountVisit ? 1 : 0),
       lastPath: path,
       referrer: referrer || existing?.referrer || "Direct",
       userAgent: ua,
     };
 
-    const writes = [store.setJSON(ipKey, visitorRecord)];
+    const writes = [store.setJSON(visitorKey, visitorRecord)];
 
-    if (isNewSession) {
+    if (shouldCountVisit) {
       counts.totalVisits += 1;
       if (isNewUnique) {
         counts.uniqueVisitors += 1;
@@ -154,7 +175,6 @@ export default async function handler(req, context) {
 
     await Promise.all(writes);
 
-    // Return ONLY aggregate public counts
     return new Response(
       JSON.stringify({
         uniqueVisitors: counts.uniqueVisitors,

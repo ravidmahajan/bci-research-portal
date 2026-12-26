@@ -5,10 +5,26 @@
  * - Blocks ALL bots from scraping protected JSON manifests.
  * - Logs every bot visit (allowed or blocked) with IP & Edge GeoIP asynchronously to Netlify Blobs.
  */
-import { getStore } from "@netlify/blobs";
+import { getStore } from "npm:@netlify/blobs@^8.1.0";
 import { classifyAgent, invertedTimestampKey } from "../lib/bot-classifier.mjs";
 
 const STORE_NAME = "bioscan-analytics";
+
+function getGeoData(request, context) {
+  const direct = context?.geo;
+  if (direct && (direct.city || direct.country?.code || direct.country?.name)) {
+    return direct;
+  }
+  const encoded = request.headers.get("x-nf-geo");
+  if (encoded) {
+    try {
+      return JSON.parse(atob(encoded));
+    } catch {
+      return direct || {};
+    }
+  }
+  return direct || {};
+}
 
 export default async function handler(request, context) {
   const ua = request.headers.get("user-agent") || "";
@@ -30,7 +46,7 @@ export default async function handler(request, context) {
     (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() ||
     "unknown";
 
-  const geo = context.geo || {};
+  const geo = getGeoData(request, context);
   const record = {
     timestamp: new Date().toISOString(),
     ip,
