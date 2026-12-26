@@ -1262,10 +1262,6 @@ sample, ts = inlet.pull_sample() # Sub-ms aligned clock</pre>
           </div>
         </div>
 
-        <div class="kb-caveat-bar">
-          <span><strong>Clinical Scope (Dec 2026):</strong> No permanently implanted motor/speech BCI holds full U.S. FDA PMA yet · BCIs function as bypasses rather than nerve-regeneration cures · Free unprompted inner monologue cannot be silently decoded.</span>
-        </div>
-
         ${globalSearch.trim() ? buildGlobalSearchResults(globalSearch) : ""}
 
         <nav class="kb-ch-nav" role="tablist" aria-label="Knowledge Base Chapters">
