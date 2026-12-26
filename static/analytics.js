@@ -192,12 +192,12 @@
       <div class="oa-kpi">
         <span>UNIQUE VISITORS</span>
         <strong>${fmtNum(summary.uniqueVisitors)}</strong>
-        <small>Human unique IPs</small>
+        <small>Distinct IP + browser visitors</small>
       </div>
       <div class="oa-kpi">
         <span>TOTAL VISITS</span>
         <strong>${fmtNum(summary.totalVisits)}</strong>
-        <small>15-min session debounce</small>
+        <small>Verified human page loads</small>
       </div>
       <div class="oa-kpi">
         <span>COUNTRIES</span>
