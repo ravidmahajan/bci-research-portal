@@ -23,6 +23,7 @@
         </div>
       </div>
       <div class="header-controls">
+        <button id="cmd-open-btn" class="btn" type="button" aria-label="Open quick search command palette">⌘K Search</button>
         <button id="theme-toggle" class="btn" type="button" aria-label="Toggle light or dark theme">☀ Light Mode</button>
       </div>
     </div>
@@ -32,6 +33,7 @@
         <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-overview" data-tab="overview">Overview</button>
         <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-brain" data-tab="brain">Brain Explorer</button>
         <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-eanatomy" data-tab="eanatomy">Brain e-Anatomy</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-disorders" data-tab="disorders">Disorders &amp; Research</button>
         <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-gallery" data-tab="gallery">Exhibits</button>
         <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-kb" data-tab="kb">Knowledge Base</button>
       </nav>
@@ -45,14 +47,15 @@
         <div class="bioscan-hero-left">
           <div>
             <span class="hero-kicker">BRAIN / BIO-SCAN · INTERACTIVE NEUROSCIENCE &amp; BCI PORTAL</span>
-            <h2>Clinical Neuroanatomy, 3D Cortical Exploration, Curated Exhibits &amp; BCI Knowledge Base</h2>
+            <h2>Clinical Neuroanatomy, 3D Cortex, Neurological Disorders, Robotics &amp; BCI Knowledge Base</h2>
             <p>
-              Explore photorealistic 3D cortical regions, interactive 3T MRI &amp; neuroradiology clinical cases, a multi-scale neuroscience exhibit monograph, and a 9-chapter Brain–Computer Interface knowledge base.
+              Explore photorealistic 3D cortical regions, 3T MRI &amp; neuroradiology cases, evidence-backed neurological disorder dossiers &amp; primary papers, live computational neuroscience &amp; EEG simulators, and an 11-chapter Brain–Computer Interface knowledge base.
             </p>
           </div>
 
           <div class="bioscan-actions">
             <button type="button" class="btn btn-primary" onclick="switchTab('eanatomy')">Brain e-Anatomy</button>
+            <button type="button" class="btn" onclick="switchTab('disorders')">Disorders &amp; Research</button>
             <button type="button" class="btn" onclick="switchTab('kb')">Knowledge Base</button>
             <button type="button" class="btn" onclick="switchTab('brain')">Brain Explorer</button>
             <button type="button" class="btn" onclick="switchTab('gallery')">Exhibits</button>
@@ -69,16 +72,16 @@
               <span class="bio-metric-val is-gold">HUMAN &amp; VET PACS · CLINICAL CASES · E-MRI</span>
             </div>
             <div class="bio-metric-row">
-              <span class="bio-metric-key">NEUROSCIENCE EXHIBITS</span>
-              <span class="bio-metric-val">CURATORIAL MONOGRAPH · GUIDED PHD TRAILS</span>
+              <span class="bio-metric-key">DISORDERS &amp; TRIALS</span>
+              <span class="bio-metric-val">DISEASE CAUSES · PRECAUTIONS · VERIFIED DOIS</span>
             </div>
             <div class="bio-metric-row">
-              <span class="bio-metric-key">3D BRAIN EXPLORER</span>
-              <span class="bio-metric-val">INTERACTIVE CORTICAL &amp; SUBCORTICAL ATLAS</span>
+              <span class="bio-metric-key">COMP. NEURO &amp; ROBOTICS</span>
+              <span class="bio-metric-val is-ok">LIVE EEG/FFT · LIF NEURON · LATENCY SIMULATOR</span>
             </div>
             <div class="bio-metric-row">
               <span class="bio-metric-key">BCI KNOWLEDGE BASE</span>
-              <span class="bio-metric-val is-gold">NEUROSCIENCE · SENSING · REGULATION · ECOSYSTEM</span>
+              <span class="bio-metric-val is-gold">11 CHAPTERS · SENSING · REGULATION · 27 STARTUPS</span>
             </div>
           </div>
         </div>
@@ -129,6 +132,24 @@
             </div>
           </div>
         </aside>
+      </div>
+
+      <div id="overview-pillars" class="pillars-strip" aria-label="Research Domains Covered">
+        <button type="button" class="pillar-chip" onclick="switchTab('kb'); window.openKbChapter?.('ch3');">
+          <span>01</span><strong>Brain–Computer Interfaces</strong><small>5-Layer Sensing Stack · Speech · ALS · Regulatory Tiers</small>
+        </button>
+        <button type="button" class="pillar-chip" onclick="switchTab('kb'); window.openKbChapter?.('ch11');">
+          <span>02</span><strong>Embodied Robotics &amp; Haptics</strong><small>MIT AMI · Slip Reflex · Spinal Bridges · Latency Loop</small>
+        </button>
+        <button type="button" class="pillar-chip" onclick="switchTab('kb'); window.openKbChapter?.('ch5');">
+          <span>03</span><strong>HCI &amp; Neuroergonomics</strong><small>Passive BCI · Cognitive Workload · 2026 HRI Social Trust</small>
+        </button>
+        <button type="button" class="pillar-chip" onclick="switchTab('kb'); window.openKbChapter?.('ch11');">
+          <span>04</span><strong>Computational Neuroscience</strong><small>Live FFT/EEG &amp; LIF Spiking Labs · Riemannian · LaBraM</small>
+        </button>
+        <button type="button" class="pillar-chip" onclick="switchTab('disorders');">
+          <span>05</span><strong>Disorders &amp; Clinical Solutions</strong><small>Causes · Safety Precautions · 12 Conditions &amp; DOI Papers</small>
+        </button>
       </div>
 
       <div id="overview-stages" class="pipeline-grid" aria-label="Interactive Portal Sections"></div>
@@ -267,7 +288,12 @@
       <div id="gallery-sections-root"></div>
     </section>
 
-    <!-- KNOWLEDGE BASE PANEL (9 CHAPTERS · 7 REALISTIC DIAGRAMS) -->
+    <!-- NEUROLOGICAL DISORDERS, CAUSES, PRECAUTIONS & RESEARCH PANEL -->
+    <section id="panel-disorders" class="panel" role="tabpanel">
+      <div id="disorders-root" class="kb-body"></div>
+    </section>
+
+    <!-- KNOWLEDGE BASE PANEL (11 CHAPTERS · DIAGRAMS · LIVE WORKBENCH) -->
     <section id="panel-kb" class="panel" role="tabpanel">
       <div id="kb-root"></div>
     </section>
@@ -475,6 +501,7 @@
         <button type="button" onclick="switchTab('overview')">Overview</button>
         <button type="button" onclick="switchTab('brain')">Brain Explorer</button>
         <button type="button" onclick="switchTab('eanatomy')">Brain e-Anatomy</button>
+        <button type="button" onclick="switchTab('disorders')">Disorders &amp; Research</button>
         <button type="button" onclick="switchTab('gallery')">Exhibits</button>
         <button type="button" onclick="switchTab('kb')">Knowledge Base</button>
       </nav>
@@ -529,11 +556,22 @@
     </div>
   </dialog>
 
+  <dialog id="cmd-palette-dialog" class="lightbox cmd-palette-dialog" aria-label="Quick navigation command palette">
+    <div class="cmd-head">
+      <span class="cmd-prefix" aria-hidden="true">⌘K</span>
+      <input id="cmd-palette-input" class="cmd-input" type="search" placeholder="Jump to any disorder, paper, brain region, MRI scan, robotics lab, startup, or tool…" autocomplete="off" />
+      <button id="cmd-close-btn" class="btn" type="button">Esc</button>
+    </div>
+    <div id="cmd-palette-list" class="cmd-list" role="listbox" aria-label="Search results"></div>
+  </dialog>
+
   <script src="/app.js" defer></script>
   <script src="/brain_atlas.js" defer></script>
   <script src="/e_anatomy_extra.js" defer></script>
   <script src="/e_anatomy.js" defer></script>
   <script src="/gallery.js" defer></script>
+  <script src="/disorders.js" defer></script>
+  <script src="/compneuro_robotics.js" defer></script>
   <script src="/knowledge_base.js" defer></script>
   <script src="/analytics.js" defer></script>
 </body>

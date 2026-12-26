@@ -67,7 +67,9 @@
     { id: "ch6", num: "06", label: "2023–2026 Frontier" },
     { id: "ch7", num: "07", label: "Landmark Papers" },
     { id: "ch8", num: "08", label: "27 Startups" },
-    { id: "ch9", num: "09", label: "Glossary & Roadmap" }
+    { id: "ch9", num: "09", label: "Glossary & Roadmap" },
+    { id: "ch10", num: "10", label: "Disorders & Evidence" },
+    { id: "ch11", num: "11", label: "Comp. Neuro & Robotics" }
   ];
 
   const BRAINWAVES = [
@@ -169,8 +171,8 @@
     { id: "willett2023", year: "2021 / 2023", era: "modern", authors: "Willett et al.; Metzger et al.; Lorach et al. (Nature); Tang et al. (Nat. Neurosci.)", contrib: "Imagined handwriting (90 cpm), attempted speech (62 wpm, 23.8% WER), wireless brain–spine walking bridge, and fMRI semantic decoding.", why: "Catalyzed modern clinical speech restoration, SCI mobility, and mental-privacy research.", url: "https://doi.org/10.1038/s41586-023-06377-x", bibtex: "@article{willett2023speech,\n  author = {Willett, Francis R. and Kunz, Erin M. and Fan, Chaofei and others},\n  title = {A high-performance speech neuroprosthesis},\n  journal = {Nature},\n  volume = {620},\n  pages = {1031--1036},\n  year = {2023},\n  doi = {10.1038/s41586-023-06377-x}\n}" },
     { id: "violante2023", year: "2023", era: "modern", authors: "Violante et al. (Nature Neuroscience)", contrib: "Non-invasive Temporal Interference (TI) stimulation of the deep human hippocampus.", why: "Demonstrated focal deep-brain neuromodulation without surgery.", url: "https://doi.org/10.1038/s41593-023-01456-8", bibtex: "@article{violante2023ti,\n  author = {Violante, Ines R. and Alania, Ketevan and Cassara, Antonino M. and others},\n  title = {Non-invasive temporal interference electrical stimulation of the human hippocampus},\n  journal = {Nature Neuroscience},\n  volume = {26},\n  pages = {1994--2004},\n  year = {2023},\n  doi = {10.1038/s41593-023-01456-8}\n}" },
     { id: "card2024", year: "2024", era: "modern", authors: "Card et al. (NEJM); Herr et al. (Nat. Med.); Jiang et al. (ICLR)", contrib: "97.5% sustained ALS speech accuracy (8.4 mos), AMI biomimetic prosthetic leg, and LaBraM EEG foundation model.", why: "United sustained clinical accuracy, surgical proprioception, and foundation-model scaling.", url: "https://doi.org/10.1056/NEJMoa2314132", bibtex: "@article{card2024speech,\n  author = {Card, Nicholas S. and Wairagkar, Maitreyee and Iacobacci, Carrina and others},\n  title = {An Accurate and Rapidly Calibrating Speech Neuroprosthesis},\n  journal = {New England Journal of Medicine},\n  volume = {391},\n  pages = {609--618},\n  year = {2024},\n  doi = {10.1056/NEJMoa2314132}\n}" },
-    { id: "wairagkar2025", year: "2025", era: "modern", authors: "Wairagkar (Nature); Littlejohn (Nat. Neurosci.); Kunz (Cell); Holz/Palanker (NEJM); Meta (Nature); Bhagubai (Sci. Data)", contrib: "10 ms direct voice synthesis, 80 ms streaming, inner-speech 98.75% mental password, PRIMA vision chip, calibration-free sEMG wristband, and SeizeIT2 open dataset.", why: "Pivotal year connecting instantaneous voice, sight restoration, cognitive privacy gates, and wearables.", url: "https://pubmed.ncbi.nlm.nih.gov/?term=Wairagkar+instantaneous+voice+synthesis+2025+Nature", bibtex: "@article{wairagkar2025voice,\n  author = {Wairagkar, Maitreyee and Card, Nicholas S. and Singer-Clark, Tyler and others},\n  title = {An instantaneous voice-synthesis neuroprosthesis},\n  journal = {Nature},\n  year = {2025}\n}" },
-    { id: "topoglu2026", year: "2026", era: "modern", authors: "Topoglu, Krueger, de Visser & Ayaz (Science Robotics); Lévy et al. (Nat. Neurosci.)", contrib: "Expressive robot error trust collapse & oxytocin vigilance; Meta Brain2Qwerty MEG (29% CER) vs. EEG (67% CER).", why: "Clarified social-trust neurobiology in HRI and non-invasive brain-to-text physical limits.", url: "https://drexel.edu/biomed/news-and-events/news/2026/August/Ayaz-expressive-robot-mistakes/", bibtex: "@article{topoglu2026hri,\n  author = {Topoglu, Yigit and Krueger, Frank and de Visser, Ewart J. and Ayaz, Hasan},\n  title = {Multilevel dynamics of the brain, hormones, mind, and behavior in social human-robot interaction},\n  journal = {Science Robotics},\n  year = {2026}\n}" }
+    { id: "wairagkar2025", year: "2025", era: "modern", authors: "Wairagkar (Nature); Littlejohn (Nat. Neurosci.); Kunz (Cell); Holz/Palanker (NEJM); Meta (Nature); Bhagubai (Sci. Data)", contrib: "10 ms direct voice synthesis, 80 ms streaming, inner-speech 98.75% mental password, PRIMA vision chip, calibration-free sEMG wristband, and SeizeIT2 open dataset.", why: "Pivotal year connecting instantaneous voice, sight restoration, cognitive privacy gates, and wearables.", url: "https://doi.org/10.1038/s41586-025-09127-3", bibtex: "@article{wairagkar2025voice,\n  author = {Wairagkar, Maitreyee and Card, Nicholas S. and Singer-Clark, Tyler and others},\n  title = {An instantaneous voice-synthesis neuroprosthesis},\n  journal = {Nature},\n  volume = {644},\n  pages = {145--152},\n  year = {2025},\n  doi = {10.1038/s41586-025-09127-3}\n}" },
+    { id: "topoglu2026", year: "2026", era: "modern", authors: "Topoglu, Krueger, de Visser & Ayaz (Science Robotics); Lévy et al. (Nat. Neurosci.)", contrib: "Expressive robot error trust collapse & oxytocin vigilance; Meta Brain2Qwerty MEG (29% CER) vs. EEG (67% CER).", why: "Clarified social-trust neurobiology in HRI and non-invasive brain-to-text physical limits.", url: "https://doi.org/10.1126/scirobotics.aec1762", bibtex: "@article{topoglu2026hri,\n  author = {Topoglu, Yigit and Krueger, Frank and de Visser, Ewart J. and Ayaz, Hasan},\n  title = {Multilevel dynamics of the brain, hormones, mind, and behavior in social human-robot interaction},\n  journal = {Science Robotics},\n  year = {2026},\n  doi = {10.1126/scirobotics.aec1762}\n}" }
   ];
 
   const OPEN_DATASETS = [
@@ -1183,12 +1185,23 @@ sample, ts = inlet.pull_sample() # Sub-ms aligned clock</pre>
         hits.push({ ch: "ch9", badge: `Ch. 09 · Glossary`, title: g.term, sub: g.def });
       }
     });
+    if (window.BioScanDisorders?.catalog) {
+      window.BioScanDisorders.catalog.forEach((d) => {
+        const paperTxt = d.papers.map((p) => `${p.title} ${p.citation}`).join(" ");
+        if (`${d.name} ${d.category} ${d.causes} ${d.precautions} ${d.achieved} ${paperTxt}`.toLowerCase().includes(q)) {
+          hits.push({ ch: "ch10", badge: `Ch. 10 · Disorder (${d.maturity})`, title: d.name, sub: d.achieved });
+        }
+      });
+    }
+    if ("simulator fft lif neuron latency robotics lab riemannian labram".includes(q) || "computational neuroscience".includes(q) || "hri".includes(q)) {
+      hits.push({ ch: "ch11", badge: "Ch. 11 · Live Workbench", title: "Comp. Neuro & Robotics Live Simulators", sub: "Interactive EEG/FFT Spectrum, LIF Spiking Neuron & Closed-Loop Latency Budgeter" });
+    }
 
     const top = hits.slice(0, 12);
     return `
       <div class="kb-search-results">
         <div class="kb-sr-head">
-          <span>Found <strong>${hits.length}</strong> match${hits.length === 1 ? "" : "es"} across all 9 chapters for "${esc(query)}"</span>
+          <span>Found <strong>${hits.length}</strong> match${hits.length === 1 ? "" : "es"} across all 11 chapters for "${esc(query)}"</span>
           <button type="button" class="btn" id="kb-clear-global">✕ Clear</button>
         </div>
         ${top.length ? `<div class="kb-sr-grid">
@@ -1204,6 +1217,14 @@ sample, ts = inlet.pull_sample() # Sub-ms aligned clock</pre>
     `;
   }
 
+  function renderChapter10() {
+    return `<div id="kb-disorders-mount" class="kb-body"></div>`;
+  }
+
+  function renderChapter11() {
+    return `<div id="kb-compneuro-mount" class="kb-body"></div>`;
+  }
+
   function renderChapterContent() {
     switch (activeChapter) {
       case "ch1": return renderChapter1();
@@ -1215,6 +1236,8 @@ sample, ts = inlet.pull_sample() # Sub-ms aligned clock</pre>
       case "ch7": return renderChapter7();
       case "ch8": return renderChapter8();
       case "ch9": return renderChapter9();
+      case "ch10": return renderChapter10();
+      case "ch11": return renderChapter11();
       default: return renderChapter1();
     }
   }
@@ -1230,12 +1253,12 @@ sample, ts = inlet.pull_sample() # Sub-ms aligned clock</pre>
       <div class="kb-hero">
         <div class="kb-hero-top">
           <div>
-            <span class="hero-kicker">NEUROTECHNOLOGY KNOWLEDGE BASE · 9 CHAPTERS · SCIENTIFIC DIAGRAMS · DEC 2026</span>
-            <h2>Complete Guide to Brain–Computer Interfaces, HCI &amp; Neuroscience</h2>
-            <p>Plain-English foundations united with peer-reviewed clinical benchmarks, workshop engineering deep dives, 27 neurotech startups, regulatory/neurorights law, and 7 photorealistic Bio-Scan scientific diagrams.</p>
+            <span class="hero-kicker">NEUROTECHNOLOGY KNOWLEDGE BASE · 11 CHAPTERS · LIVE LABS &amp; DIAGRAMS · DEC 2026</span>
+            <h2>Complete Guide to Brain–Computer Interfaces, Robotics, Comp. Neuro &amp; Clinical Solutions</h2>
+            <p>Plain-English foundations united with neurological disorder dossiers, peer-reviewed DOI papers, live computational neuroscience simulators, embodied robotics latency budgets, 27 startups, and 7 Bio-Scan scientific diagrams.</p>
           </div>
           <div class="kb-hero-search">
-            <input id="kb-global-search" class="kb-input kb-input-lg" type="search" placeholder="Instant search across all 9 chapters, 27 startups, papers &amp; glossary…" value="${esc(globalSearch)}" aria-label="Search Knowledge Base" />
+            <input id="kb-global-search" class="kb-input kb-input-lg" type="search" placeholder="Instant search across all 11 chapters, disorders, startups, papers &amp; glossary…" value="${esc(globalSearch)}" aria-label="Search Knowledge Base" />
           </div>
         </div>
 
@@ -1266,7 +1289,7 @@ sample, ts = inlet.pull_sample() # Sub-ms aligned clock</pre>
           const next = idx < KB_CHAPTERS.length - 1 ? KB_CHAPTERS[idx + 1] : null;
           return `
             <div>${prev ? `<button type="button" class="btn" data-kb-ch="${prev.id}">← ${prev.num} ${esc(prev.label)}</button>` : ""}</div>
-            <span class="kb-pager-meta">Chapter ${KB_CHAPTERS[idx].num} of 09 · ${esc(KB_CHAPTERS[idx].label)}</span>
+            <span class="kb-pager-meta">Chapter ${KB_CHAPTERS[idx].num} of 11 · ${esc(KB_CHAPTERS[idx].label)}</span>
             <div>${next ? `<button type="button" class="btn btn-primary" data-kb-ch="${next.id}">${next.num} ${esc(next.label)} →</button>` : ""}</div>
           `;
         })()}
@@ -1274,6 +1297,12 @@ sample, ts = inlet.pull_sample() # Sub-ms aligned clock</pre>
     `;
 
     bindEvents(root);
+
+    if (activeChapter === "ch10" && window.BioScanDisorders?.renderInto) {
+      window.BioScanDisorders.renderInto(document.getElementById("kb-disorders-mount"));
+    } else if (activeChapter === "ch11" && window.BioScanCompNeuro?.renderInto) {
+      window.BioScanCompNeuro.renderInto(document.getElementById("kb-compneuro-mount"));
+    }
 
     // Restore input focus smoothly while typing
     if (focusElId && focusElId.startsWith("kb-")) {
@@ -1492,6 +1521,14 @@ sample, ts = inlet.pull_sample() # Sub-ms aligned clock</pre>
       });
     });
   }
+
+  window.openKbChapter = (chId) => {
+    if (KB_CHAPTERS.some((c) => c.id === chId)) {
+      activeChapter = chId;
+      globalSearch = "";
+      renderKnowledgeBase();
+    }
+  };
 
   document.addEventListener("DOMContentLoaded", renderKnowledgeBase);
 })();

@@ -41,8 +41,16 @@ function renderOverview() {
       sub: "Windowing, Zoom, Anatomical Pins & Image Downloads",
     },
     {
+      tab: "disorders",
+      num: "03 · CLINICAL EVIDENCE & DOIS",
+      title: "Disorders & Research",
+      desc: "12 neurological, psychiatric & motor conditions with biological causes, safety precautions, scientific breakthroughs achieved, and verified peer-reviewed DOI papers.",
+      metric: "Diseases, Precautions & Papers",
+      sub: "ALS · SCI · Epilepsy · Parkinson's · Stroke · Pain · BibTeX",
+    },
+    {
       tab: "gallery",
-      num: "03 · CURATORIAL MONOGRAPH",
+      num: "04 · CURATORIAL MONOGRAPH",
       title: "Neuroscience Exhibits",
       desc: "Curated neuroscience exhibit monograph organized from cellular biophysics to conscious society, with PhD seminar reflections, BibTeX export, and Reading List.",
       metric: "Curatorial Exhibit Monograph",
@@ -50,18 +58,27 @@ function renderOverview() {
     },
     {
       tab: "kb",
-      num: "04 · COMPLETE BCI & HCI GUIDE",
+      num: "05 · COMPLETE BCI & HCI GUIDE",
       title: "Knowledge Base",
-      desc: "Plain-English and clinical reference spanning brainwaves, closed-loop BCI pipelines, 5-layer sensing depth, SUDEP/RNS, HRI trust, neurorights, and neurotech startups.",
-      metric: "Complete BCI & Neuroscience Guide",
-      sub: "Realistic Diagrams · Interactive Explorers · Landmark Canon",
+      desc: "Plain-English and clinical reference spanning brainwaves, closed-loop BCI pipelines, 5-layer sensing depth, SUDEP/RNS, HRI trust, neurorights, and 27 neurotech startups.",
+      metric: "11-Chapter BCI & Neuroscience Guide",
+      sub: "7 Scientific Diagrams · Disorders · Landmark Papers · Startups",
+    },
+    {
+      tab: "kb",
+      kbChapter: "ch11",
+      num: "06 · SIMULATORS & EMBODIED AI",
+      title: "Comp. Neuro & Robotics Lab",
+      desc: "Real-time EEG/FFT spectral simulator with injectable blink/EMG/60 Hz noise, Hodgkin/LIF spiking neuron simulator, closed-loop robotics latency budgeter & decoders.",
+      metric: "Live Physics & Control Workbench",
+      sub: "Canvas EEG/FFT · LIF Spiking Neuron · Robotics Latency Budget",
     },
   ];
 
   stagesEl.innerHTML = cards
     .map(
       (c) => `
-      <article class="card stage-card" data-jump="${c.tab}" tabindex="0" role="button" aria-label="Open ${esc(c.title)}">
+      <article class="card stage-card" data-jump="${c.tab}" ${c.kbChapter ? `data-kb-target="${c.kbChapter}"` : ""} tabindex="0" role="button" aria-label="Open ${esc(c.title)}">
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.4rem;">
             <span class="stage-num">${esc(c.num)}</span>
@@ -79,7 +96,12 @@ function renderOverview() {
     .join("");
 
   stagesEl.querySelectorAll(".stage-card").forEach((el) => {
-    const go = () => switchTab(el.dataset.jump);
+    const go = () => {
+      switchTab(el.dataset.jump);
+      if (el.dataset.kbTarget && typeof window.openKbChapter === "function") {
+        window.openKbChapter(el.dataset.kbTarget);
+      }
+    };
     el.addEventListener("click", go);
     el.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
