@@ -219,7 +219,7 @@ function _buildHeroPhotorealStage(activeReg) {
       <img
         class="brain-photo-img brain-photo-img--hero"
         src="/assets/brain/hero_${activeReg.id}.png"
-        alt="Photorealistic 3D human brain highlighting ${activeReg.name}"
+        alt="3D lateral human brain highlighting ${activeReg.name}"
         draggable="false"
       />
       <svg class="brain-hit-overlay" viewBox="0 0 1000 860" preserveAspectRatio="xMidYMid meet" aria-label="Interactive clickable brain regions">

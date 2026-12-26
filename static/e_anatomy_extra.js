@@ -1232,7 +1232,7 @@ const EA_FOUNDATIONS_COURSE = {
   subtitle: "6-Module Interactive Cross-Sectional & Functional Brain Curriculum",
   image: "/assets/eanatomy/mri_axial_brain.jpg",
   summary:
-    "A structured, self-paced PhD-to-beginner neuroanatomy curriculum integrating 3D gross anatomy, cranial meninges, ventricular CSF circulation, vascular stroke territories, brainstem pathways, and cross-sectional CT/MRI correlation directly linked to our interactive PACS views.",
+    "Six-module neuroanatomy curriculum integrating 3D gross anatomy, cranial meninges, ventricular CSF circulation, vascular stroke territories, brainstem pathways, and cross-sectional CT/MRI correlation.",
   modules: [
     {
       num: "Module 01",
@@ -1282,22 +1282,22 @@ const EA_FOUNDATIONS_COURSE = {
 const EA_EXTRA_BRIEFS = [
   {
     id: "brief-latest-dev",
-    title: "e-Anatomy's latest developments: 3T Brain MRI & Comparative Vet Atlases",
+    title: "High-Field 3T Brain MRI, Meningeal Layers & Comparative Mammalian Neuroimaging",
     date: "May 2026",
-    category: "Atlas Developments",
+    category: "Clinical & Comparative Imaging",
     image: "/assets/eanatomy/dog_brain_v2_mri.jpg",
     relatedId: "vet-dog-brain-v2",
     excerpt:
-      "Expanding our interactive neuroanatomy suite with canine & equine MRI/CT modules, meningeal micro-layers, 24 neuroradiology clinical cases, and 13 e-MRI physics courses.",
+      "Comparing 3T sequence physics (¹H-MRS, DSC perfusion, DWI, BOLD, DTI) with quadruped vs. human cranial neuro-axis geometry and meningeal compartments.",
     body: [
-      "This major update brings full ALL / HUMAN / ANIMAL scope switching to the Brain e-Anatomy suite, integrating comparative canine and equine brain MRI/CT modules alongside 16 veterinary anatomical parts with corrected neuroanatomical visuals.",
-      "Every clinical case in our e-Cases library now opens directly inside the interactive PACS viewer with structured clinical presentation, imaging findings, differential diagnosis, and teaching pearls — paired with real-time Brightness, Contrast, Zoom, and Invert windowing.",
-      "Finally, all 13 e-MRI physics modules pair mathematically exact ¹H-MRS spectra, DSC perfusion bolus curves, Stejskal–Tanner DWI curves, and BOLD/DTI brain maps with concise equations and clinical applications.",
+      "Comparative neuroimaging across human, canine, and equine brains reveals systematic scaling of the horizontal versus upright neuraxis, cribriform olfactory bulbs, interthalamic adhesion thickness, and overlying temporalis musculature.",
+      "Across 3T clinical protocols, pairing structural T1/T2 sequences with quantitative windowing differentiates hemorrhage, white-matter lesions (Fazekas/ARWMC grading), CSF cisternal effacement, and extra-axial dural tail enhancement.",
+      "Complementing structural sequences, ¹H-MR spectroscopy quantifies NAA/Cho/Cr metabolites, DSC perfusion tracks bolus transit kinetics, Stejskal–Tanner DWI separates restricted cytotoxic edema from T2 shine-through, and DTI resolves directional white-matter anisotropy.",
     ],
     takeaways: [
-      "Switch seamlessly between ALL (87), HUMAN (67), and ANIMAL (20) using the top scope bar.",
-      "Compare human mid-sagittal 3T MRI directly with canine mid-sagittal T2 MRI to visualize quadruped vs. bipedal cranial flexure.",
-      "Every atlas view supports 1-click high-resolution image download directly from the card hover icon or PACS viewer.",
+      "Quadruped canine neuro-axis aligns ~90° flatter than upright human cranial-brainstem flexure.",
+      "True restricted diffusion appears bright on DWI and dark on ADC, distinguishing acute stroke from vasogenic edema.",
+      "CSF-to-parenchyma boundary modeling informs both human sLORETA inverse solutions and veterinary stereotactic targeting.",
     ],
   },
   {

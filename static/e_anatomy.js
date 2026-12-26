@@ -140,11 +140,11 @@ const EA_MODULES = [
     pinColor: "#ef4444",
     thumbPins: [{ x: 24, y: 40 }, { x: 64, y: 28 }],
     image: "/assets/eanatomy/brain_ventral_3d.jpg",
-    latin: "Encephalon — Facies inferior (3D Photorealistic Atlas)",
-    plane: "Ventral / Inferior Base View · 3D Medical CGI",
+    latin: "Encephalon — Facies inferior (3D Anatomical Render)",
+    plane: "Ventral / Inferior Base View · 3D Anatomy",
     tags: ["illustrations", "3d", "ventral", "inferior", "cranial nerves", "chiasm", "cerebellum", "encephalon"],
     summary:
-      "Photorealistic 3D medical illustration of the inferior (ventral) surface of the human brain displaying the orbital gyri of the frontal lobes, temporal poles, olfactory tracts, optic chiasm, midbrain cerebral peduncles, pons, medullary pyramids, and bilateral cerebellar hemispheres.",
+      "Ventral (inferior) cortical and brainstem surface of the human brain displaying the orbital gyri of the frontal lobes, temporal poles, olfactory tracts, optic chiasm, midbrain cerebral peduncles, pons, medullary pyramids, and bilateral cerebellar hemispheres.",
     bciLink:
       "Clearly situates basal cranial nerves (CN I–XII) and ventral temporal-frontal interfaces relevant to visual/auditory evoked potential BCIs and ocular EOG artifact origin.",
     related: ["part-brain", "part-brainstem", "mod-mri-sagittal", "part-neurocranium"],
@@ -484,14 +484,14 @@ const EA_BRIEFS = [
     excerpt:
       "How dynamic Brightness/Contrast windowing, radiology inversion, and toggleable Terminologia Anatomica pins bridge radiology training and BCI source localization.",
     body: [
-      "Modern neuroanatomy learning requires far more than static textbook diagrams. Clinical radiologists continuously sweep Window Width (W) and Window Level (L) to highlight subtle gray–white differentiation on non-contrast CT (W:80 L:40 HU) or isolate hyperintense CSF on 3T T2-weighted MRI.",
-      "Every module and anatomical part in this Brain e-Anatomy section opens inside an interactive clinical PACS viewer featuring real-time Brightness, Contrast, Zoom, and Radiology Invert controls alongside clickable Latin Terminologia Anatomica landmarks.",
-      "For BCI engineers, inspecting axial, sagittal, and coronal MRI alongside vascular and ventricular casts makes forward-model physics tangible: you can directly see the skull bone thickness, CSF layers, and cortical gyral folding that govern sLORETA scalp-to-cortex projection.",
+      "Diagnostic radiology relies on dynamic Window Width (W) and Window Level (L) sweeping to separate gray–white differentiation on non-contrast CT (W:80 L:40 HU) from hyperintense CSF on 3T T2-weighted MRI or dense bone (W:2500 L:480 HU).",
+      "Coupling grayscale intensity inversion with standardized Terminologia Anatomica landmarks clarifies sulcal effacement, ventricular dilatation, and sub-millimeter arterial arborizations across axial, sagittal, and coronal planes.",
+      "For BCI source imaging, inspecting CT and MRI side by side quantifies individual skull thickness, CSF shunting layers, and cortical gyral orientation governing sLORETA and BEM forward models.",
     ],
     takeaways: [
-      "Use Invert mode in the PACS viewer to spot subtle sulcal effacement and fine arterial arborizations.",
-      "Search by either English ('Ventricles') or Latin ('Ventriculi cerebri') to filter modules and anatomical parts simultaneously.",
-      "Jump directly between CT, MRI, Angiography, and 3D anatomical casts via the cross-linked pills inside the viewer.",
+      "Grayscale inversion accentuates subtle sulcal effacement and fine distal arterial branches on DSA/MRA.",
+      "Dual English and Terminologia Anatomica nomenclature bridges radiology reporting with cortical ROI atlases.",
+      "Cross-referencing CT bone windows with T1/T2 MRI sharpens subject-specific EEG/MEG head-model geometry.",
     ],
   },
   {
@@ -506,7 +506,7 @@ const EA_BRIEFS = [
     body: [
       "Non-contrast CT remains the frontline emergency modality because acquisition completes in seconds and acute intracranial hemorrhage, skull fractures, and calcifications shine brightly against soft parenchyma.",
       "Magnetic Resonance Imaging (3.0T) trades scan speed for unmatched soft-tissue contrast: T1-weighted MPRAGE cleanly separates bright myelinated white matter from gray cortex and dark CSF, while T2-weighted FSE makes CSF and edema intensely bright.",
-      "Comparing our CT brain, MRI axial brain, and MRI sagittal brain modules side-by-side builds rapid cross-modal spatial intuition across the basal ganglia, internal capsule, corpus callosum, and brainstem.",
+      "Cross-comparing CT head, axial T2 MRI, and mid-sagittal T1 MRI clarifies basal ganglia, internal capsule, corpus callosum, and brainstem landmarks across modalities.",
     ],
     takeaways: [
       "CT excels at dense bone (Neurocranium) and acute blood; MRI excels at soft tissue, white-matter tracts, and posterior fossa anatomy.",
@@ -546,7 +546,7 @@ const EA_BRIEFS = [
     body: [
       "Because cortical motor and sensory homunculi are laid out along the central sulcus, vascular occlusion produces remarkably predictable deficits: ACA infarcts predominantly affect the contralateral leg/foot, whereas MCA infarcts impair contralateral hand, arm, and face control alongside language in the dominant hemisphere.",
       "On the venous side, cortical bridging veins and the superior sagittal sinus drain directly over primary motor cortex (M1) — an anatomical feature exploited by modern endovascular stent-electrode BCIs that record motor intent from inside the sinus without craniotomy.",
-      "Explore our linked Arteriography, MRA, MR Venography, and Vascular Territories modules to trace blood flow from the carotid siphon to cortical pial beds and venous outflow.",
+      "Cross-correlating Selective ICA Arteriography (DSA), Time-of-Flight MRA, MR Venography, and vascular territory atlases maps arterial inflow from the carotid siphon through cortical venous drainage.",
     ],
     takeaways: [
       "MCA = lateral convexity (hand/arm/face motor + language); ACA = medial wall (leg/foot motor + SMA); PCA = occipital visual cortex.",
@@ -591,7 +591,7 @@ const EA_BRIEFS = [
     takeaways: [
       "Store multimodal MRI/EEG cohorts in BIDS format for effortless cross-tool interoperability.",
       "Use FreeSurfer + MNE-Python to link structural T1 MRI directly to real-time cortical ROI decoding.",
-      "All high-resolution Brain e-Anatomy figures on this page are downloadable with one click for academic study & teaching.",
+      "Publish FreeSurfer aparc+aseg parcellations and BIDS derivatives in standardized NIfTI/GIfTI formats for cross-lab reproducibility.",
     ],
   },
 ];
@@ -887,7 +887,7 @@ function renderEAnatomySections() {
   html += buildSectionBlock(
     "hmod",
     `E-ANATOMY <span class="ea-sep">-</span> MODULES`,
-    "Photorealistic CT, 3T MRI, DSA, MRA &amp; MRV — click to open Clinical PACS Viewer",
+    "CT, 3T MRI, DSA, MRA &amp; MRV — open in Clinical PACS Viewer",
     humanMods,
     renderModuleCard,
     8
@@ -895,7 +895,7 @@ function renderEAnatomySections() {
   html += buildSectionBlock(
     "hpart",
     `E-ANATOMY <span class="ea-sep">-</span> ANATOMICAL PARTS`,
-    "English &amp; Latin Terminologia Anatomica · 3D medical renders",
+    "English &amp; Terminologia Anatomica · 3D cranial &amp; vascular structures",
     humanParts,
     renderPartCard,
     12
@@ -956,8 +956,8 @@ function renderEAnatomySections() {
 
   html += buildSectionBlock(
     "briefs",
-    `BLOG POSTS`,
-    "Brain neuroimaging, comparative vet-anatomy &amp; medical AI technical briefs",
+    `NEUROIMAGING BRIEFS`,
+    "Clinical neuroimaging, comparative veterinary anatomy &amp; medical AI technical briefs",
     briefs,
     renderBriefCard,
     9

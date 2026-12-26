@@ -571,7 +571,7 @@ function renderArchivalLedgerView(filtered) {
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.85rem;">
         <div>
           <h3>Exhibit Index</h3>
-          <p class="card-sub" style="margin:0;">Click any row to open the Exhibit Inspector, bookmark entries to your Reading List, or download high-resolution figures.</p>
+          <p class="card-sub" style="margin:0;">Select a row to inspect commentary, bookmark to your Reading List, or export citations.</p>
         </div>
         <span class="badge badge-info">Searchable Reference Index</span>
       </div>

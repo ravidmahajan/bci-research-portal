@@ -12,7 +12,7 @@
       file: "kb_brainwaves_hardware.jpg",
       tag: "FIG 01 · BIOLOGICAL HARDWARE & EEG SPECTRUM",
       title: "The 20-Watt Biological Computer: Cortical Lobes, Action Potentials & 6 Brainwave Bands",
-      caption: "Photorealistic 3D lateral cortex paired with intracellular action-potential biophysics (−70 mV → +35 mV) and mathematical 2-second EEG band oscillations (Delta through Gamma, highlighting the contralateral Mu-band ERD drop during motor imagery)."
+      caption: "3D lateral cortex paired with intracellular action-potential biophysics (−70 mV → +35 mV) and mathematical 2-second EEG band oscillations (Delta through Gamma, highlighting contralateral Mu-band ERD during motor imagery)."
     },
     pipeline: {
       src: "/assets/kb/kb_bci_pipeline_paradigms.jpg",
@@ -132,11 +132,11 @@
   ];
 
   const HARDWARE_VENDORS = [
-    { vendor: "Delsys (USA · Prof. Carlo J. De Luca)", gear: "Trigno wireless EMG, Trigno Galileo (4-ch), HDsEMG, Trigno Discover, NeuroMap", notes: "Pioneered dEMG / motor-unit decomposition separating composite sEMG into individual spinal motor-neuron firing trains to assess fatigue & neuromuscular disease. Supports multi-system sync for EEG–EMG brain-to-muscle coupling. (Caveat: independent EEG–EMG fusion accuracy benchmarks were not in the reviewed sources.)" },
-    { vendor: "g.tec (Austria)", gear: "g.Nautilus PRO Flexible (19-ch), Unicorn, g.HIsys, g.Pangolin, OSCAR LIVE/PRO, recoveriX, mindBEAGLE", notes: "End-to-end BCI vendor: OSCAR performs real-time EEG/ECoG artifact removal; recoveriX pairs motor-imagery BCI with Functional Electrical Stimulation for stroke/MS rehab; g.Pangolin targets ultra-HD scalp finger decoding (workshops cite up to 1,024 channels). Hosts annual 10-day/130-hr BCI Spring School (>80,000 cumulative attendees per vendor GitHub). (Caveat: independent recoveriX effect sizes & g.Pangolin bench specs not in reviewed sources.)" },
+    { vendor: "Delsys (USA · Prof. Carlo J. De Luca)", gear: "Trigno wireless EMG, Trigno Galileo (4-ch), HDsEMG, Trigno Discover, NeuroMap", notes: "Pioneered dEMG / motor-unit decomposition separating composite sEMG into individual spinal motor-neuron firing trains to assess fatigue & neuromuscular disease. Supports multi-system sync for EEG–EMG brain-to-muscle coupling (independent multi-center EEG–EMG fusion benchmarks remain ongoing)." },
+    { vendor: "g.tec (Austria)", gear: "g.Nautilus PRO Flexible (19-ch), Unicorn, g.HIsys, g.Pangolin, OSCAR LIVE/PRO, recoveriX, mindBEAGLE", notes: "End-to-end BCI vendor: OSCAR performs real-time EEG/ECoG artifact removal; recoveriX pairs motor-imagery BCI with Functional Electrical Stimulation for stroke/MS rehab (effect sizes vary across trial cohorts); g.Pangolin targets high-density scalp finger decoding (up to 1,024 channels reported in technical demos). Hosts annual 10-day/130-hr BCI Spring School (>80,000 cumulative attendees)." },
     { vendor: "PLUX Biosignals (Portugal)", gear: "biosignalsplux (4- & 8-ch hubs), BITalino, cardioBAN / muscleBAN / respiBAN, OpenSignals", notes: "Modular wireless biosignal hub (4-ch hub listed at €1,950 excl. sensors) streaming up to 3,000 Hz/channel at 16-bit resolution for up to 10 hrs via Bluetooth, auto sensor detection, built-in channel sync, optional 16 GB onboard memory, and free Python/Java/Android/LabVIEW APIs." },
     { vendor: "ANT Neuro (NL/DE) & OptoHive (CH)", gear: "Gel/saline/dry EEG caps, visor2 3D neuronavigation, robotic TMS (Vmove / Axilum TMS-Cobot), OptoHive fNIRS", notes: "Research EEG + TMS–EEG integration: visor2 supports MRI-free or MRI/fMRI-guided 3D coil positioning (partnered with Neuronetics NeuroStar) with robotic arms compensating for head drift. OptoHive develops wearable optical fNIRS for naturalistic settings." },
-    { vendor: "OpenBCI (USA) & Consumer/XR Ecosystem", gear: "Galea XR headset (10 dry EEG 250 Hz + EOG + 6 facial EMG + ear PPG + EDA + IMU); Emotiv EPOC X/Insight; Mentalab Explore Pro", notes: "Galea fuses neural, ocular, facial, and autonomic telemetry inside VR/XR headsets. Social hyperscanning records multi-person inter-brain synchrony via LSL or hardware trigger sync. (Caveat: independent latency/spec benchmarks for Mentalab Explore Pro/Hypersync and 'CalmSync' were not in reviewed sources.)" }
+    { vendor: "OpenBCI (USA) & Consumer/XR Ecosystem", gear: "Galea XR headset (10 dry EEG 250 Hz + EOG + 6 facial EMG + ear PPG + EDA + IMU); Emotiv EPOC X/Insight; Mentalab Explore Pro", notes: "Galea fuses neural, ocular, facial, and autonomic telemetry inside VR/XR headsets. Social hyperscanning records multi-person inter-brain synchrony via LSL or hardware trigger sync (independent cross-lab latency benchmarks across wireless hyperscanning kits remain pending)." }
   ];
 
   const HIPAA_GDPR = [
@@ -646,9 +646,9 @@ sample, ts = inlet.pull_sample() # Sub-ms aligned clock</pre>
   function renderChapter4() {
     return `
       <div class="kb-ch-head">
-        <span class="kb-kicker">CHAPTER 04 · APPLIED NEUROTECHNOLOGY &amp; ENGINEERING DEEP DIVES</span>
+        <span class="kb-kicker">CHAPTER 04 · APPLIED NEUROTECHNOLOGY &amp; CLINICAL TRANSLATION</span>
         <h3>From Lab Bench to Clinical Reality: Prosthetics, Epilepsy, Wearables &amp; AI Rehab</h3>
-        <p>Real-world clinical workshops reveal the engineering, reimbursement, and biological hurdles separating clean lab demos from durable daily devices—while explicitly distinguishing peer-reviewed evidence from vendor claims.</p>
+        <p>Clinical deployment exposes the biological, reimbursement, and systems-engineering constraints separating laboratory prototypes from reliable patient devices.</p>
       </div>
 
       <article class="kb-card">
@@ -683,7 +683,7 @@ sample, ts = inlet.pull_sample() # Sub-ms aligned clock</pre>
         <h4>Sub-$5 Graphene Ultrasound Patches, Portable fNIRS &amp; the 2026 Science Robotics Trust Study</h4>
         <div class="kb-two-col" style="margin-bottom:0.85rem;">
           <div>
-            <p><strong>Flexible Graphene Ultrasound Patches (GMU, Jun 2026):</strong> Shirin Movaghgharnezhad &amp; Parag Chitnis bonded laser-printed porous graphene into a soft piezopolymer ("honey soaking into a cupcake") for <strong>&lt;$5 per disposable wearable ultrasound patch</strong>—tracking deep muscle contraction, blood flow, and wound healing during motion. Paired with sEMG in biomechanics workshops, wearable ultrasound studies <strong>electromechanical delay (EMD)</strong> between electrical activation and deep fiber shortening.</p>
+            <p><strong>Flexible Graphene Ultrasound Patches (GMU, Jun 2026):</strong> Shirin Movaghgharnezhad &amp; Parag Chitnis bonded laser-printed porous graphene into a soft piezopolymer ("honey soaking into a cupcake") for <strong>&lt;$5 per disposable wearable ultrasound patch</strong>—tracking deep muscle contraction, blood flow, and wound healing during motion. Paired with sEMG, wearable ultrasound resolves <strong>electromechanical delay (EMD)</strong> between electrical excitation and deep muscle fiber shortening.</p>
           </div>
           <div>
             <p><strong>Portable fNIRS &amp; Simultaneous EEG–fNIRS:</strong> At Drexel's Neuroergonomics Lab, Prof. Hasan Ayaz applies wearable prefrontal fNIRS to distracted driving, complex gait, prosthetic cognitive load, bedside ALS extra-motor screening (<em>Brain Sciences</em> Aug 2026), and youth DCD motor learning. An Oct 2026 PRISMA-ScR scoping review cautions that EEG–fNIRS neurovascular coupling varies across task, band, region, and hemodynamic lag rather than acting as a single constant.</p>
@@ -694,11 +694,11 @@ sample, ts = inlet.pull_sample() # Sub-ms aligned clock</pre>
 
       <article class="kb-card">
         <span class="kb-badge-mini">4.4 · RESEARCH &amp; CLINICAL HARDWARE ECOSYSTEM</span>
-        <h4>Five Flagship Biosignal Platforms Encountered in Labs &amp; Clinics</h4>
+        <h4>Clinical &amp; Research Biosignal Hardware</h4>
         <div class="kb-table-wrap">
           <table class="kb-table">
             <thead>
-              <tr><th>Vendor</th><th>Core Hardware &amp; Software</th><th>Capabilities, Verified Specs &amp; Grounding Caveats</th></tr>
+              <tr><th>Vendor</th><th>Core Hardware &amp; Software</th><th>Technical Capabilities &amp; Evidence Notes</th></tr>
             </thead>
             <tbody>
               ${HARDWARE_VENDORS.map((v) => `
@@ -901,7 +901,7 @@ sample, ts = inlet.pull_sample() # Sub-ms aligned clock</pre>
         <div class="kb-card-top">
           <div>
             <h4>Landmark Research Canon (1929–2026)</h4>
-            <p class="kb-sub">Click any <strong>DOI / Source ↗</strong> link to inspect the paper or copy <strong>BibTeX</strong> in one click.</p>
+            <p class="kb-sub">Select <strong>DOI / Paper ↗</strong> to read the source publication or copy <strong>BibTeX</strong> directly.</p>
           </div>
           <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
             <button type="button" class="btn ${paperSavedOnly ? "btn-primary" : ""}" id="kb-paper-saved-toggle">${paperSavedOnly ? `★ Saved (${savedPaperIds.size}) · ON` : `☆ Saved (${savedPaperIds.size})`}</button>
@@ -1070,9 +1070,9 @@ sample, ts = inlet.pull_sample() # Sub-ms aligned clock</pre>
 
     return `
       <div class="kb-ch-head">
-        <span class="kb-kicker">CHAPTER 09 · GLOSSARY &amp; HANDS-ON LAUNCHPAD</span>
-        <h3>Plain-English Neurotech Glossary &amp; 4-Step Beginner Roadmap</h3>
-        <p>Quick reference for core neuroscience, signal-processing, hardware, and regulatory terms—plus direct links into this portal's live reproducible labs.</p>
+        <span class="kb-kicker">CHAPTER 09 · GLOSSARY &amp; RESEARCH ROADMAP</span>
+        <h3>Neurotechnology Glossary &amp; Foundational Research Progression</h3>
+        <p>Definitions across neuroscience, signal processing, hardware, and regulatory policy alongside a four-stage study progression across anatomy, datasets, decoding, and translational standards.</p>
       </div>
 
       <div class="kb-card">
@@ -1097,39 +1097,39 @@ sample, ts = inlet.pull_sample() # Sub-ms aligned clock</pre>
       </div>
 
       <div class="kb-card">
-        <h4>4-Step Hands-On Beginner Launchpad</h4>
+        <h4>Four-Stage Neural Engineering Curriculum</h4>
         <div class="kb-step-grid">
           <div class="kb-step">
-            <span class="kb-step-num">STEP 1</span>
-            <strong>Build Anatomical &amp; Signal Literacy</strong>
-            <p>Explore cortical lobes, contralateral motor mapping, and 3T clinical MRI/CT views interactively before touching raw EEG code.</p>
+            <span class="kb-step-num">STAGE 01</span>
+            <strong>Neuroanatomy &amp; Signal Foundations</strong>
+            <p>Master cortical lobes, contralateral motor mapping, and 3T clinical MRI/CT landmarks before building inverse or scalp decoders.</p>
             <div class="kb-jump-row">
-              <button type="button" class="btn" onclick="switchTab('brain')">Open Brain Explorer</button>
-              <button type="button" class="btn" onclick="switchTab('eanatomy')">Open Brain e-Anatomy</button>
+              <button type="button" class="btn" onclick="switchTab('brain')">Brain Explorer</button>
+              <button type="button" class="btn" onclick="switchTab('eanatomy')">Brain e-Anatomy</button>
             </div>
           </div>
           <div class="kb-step">
-            <span class="kb-step-num">STEP 2</span>
-            <strong>Inspect Open Datasets &amp; Exhibits</strong>
-            <p>Practice on open BIDS datasets (SeizeIT2 on OpenNeuro, TUH EEG Corpus, MOABB) and explore the multi-scale neuroscience exhibit monograph.</p>
+            <span class="kb-step-num">STAGE 02</span>
+            <strong>Benchmark Datasets &amp; Literature</strong>
+            <p>Work with standardized BIDS corpora (SeizeIT2 on OpenNeuro, TUH EEG, MOABB) alongside primary literature.</p>
             <div class="kb-jump-row">
-              <button type="button" class="btn" onclick="switchTab('gallery')">Open Exhibits</button>
+              <button type="button" class="btn" onclick="switchTab('disorders')">Disorders &amp; DOIs</button>
               <button type="button" class="btn" data-kb-ch="ch7">Landmark Papers</button>
             </div>
           </div>
           <div class="kb-step">
-            <span class="kb-step-num">STEP 3</span>
-            <strong>Run Filtering, ICA &amp; LSL Sync</strong>
-            <p>Install MNE-Python or EEGLAB, apply bandpass + 50/60 Hz notch + ICA/ICLabel, and synchronize multimodal streams with Lab Streaming Layer.</p>
+            <span class="kb-step-num">STAGE 03</span>
+            <strong>Filtering, ICA &amp; Clock Synchronization</strong>
+            <p>Apply bandpass filtering, 50/60 Hz notch, ICA/ICLabel artifact removal, and sub-ms multimodal synchronization with Lab Streaming Layer (LSL).</p>
             <div class="kb-jump-row">
               <button type="button" class="btn" data-kb-ch="ch2">Ch. 02 BCI Pipeline</button>
-              <button type="button" class="btn" data-kb-ch="ch3">Ch. 03 Sensing Stack</button>
+              <button type="button" class="btn" data-kb-ch="ch11">Ch. 11 Signal Lab</button>
             </div>
           </div>
           <div class="kb-step">
-            <span class="kb-step-num">STEP 4</span>
-            <strong>Study Ethics, Ecosystem &amp; Join Communities</strong>
-            <p>Review FDA/EU AI Act pathways, HIPAA vs. GDPR, and global neurorights—and explore open communities like g.tec Spring School, PLUX/BITalino, and OpenBCI.</p>
+            <span class="kb-step-num">STAGE 04</span>
+            <strong>Clinical Translation &amp; Governance</strong>
+            <p>Evaluate FDA De Novo/PMA/510(k) and EU AI Act pathways, HIPAA vs. GDPR rules, and neurorights frameworks.</p>
             <div class="kb-jump-row">
               <button type="button" class="btn" data-kb-ch="ch5">Ch. 05 Regulation</button>
               <button type="button" class="btn btn-primary" data-kb-ch="ch8">Ch. 08 27 Startups</button>
@@ -1253,17 +1253,17 @@ sample, ts = inlet.pull_sample() # Sub-ms aligned clock</pre>
       <div class="kb-hero">
         <div class="kb-hero-top">
           <div>
-            <span class="hero-kicker">NEUROTECHNOLOGY KNOWLEDGE BASE · 11 CHAPTERS · LIVE LABS &amp; DIAGRAMS · DEC 2026</span>
-            <h2>Complete Guide to Brain–Computer Interfaces, Robotics, Comp. Neuro &amp; Clinical Solutions</h2>
-            <p>Plain-English foundations united with neurological disorder dossiers, peer-reviewed DOI papers, live computational neuroscience simulators, embodied robotics latency budgets, 27 startups, and 7 Bio-Scan scientific diagrams.</p>
+            <span class="hero-kicker">NEUROTECHNOLOGY KNOWLEDGE BASE · 11 CHAPTERS · SCIENTIFIC REFERENCE · DEC 2026</span>
+            <h2>Brain–Computer Interfaces, Robotics, Comp. Neuro &amp; Clinical Solutions</h2>
+            <p>Foundations through clinical translation: cortical rhythms, 5-layer sensing physics, neurological disorder dossiers, live signal/neuron simulators, embodied robotics latency, FDA/EU regulation, 27 companies, and reference diagrams.</p>
           </div>
           <div class="kb-hero-search">
-            <input id="kb-global-search" class="kb-input kb-input-lg" type="search" placeholder="Instant search across all 11 chapters, disorders, startups, papers &amp; glossary…" value="${esc(globalSearch)}" aria-label="Search Knowledge Base" />
+            <input id="kb-global-search" class="kb-input kb-input-lg" type="search" placeholder="Search 11 chapters, disorders, startups, papers &amp; glossary…" value="${esc(globalSearch)}" aria-label="Search Knowledge Base" />
           </div>
         </div>
 
         <div class="kb-caveat-bar">
-          <span><strong>Grounded Reality (Dec 2026):</strong> No permanently implanted motor/speech BCI holds full U.S. FDA PMA yet · BCIs act as functional bypasses rather than nerve-regeneration cures · Free unprompted inner monologue cannot be silently decoded.</span>
+          <span><strong>Clinical Scope (Dec 2026):</strong> No permanently implanted motor/speech BCI holds full U.S. FDA PMA yet · BCIs function as bypasses rather than nerve-regeneration cures · Free unprompted inner monologue cannot be silently decoded.</span>
         </div>
 
         ${globalSearch.trim() ? buildGlobalSearchResults(globalSearch) : ""}

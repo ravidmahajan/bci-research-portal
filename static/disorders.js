@@ -610,9 +610,9 @@
 
     return `
       <div class="kb-ch-head">
-        <span class="kb-kicker">TRANSLATIONAL CLINICAL EVIDENCE · DISEASES, CAUSES, PRECAUTIONS &amp; PAPERS</span>
-        <h3>Neurological Disorders, Mechanisms &amp; Research Solutions</h3>
-        <p>Structured, evidence-grounded dossiers linking neurological, psychiatric, and neuro-oncologic conditions with underlying neural circuitry, biological causes, safety precautions, scientific breakthroughs achieved, and primary peer-reviewed papers. <em>Educational &amp; research reference only — not medical advice.</em></p>
+        <span class="kb-kicker">TRANSLATIONAL CLINICAL EVIDENCE · DISORDERS, CAUSES, PRECAUTIONS &amp; PAPERS</span>
+        <h3>Neurological Disorders, Mechanisms &amp; Peer-Reviewed Interventions</h3>
+        <p>Clinical mechanisms, underlying biological causes, procedural safety precautions, quantitative outcomes achieved, and primary DOI-linked research papers. <em>Educational &amp; research reference only — not medical advice.</em></p>
       </div>
       ${kpisHtml}
       ${controlsHtml}
