@@ -57,7 +57,12 @@
     Cache-Control = "no-store, no-cache, must-revalidate"
     X-Robots-Tag = "noindex, nofollow, noarchive"
 
-# Explicit API routes MUST precede the SPA catch-all so Netlify Functions v2 always win
+# Explicit API & SEO routes MUST precede the SPA catch-all so Netlify Functions v2 always win
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/.netlify/functions/sitemap"
+  status = 200
+
 [[redirects]]
   from = "/api/track"
   to = "/.netlify/functions/track"

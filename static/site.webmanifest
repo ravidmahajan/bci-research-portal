@@ -1,0 +1,16 @@
+{
+  "name": "Brain / Bio-Scan — BCI, Neuroanatomy & Computational Neuroscience Portal",
+  "short_name": "Bio-Scan BCI",
+  "description": "3D cortical EEG explorer, 3T MRI clinical e-Anatomy, 12 neurological disorder dossiers with DOI papers, live EEG/LIF simulators, and an 11-chapter BCI reference.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07090e",
+  "theme_color": "#07090e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

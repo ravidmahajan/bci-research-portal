@@ -1,37 +1,25 @@
 # Brain / Bio-Scan Portal — Selective Bot Crawl Policy
-# Standard search engines may index the public Homepage (/) only.
-# Media archives, JSON manifests, APIs, and AI/bulk scrapers are disallowed.
+# Search engines and social link-preview fetchers may access the Homepage, sitemap,
+# favicon, and Open Graph preview card. Media archives, JSON manifests, APIs, and
+# AI/bulk scrapers remain blocked.
 
 User-agent: Googlebot
-Allow: /$
-Allow: /index.html$
-Disallow: /assets/
-Disallow: /*.json$
-Disallow: /api/
-Disallow: /.netlify/
-Disallow: /*?
-
 User-agent: Bingbot
-Allow: /$
-Allow: /index.html$
-Disallow: /assets/
-Disallow: /*.json$
-Disallow: /api/
-Disallow: /.netlify/
-Disallow: /*?
-
 User-agent: DuckDuckBot
-Allow: /$
-Allow: /index.html$
-Disallow: /assets/
-Disallow: /*.json$
-Disallow: /api/
-Disallow: /.netlify/
-Disallow: /*?
-
 User-agent: Applebot
+User-agent: LinkedInBot
+User-agent: Twitterbot
+User-agent: Slackbot
+User-agent: Discordbot
+User-agent: WhatsApp
+User-agent: TelegramBot
+User-agent: facebookexternalhit
 Allow: /$
 Allow: /index.html$
+Allow: /og-preview.jpg$
+Allow: /favicon.svg$
+Allow: /sitemap.xml$
+Allow: /site.webmanifest$
 Disallow: /assets/
 Disallow: /*.json$
 Disallow: /api/
@@ -68,8 +56,13 @@ Disallow: /
 User-agent: *
 Allow: /$
 Allow: /index.html$
+Allow: /og-preview.jpg$
+Allow: /favicon.svg$
+Allow: /sitemap.xml$
 Disallow: /assets/
 Disallow: /*.json$
 Disallow: /api/
 Disallow: /.netlify/
 Disallow: /*?
+
+Sitemap: /sitemap.xml

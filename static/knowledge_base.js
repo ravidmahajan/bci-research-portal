@@ -1317,6 +1317,7 @@ sample, ts = inlet.pull_sample() # Sub-ms aligned clock</pre>
       btn.addEventListener("click", () => {
         activeChapter = btn.dataset.kbCh;
         renderKnowledgeBase();
+        if (typeof window.updatePortalSubHash === "function") window.updatePortalSubHash(activeChapter);
         const body = document.getElementById("kb-chapter-body");
         if (body) body.scrollIntoView({ behavior: "smooth", block: "start" });
       });
@@ -1327,6 +1328,7 @@ sample, ts = inlet.pull_sample() # Sub-ms aligned clock</pre>
         activeChapter = btn.dataset.jumpCh;
         globalSearch = "";
         renderKnowledgeBase();
+        if (typeof window.updatePortalSubHash === "function") window.updatePortalSubHash(activeChapter);
         const body = document.getElementById("kb-chapter-body");
         if (body) body.scrollIntoView({ behavior: "smooth", block: "start" });
       });
@@ -1518,11 +1520,14 @@ sample, ts = inlet.pull_sample() # Sub-ms aligned clock</pre>
     });
   }
 
-  window.openKbChapter = (chId) => {
+  window.openKbChapter = (chId, opts = {}) => {
     if (KB_CHAPTERS.some((c) => c.id === chId)) {
       activeChapter = chId;
       globalSearch = "";
       renderKnowledgeBase();
+      if (opts.syncHash !== false && typeof window.updatePortalSubHash === "function") {
+        window.updatePortalSubHash(chId);
+      }
     }
   };
 

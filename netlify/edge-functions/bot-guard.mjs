@@ -1,9 +1,10 @@
 /**
- * Netlify Edge Function: Bot Guard & Non-JS Crawler Logger
- * - Allows standard search engines (Googlebot, Bingbot, DuckDuckBot, Applebot) on Homepage (/) only.
- * - Blocks AI crawlers & bulk scrapers (403 Forbidden) on Homepage & JSON manifests.
+ * Netlify Edge Function: Bot Guard, Social Card Host Resolver & Non-JS Crawler Logger
+ * - Allows standard search engines & social link-preview fetchers on Homepage (/) only.
+ * - Injects exact https://<host> absolute canonical & og:image URLs ONLY for search/social bots (zero human latency).
+ * - Blocks AI training crawlers & bulk scrapers (403 Forbidden) on Homepage & JSON manifests.
  * - Blocks ALL bots from scraping protected JSON manifests.
- * - Logs every bot visit (allowed or blocked) with IP & Edge GeoIP asynchronously to Netlify Blobs.
+ * - Logs every bot visit asynchronously to Netlify Blobs.
  */
 import { getStore } from "npm:@netlify/blobs@^8.1.0";
 import { classifyAgent, invertedTimestampKey } from "../lib/bot-classifier.mjs";
@@ -88,5 +89,28 @@ export default async function handler(request, context) {
     );
   }
 
-  return context.next();
+  // Resolve relative canonical & OG preview image URLs to exact https://<host> for search & social bots
+  const response = await context.next();
+  const ctype = response.headers.get("content-type") || "";
+  if (!ctype.includes("text/html")) {
+    return response;
+  }
+
+  try {
+    const origin = `https://${url.host}`;
+    let html = await response.text();
+    html = html
+      .replaceAll('content="/og-preview.jpg"', `content="${origin}/og-preview.jpg"`)
+      .replace('content="/" id="og-url-meta"', `content="${origin}/" id="og-url-meta"`)
+      .replace('href="/" id="canonical-link"', `href="${origin}/" id="canonical-link"`);
+
+    const headers = new Headers(response.headers);
+    headers.delete("content-length");
+    return new Response(html, {
+      status: response.status,
+      headers,
+    });
+  } catch {
+    return response;
+  }
 }

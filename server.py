@@ -40,6 +40,15 @@ _ALLOWED_SEARCH_BOTS = [
     ("YandexBot", re.compile(r"yandexbot", re.I)),
     ("Yahoo Slurp", re.compile(r"slurp", re.I)),
 ]
+_ALLOWED_SOCIAL_BOTS = [
+    ("LinkedInBot", re.compile(r"linkedinbot", re.I)),
+    ("Twitterbot", re.compile(r"twitterbot", re.I)),
+    ("Slackbot", re.compile(r"slackbot", re.I)),
+    ("Discordbot", re.compile(r"discordbot", re.I)),
+    ("WhatsApp", re.compile(r"whatsapp", re.I)),
+    ("TelegramBot", re.compile(r"telegrambot", re.I)),
+    ("Facebook/Meta Link Preview", re.compile(r"facebookexternalhit|facebot", re.I)),
+]
 _AI_CRAWLERS = [
     ("GPTBot", re.compile(r"gptbot", re.I)),
     ("ChatGPT-User", re.compile(r"chatgpt-user", re.I)),
@@ -50,7 +59,7 @@ _AI_CRAWLERS = [
     ("CCBot", re.compile(r"ccbot", re.I)),
     ("Bytespider", re.compile(r"bytespider", re.I)),
     ("Amazonbot", re.compile(r"amazonbot", re.I)),
-    ("Meta-ExternalAgent", re.compile(r"meta-externalagent|meta-externalfetcher|facebookexternalhit", re.I)),
+    ("Meta-ExternalAgent", re.compile(r"meta-externalagent|meta-externalfetcher", re.I)),
     ("Applebot-Extended", re.compile(r"applebot-extended", re.I)),
     ("Cohere-AI", re.compile(r"cohere-ai", re.I)),
     ("Diffbot", re.compile(r"diffbot", re.I)),
@@ -95,6 +104,9 @@ def _classify_agent(ua: str, webdriver: bool = False) -> Dict[str, Any]:
     for name, rx in _ALLOWED_SEARCH_BOTS:
         if rx.search(s):
             return {"isBot": True, "category": "search_bot", "botName": name, "allowHomepageCrawl": True}
+    for name, rx in _ALLOWED_SOCIAL_BOTS:
+        if rx.search(s):
+            return {"isBot": True, "category": "social_bot", "botName": name, "allowHomepageCrawl": True}
     for name, rx in _SCRAPER_BOTS:
         if rx.search(s):
             return {"isBot": True, "category": "scraper_bot", "botName": name, "allowHomepageCrawl": False}
@@ -330,6 +342,23 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
     def do_GET(self) -> None:
         path = unquote(self.path.split("?", 1)[0])
 
+        if path == "/sitemap.xml":
+            host = self.headers.get("Host") or "127.0.0.1:8050"
+            origin = f"http://{host}"
+            today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+            xml = (
+                '<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                f"  <url><loc>{origin}/</loc><lastmod>{today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n"
+                "</urlset>\n"
+            ).encode("utf-8")
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "application/xml; charset=utf-8")
+            self.send_header("Content-Length", str(len(xml)))
+            self.end_headers()
+            self.wfile.write(xml)
+            return
+
         if path == "/api/track":
             with _ANALYTICS_LOCK:
                 db = _load_local_analytics()
@@ -395,6 +424,23 @@ class PortalRequestHandler(SimpleHTTPRequestHandler):
     def do_POST(self) -> None:
         path = unquote(self.path.split("?", 1)[0])
         body = self._read_json_body()
+
+        if path == "/sitemap.xml":
+            host = self.headers.get("Host") or "127.0.0.1:8050"
+            origin = f"http://{host}"
+            today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+            xml = (
+                '<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                f"  <url><loc>{origin}/</loc><lastmod>{today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n"
+                "</urlset>\n"
+            ).encode("utf-8")
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "application/xml; charset=utf-8")
+            self.send_header("Content-Length", str(len(xml)))
+            self.end_headers()
+            self.wfile.write(xml)
+            return
 
         if path == "/api/track":
             ua = (self.headers.get("User-Agent") or "")[:280]

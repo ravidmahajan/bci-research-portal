@@ -12,6 +12,16 @@ const ALLOWED_SEARCH_BOTS = [
   { name: "Yahoo Slurp", re: /slurp/i },
 ];
 
+const ALLOWED_SOCIAL_BOTS = [
+  { name: "LinkedInBot", re: /linkedinbot/i },
+  { name: "Twitterbot", re: /twitterbot/i },
+  { name: "Slackbot", re: /slackbot/i },
+  { name: "Discordbot", re: /discordbot/i },
+  { name: "WhatsApp", re: /whatsapp/i },
+  { name: "TelegramBot", re: /telegrambot/i },
+  { name: "Facebook/Meta Link Preview", re: /facebookexternalhit|facebot/i },
+];
+
 const AI_CRAWLERS = [
   { name: "GPTBot", re: /gptbot/i },
   { name: "ChatGPT-User", re: /chatgpt-user/i },
@@ -22,7 +32,7 @@ const AI_CRAWLERS = [
   { name: "CCBot", re: /ccbot/i },
   { name: "Bytespider", re: /bytespider/i },
   { name: "Amazonbot", re: /amazonbot/i },
-  { name: "Meta-ExternalAgent", re: /meta-externalagent|meta-externalfetcher|facebookexternalhit/i },
+  { name: "Meta-ExternalAgent", re: /meta-externalagent|meta-externalfetcher/i },
   { name: "Applebot-Extended", re: /applebot-extended/i },
   { name: "Cohere-AI", re: /cohere-ai/i },
   { name: "Diffbot", re: /diffbot/i },
@@ -80,6 +90,17 @@ export function classifyAgent(userAgent = "", clientSignals = {}) {
       return {
         isBot: true,
         category: "search_bot",
+        botName: rule.name,
+        allowHomepageCrawl: true,
+      };
+    }
+  }
+
+  for (const rule of ALLOWED_SOCIAL_BOTS) {
+    if (rule.re.test(ua)) {
+      return {
+        isBot: true,
+        category: "social_bot",
         botName: rule.name,
         allowHomepageCrawl: true,
       };

@@ -8,16 +8,177 @@ function esc(val) {
     .replaceAll('"', "&quot;");
 }
 
-function switchTab(tabId) {
+const TAB_META = {
+  overview: {
+    title: "Brain / Bio-Scan — BCI, Clinical Neuroanatomy, Disorders & Computational Neuroscience",
+    desc: "3D cortical & EEG mapping, 3T MRI clinical cases, 12 neurological disorders with DOI papers, live EEG/FFT & spiking neuron simulators, and 11-chapter BCI guide.",
+  },
+  brain: {
+    title: "3D Brain Explorer & 10-20 EEG Montages — Brain / Bio-Scan Portal",
+    desc: "Interactive 3D cortical and subcortical brain atlas with 10-20 EEG electrodes, frequency bands, and paradigm montage presets.",
+  },
+  eanatomy: {
+    title: "Brain e-Anatomy PACS & 3T MRI Atlas — Brain / Bio-Scan Portal",
+    desc: "Human and comparative veterinary brain neuroimaging modules, anatomical landmarks, neuroradiology clinical cases, and e-MRI physics.",
+  },
+  disorders: {
+    title: "Neurological Disorders, Mechanisms & DOI Papers — Brain / Bio-Scan Portal",
+    desc: "12 neurological disorders with neural circuits, biological causes, safety precautions, scientific outcomes achieved, and verified DOI research papers.",
+  },
+  gallery: {
+    title: "Curatorial Neuroscience Exhibits & PhD Trails — Brain / Bio-Scan Portal",
+    desc: "Multi-scale neuroscience exhibit monograph from cellular biophysics to conscious society with BibTeX citation export.",
+  },
+  kb: {
+    title: "BCI, Robotics, Comp. Neuro & Clinical Knowledge Base — Brain / Bio-Scan Portal",
+    desc: "11-chapter reference spanning brainwaves, 5-layer neural sensing, SUDEP/RNS, HRI trust, live EEG/LIF simulators, regulation, and 27 neurotech companies.",
+  },
+};
+
+let currentActiveTab = "overview";
+let currentActiveKbChapter = "";
+
+function _buildDeepLink(tabId, subPart) {
+  const cleanTab = tabId === "gallery" ? "exhibits" : tabId;
+  const hash = subPart ? `#${cleanTab}/${subPart}` : cleanTab === "overview" ? "" : `#${cleanTab}`;
+  return `${window.location.origin}${window.location.pathname}${hash}`;
+}
+
+function _syncSeoAndUrl(tabId, subPart = "", pushUrl = true) {
+  const meta = TAB_META[tabId] || TAB_META.overview;
+  document.title = meta.title;
+  const descEl = document.querySelector('meta[name="description"]');
+  if (descEl) descEl.setAttribute("content", meta.desc);
+  const canon = document.getElementById("canonical-link");
+  if (canon) canon.setAttribute("href", `${window.location.origin}/`);
+  const ogUrl = document.getElementById("og-url-meta");
+  if (ogUrl) ogUrl.setAttribute("content", _buildDeepLink(tabId, subPart));
+
+  if (pushUrl) {
+    const cleanTab = tabId === "gallery" ? "exhibits" : tabId;
+    const targetHash = subPart ? `#${cleanTab}/${subPart}` : cleanTab === "overview" ? "" : `#${cleanTab}`;
+    if (window.location.hash !== targetHash) {
+      try {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search + targetHash);
+      } catch {
+        // ignore
+      }
+    }
+  }
+}
+
+function switchTab(tabId, options = {}) {
+  const normalized = tabId === "exhibits" ? "gallery" : tabId;
+  if (!TAB_META[normalized]) return;
+  currentActiveTab = normalized;
+  if (normalized !== "kb") currentActiveKbChapter = "";
+
   document.querySelectorAll(".tab-btn").forEach((btn) => {
-    const selected = btn.dataset.tab === tabId;
+    const selected = btn.dataset.tab === normalized;
     btn.setAttribute("aria-selected", selected ? "true" : "false");
   });
   document.querySelectorAll(".panel").forEach((p) => {
-    p.classList.toggle("active", p.id === `panel-${tabId}`);
+    p.classList.toggle("active", p.id === `panel-${normalized}`);
   });
-  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  _syncSeoAndUrl(normalized, options.subPart || (normalized === "kb" ? currentActiveKbChapter : ""), options.updateHash !== false);
+  if (!options.preserveScroll) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 }
+
+window.updatePortalSubHash = function (subPart) {
+  if (currentActiveTab === "kb") currentActiveKbChapter = subPart || "";
+  _syncSeoAndUrl(currentActiveTab, subPart, true);
+};
+
+function applyRouteFromHash() {
+  const raw = window.location.hash.replace(/^#/, "").trim().toLowerCase();
+  if (!raw) return;
+  const [rawTab, subPart] = raw.split("/", 2);
+  const tab = rawTab === "exhibits" ? "gallery" : rawTab;
+  if (!TAB_META[tab]) return;
+
+  switchTab(tab, { subPart: subPart || "", updateHash: false, preserveScroll: true });
+  if (tab === "kb" && subPart && typeof window.openKbChapter === "function") {
+    window.openKbChapter(subPart, { syncHash: false });
+  }
+}
+
+function openShareDialog(forceTab) {
+  const dlg = document.getElementById("share-dialog");
+  if (!dlg) return;
+  const activeTab = forceTab || currentActiveTab || "overview";
+  const sub = activeTab === "kb" ? currentActiveKbChapter : "";
+  const url = _buildDeepLink(activeTab, sub);
+  const meta = TAB_META[activeTab] || TAB_META.overview;
+  const shareText = `${meta.title} — ${meta.desc}`;
+
+  const urlInput = document.getElementById("share-url-input");
+  if (urlInput) urlInput.value = url;
+
+  const encUrl = encodeURIComponent(url);
+  const encTxt = encodeURIComponent(shareText);
+  const li = document.getElementById("share-li");
+  const tw = document.getElementById("share-x");
+  const rd = document.getElementById("share-rd");
+  const wa = document.getElementById("share-wa");
+  const em = document.getElementById("share-em");
+
+  if (li) li.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`;
+  if (tw) tw.href = `https://twitter.com/intent/tweet?url=${encUrl}&text=${encTxt}`;
+  if (rd) rd.href = `https://www.reddit.com/submit?url=${encUrl}&title=${encodeURIComponent(meta.title)}`;
+  if (wa) wa.href = `https://wa.me/?text=${encodeURIComponent(meta.title + " " + url)}`;
+  if (em) em.href = `mailto:?subject=${encodeURIComponent(meta.title)}&body=${encTxt}%0A%0A${encUrl}`;
+
+  const bib = `@misc{mahajan2026bioscan,\n  author = {Mahajan, Ravi},\n  title = {${meta.title}},\n  year = {2026},\n  url = {${url}}\n}`;
+  const apa = `Mahajan, R. (2026). ${meta.title}. Retrieved from ${url}`;
+
+  const pre = document.getElementById("share-bib-preview");
+  if (pre) pre.textContent = bib;
+
+  const copyBtn = document.getElementById("share-copy-url");
+  if (copyBtn) {
+    copyBtn.textContent = "⎘ Copy Link";
+    copyBtn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+        copyBtn.textContent = "✓ Copied Link";
+        setTimeout(() => { copyBtn.textContent = "⎘ Copy Link"; }, 1600);
+      } catch {
+        urlInput?.select();
+      }
+    };
+  }
+
+  const bibBtn = document.getElementById("share-copy-bib");
+  if (bibBtn) {
+    bibBtn.textContent = "⎘ Copy BibTeX";
+    bibBtn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(bib);
+        bibBtn.textContent = "✓ BibTeX Copied";
+        setTimeout(() => { bibBtn.textContent = "⎘ Copy BibTeX"; }, 1600);
+      } catch { /* ignore */ }
+    };
+  }
+
+  const apaBtn = document.getElementById("share-copy-apa");
+  if (apaBtn) {
+    apaBtn.textContent = "⎘ Copy APA";
+    apaBtn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(apa);
+        apaBtn.textContent = "✓ APA Copied";
+        setTimeout(() => { apaBtn.textContent = "⎘ Copy APA"; }, 1600);
+      } catch { /* ignore */ }
+    };
+  }
+
+  if (!dlg.open) dlg.showModal();
+}
+
+window.openShareDialog = openShareDialog;
 
 function renderOverview() {
   const stagesEl = document.getElementById("overview-stages");
@@ -191,6 +352,18 @@ function initUI() {
 
   initBioScanConsole();
   renderOverview();
+
+  document.getElementById("share-open-btn")?.addEventListener("click", () => openShareDialog());
+  const shareDlg = document.getElementById("share-dialog");
+  if (shareDlg) {
+    document.getElementById("share-close-btn")?.addEventListener("click", () => shareDlg.close());
+    shareDlg.addEventListener("click", (e) => {
+      if (e.target === shareDlg) shareDlg.close();
+    });
+  }
+
+  applyRouteFromHash();
+  window.addEventListener("hashchange", applyRouteFromHash);
 }
 
 document.addEventListener("DOMContentLoaded", initUI);
